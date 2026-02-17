@@ -4,7 +4,7 @@ For IAM, here's what you need to do tonight in the GCP console:
 
 **1. Create the project**
 
-Go to https://console.cloud.google.com, create a new project called `ingwane-da4-608`. Make sure it is NOT under your ingwane.org organisation - select "No organisation" when creating it.
+Go to https://console.cloud.google.com, create a new project called `ingwane-da4-608`
 
 **2. Enable the BigQuery API**
 
