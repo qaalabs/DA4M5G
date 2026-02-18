@@ -20,6 +20,7 @@ Go to IAM & Admin → IAM → Grant Access. For each Gmail address you need to a
 
 - **BigQuery Data Editor** - lets them create and write tables in the dataset
 - **BigQuery Job User** - lets them actually run queries and jobs
+- **BigQuery Read Session User** - read data back via Storage API
 
 Without both roles it won't work. Data Editor alone is not enough - they need Job User to execute anything.
 
