@@ -16,7 +16,7 @@ Go to BigQuery → your project → Create Dataset → call it `superstore_dw`, 
 
 **4. Add learners**
 
-Go to IAM & Admin → IAM → Grant Access. For each Gmail address you need to add two roles:
+Go to IAM & Admin → IAM → Grant Access. For each Gmail address you need to add three roles:
 
 - **BigQuery Data Editor** - lets them create and write tables in the dataset
 - **BigQuery Job User** - lets them actually run queries and jobs
