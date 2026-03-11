@@ -1,2 +1,61 @@
-No content found for module GDA4M5 with link data.
-Make sure you've added links to your schedule blocks.
+[project]
+site_name = "Module 5 - Building Data Warehouses with Google Cloud"
+dev_addr = "0.0.0.0:8000"
+
+nav = [
+  {"Overview" = "index.md"},
+  {"Agenda" = [
+    {"Day 4" = "agenda/day4.md"},
+  ]},
+  {"Day 4 - BigQuery" = [
+    {"Welcome" = "docs/day4/trainer-delivery-approach.md"},
+    {"LAB1" = "docs/day4/lab1-console-and-cost.md"},
+    {"LAB2" = "docs/day4/lab2-partitioning-and-clustering.md"},
+    {"LAB3" = "docs/day4/lab3-views-and-materialized-views.md"},
+    {"LAB4" = "docs/day4/lab4-bigquery-ml.md"},
+  ]},
+  {"Resources" = "resources.md"},
+]
+
+
+[project.theme]
+variant = "classic"
+
+features = [
+  "announce.dismiss",
+  "content.code.annotate",
+  "content.code.copy",
+  "content.code.select",
+  "toc.integrate",
+
+  #"content.action.edit",
+  #"content.action.view",
+  #"header.autohide",
+  #"navigation.expand",
+  #"navigation.footer",
+  #"navigation.instant",
+  #"navigation.instant.prefetch",
+  #"navigation.instant.progress",
+  #"navigation.path",
+  #"navigation.sections",
+  #"navigation.tabs",
+  #"navigation.tabs.sticky",
+  #"navigation.top",
+  #"navigation.tracking",
+  #"search.highlight",
+  #"toc.follow",
+]
+    
+[[project.theme.palette]]
+scheme = "default"
+toggle.icon = "lucide/sun"
+toggle.name = "Switch to dark mode"
+    
+[[project.theme.palette]]
+scheme = "slate"
+toggle.icon = "lucide/moon"
+toggle.name = "Switch to light mode"
+    
+[project.theme.icon]
+logo = "material/database"
+    
