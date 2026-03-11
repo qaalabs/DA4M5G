@@ -20,9 +20,9 @@ By the end of this lab you will be able to:
 
 In Lab 1 you saw that BigQuery charges by bytes scanned. With millions or billions of rows, this adds up fast. Two of BigQuery's most powerful cost-saving features are:
 
-**Partitioning** — splits a table into segments based on a column value (usually a date). When you filter on that column, BigQuery only scans the relevant partitions rather than the whole table.
+**Partitioning** - splits a table into segments based on a column value (usually a date). When you filter on that column, BigQuery only scans the relevant partitions rather than the whole table.
 
-**Clustering** — within each partition, sorts the data by one or more columns. Queries filtering on clustered columns skip large blocks of data automatically.
+**Clustering** - within each partition, sorts the data by one or more columns. Queries filtering on clustered columns skip large blocks of data automatically.
 
 Think of it like this:
 
@@ -36,11 +36,11 @@ Used together, partitioning and clustering can reduce query costs by **90% or mo
 
 You will work in your personal dataset (`yourname_bq`) created in Lab 1.
 
-All tables you create today will be built from `bigquery-public-data.thelook_ecommerce`.
+All tables you create today will be built from `bigquery-public-data.thelook_ecommerce`
 
 ---
 
-## Part 1: The Baseline — An Unpartitioned Table
+## Part 1: The Baseline - An Unpartitioned Table
 
 First, create a plain copy of `order_items` in your dataset. This is your baseline to compare against.
 
@@ -51,13 +51,14 @@ FROM `bigquery-public-data.thelook_ecommerce.order_items`;
 ```
 
 Once created, click the table in the left panel and check the **Details** tab:
+
 - How many rows?
 - How many MB/GB?
 
 Now run this query and note the bytes scanned:
 
 ```sql
--- Query A: Unpartitioned — filter by date
+-- Query A: Unpartitioned - filter by date
 SELECT
   order_id,
   product_id,
@@ -68,7 +69,7 @@ FROM `yourname_bq.order_items_baseline`
 WHERE DATE(created_at) = '2023-01-01';
 ```
 
-> Note the bytes scanned. BigQuery had to read the **entire table** to find rows from one day.
+!!! note "Note the bytes scanned. BigQuery had to read the **entire table** to find rows from one day."
 
 ---
 
@@ -91,7 +92,7 @@ Also click **Partitions** (if available) to see the individual date partitions.
 Now run the same query as before:
 
 ```sql
--- Query B: Partitioned — filter by date
+-- Query B: Partitioned - filter by date
 SELECT
   order_id,
   product_id,
@@ -102,38 +103,42 @@ FROM `yourname_bq.order_items_partitioned`
 WHERE DATE(created_at) = '2023-01-01';
 ```
 
-> **Compare bytes scanned between Query A and Query B.** The partitioned table should scan a tiny fraction of the data.
+!!! note "Compare bytes scanned between Query A and Query B."
+    - The partitioned table should scan a tiny fraction of the data.
 
 ### Fill in the comparison table:
 
-| Query | Table | Bytes Scanned | Rows Returned |
-|-------|-------|---------------|---------------|
-| Query A | `order_items_baseline` (unpartitioned) | | |
-| Query B | `order_items_partitioned` | | |
+| Query   | Table                                  | Bytes Scanned | Rows Returned |
+|---------|----------------------------------------|---------------|---------------|
+| Query A | `order_items_baseline` (unpartitioned) |               |               |
+| Query B | `order_items_partitioned`              |               |               |
 
 ---
 
-## Part 3: Partition Pruning — The Rule That Must Not Be Broken
+## Part 3: Partition Pruning - The Rule That Must Not Be Broken
 
 Partition pruning only works when BigQuery can determine **at query planning time** which partitions to read. This means the filter must directly reference the partition column.
 
 Try these two queries and compare:
 
 ```sql
--- Query C: Direct filter — pruning works ✅
+-- Query C: Direct filter - pruning works ✅
 SELECT COUNT(*)
 FROM `yourname_bq.order_items_partitioned`
 WHERE DATE(created_at) BETWEEN '2023-01-01' AND '2023-03-31';
 ```
 
 ```sql
--- Query D: Wrapping the column in a function — pruning breaks ❌
+-- Query D: Wrapping the column in a function - pruning breaks ❌
 SELECT COUNT(*)
 FROM `yourname_bq.order_items_partitioned`
 WHERE TIMESTAMP_TRUNC(created_at, MONTH) = TIMESTAMP('2023-01-01');
 ```
 
-> Query D will scan the whole table even though it looks similar. Whenever you wrap the partition column in a function, BigQuery cannot prune. Always filter directly on the column.
+!!! note ""
+    - Query D will scan the whole table even though it looks similar.
+    - Whenever you wrap the partition column in a function, BigQuery cannot prune.
+    - Always filter directly on the column.
 
 ---
 
@@ -152,7 +157,9 @@ SELECT *
 FROM `bigquery-public-data.thelook_ecommerce.order_items`;
 ```
 
-Note: clustering columns are sorted within each partition. You can cluster on up to **4 columns** — order them from lowest to highest cardinality (fewest unique values first).
+!!! note "Note: clustering columns are sorted within each partition."
+    - You can cluster on up to **4 columns**
+    - order them from lowest to highest cardinality (fewest unique values first).
 
 Now compare these queries:
 
@@ -176,32 +183,33 @@ WHERE DATE(created_at) BETWEEN '2023-01-01' AND '2023-06-30'
   AND status = 'Complete';
 ```
 
-> The clustered table (Query F) should scan noticeably less data because BigQuery skips blocks where `status` is not `'Complete'`.
+!!! note ""
+    - The clustered table (Query F) should scan noticeably less data
+    - This is because BigQuery skips blocks where `status` is not `'Complete'`
 
 ### Extended comparison table:
 
-| Query | Table | Filter | Bytes Scanned |
-|-------|-------|--------|---------------|
-| Query A | Baseline | Date only | |
-| Query B | Partitioned | Date only | |
-| Query E | Partitioned | Date + status | |
-| Query F | Partitioned + Clustered | Date + status | |
+| Query   | Table                   | Filter        | Bytes Scanned |
+|---------|-------------------------|---------------|---------------|
+| Query A | Baseline                | Date only     |               |
+| Query B | Partitioned             | Date only     |               |
+| Query E | Partitioned             | Date + status |               |
+| Query F | Partitioned + Clustered | Date + status |               |
 
 ---
 
 ## Part 5: When to Partition, When to Cluster
 
-| | Partitioning | Clustering |
-|--|-------------|------------|
-| **Best column type** | Date / Timestamp / Integer range | Any column you frequently filter or group by |
-| **Cost savings** | Exact — unused partitions are never read | Approximate — BigQuery estimates which blocks to skip |
-| **Limit** | 1 partition column per table | Up to 4 clustering columns |
-| **Required in WHERE clause?** | Yes, for pruning to work | No, but filtering on cluster columns gives best savings |
-| **Use together?** | Yes — partition first, then cluster within partitions | |
+|                               | Partitioning                                          | Clustering |
+|-------------------------------|-------------------------------------------------------|------------|
+| **Best column type**          | Date / Timestamp / Integer range                      | Any column you frequently filter or group by |
+| **Cost savings**              | Exact - unused partitions are never read              | Approximate - BigQuery estimates which blocks to skip |
+| **Limit**                     | 1 partition column per table                          | Up to 4 clustering columns |
+| **Required in WHERE clause?** | Yes, for pruning to work                              | No, but filtering on cluster columns gives best savings |
+| **Use together?**             | Yes - partition first, then cluster within partitions | |
 
-**When would you use integer range partitioning?**
-
-If you had a table without a date column but with a numeric ID, you can partition by ranges:
+!!! question "**When would you use integer range partitioning?**"
+    - If you had a table without a date column but with a numeric ID, you can partition by ranges
 
 ```sql
 CREATE TABLE `yourname_bq.example_int_partition`
@@ -212,7 +220,7 @@ CREATE TABLE `yourname_bq.example_int_partition`
 PARTITION BY RANGE_BUCKET(id, GENERATE_ARRAY(0, 1000000, 10000));
 ```
 
-You won't build this today — just be aware it exists.
+You won't build this today - just be aware it exists.
 
 ---
 
@@ -249,12 +257,12 @@ Check the bytes scanned. Then run the same query against the original public tab
 
 ## Summary
 
-| Concept | Key Point |
-|---------|-----------|
-| Partitioning | Splits the table — BigQuery skips whole partitions when you filter on the partition column |
-| Clustering | Sorts blocks within partitions — BigQuery skips blocks that don't match your filter |
-| Partition pruning | Only works with direct column filters — avoid wrapping the column in a function |
-| Best practice | Almost always partition on a date column in a data warehouse — it mirrors how you query time-series data |
+| Concept           | Key Point |
+|-------------------|-----------|
+| Partitioning      | Splits the table - BigQuery skips whole partitions when you filter on the partition column |
+| Clustering        | Sorts blocks within partitions - BigQuery skips blocks that don't match your filter |
+| Partition pruning | Only works with direct column filters - avoid wrapping the column in a function |
+| Best practice     | Almost always partition on a date column in a data warehouse - it mirrors how you query time-series data |
 
 ---
 
@@ -270,4 +278,4 @@ Check the bytes scanned. Then run the same query against the original public tab
 
 ---
 
-*Next up — Lab 3: Views & Materialized Views (after lunch)*
+*Next up - Lab 3: Views & Materialized Views (after lunch)*

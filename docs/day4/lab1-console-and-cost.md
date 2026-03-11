@@ -19,13 +19,12 @@ By the end of this lab you will be able to:
 
 ## Background
 
-BigQuery is a **serverless, columnar data warehouse**. Unlike SQL Server, you are not paying for a running server — you pay for the data you **scan**. This makes how you write queries very important.
+BigQuery is a **serverless, columnar data warehouse**. Unlike SQL Server, you are not paying for a running server - you pay for the data you **scan**. This makes how you write queries very important.
 
 A key rule to remember:
 
-> **BigQuery charges per byte scanned, not per row returned.**
-
-This lab will make that real.
+!!! note "BigQuery charges per byte scanned, not per row returned."
+    - This lab will make that real.
 
 ---
 
@@ -34,21 +33,28 @@ This lab will make that real.
 Everyone is working in the same GCP project. To avoid conflicts, you will each create your own dataset.
 
 1. Open the [BigQuery Console](https://console.cloud.google.com/bigquery)
+
 2. In the left panel, find your project name and click the three dots (**⋮**) next to it
+
 3. Click **Create dataset**
+
 4. Fill in the following:
-   - **Dataset ID:** `yourname_bq` (e.g. `sarah_bq`) — use lowercase, no spaces
-   - **Location type:** Region → `europe-west2` (London)
-   - Leave everything else as default
+
+    - **Dataset ID:** `yourname_bq` (e.g. `sarah_bq`) - use lowercase, no spaces
+    - **Location type:** Region → `europe-west2` (London)
+    - Leave everything else as default
+
 5. Click **Create dataset**
 
-You should now see your dataset in the left panel. This is your personal workspace for today.
+!!! note "You should now see your dataset in the left panel. This is your personal workspace for today."
 
 ---
 
 ## Part 1: Exploring the Public Dataset
 
-BigQuery hosts hundreds of public datasets. Today you will use **thelook_ecommerce** — a fictional e-commerce company with orders, products, users, and more.
+BigQuery hosts hundreds of public datasets.
+
+Today you will use **thelook_ecommerce** - a fictional e-commerce company with orders, products, users, and more.
 
 ### Step 1: Find the dataset
 
@@ -62,21 +68,22 @@ You should now see `bigquery-public-data.thelook_ecommerce` pinned in your left 
 
 Expand the dataset and click on each table to explore:
 
-| Table | Description |
-|-------|-------------|
-| `orders` | One row per order — customer, status, dates |
-| `order_items` | One row per item in an order — product, price, status |
-| `products` | Product catalogue — name, category, brand, cost, price |
-| `users` | Customer records — name, location, age, gender |
-| `inventory_items` | Stock records |
-| `distribution_centers` | Warehouse locations |
+| Table                | Description                                            |
+|----------------------|--------------------------------------------------------|
+| orders               | One row per order - customer, status, dates            |
+| order_items          | One row per item in an order - product, price, status  |
+| products             | Product catalogue - name, category, brand, cost, price |
+| users                | Customer records - name, location, age, gender         |
+| inventory_items      | Stock records                                          |
+| distribution_centers | Warehouse locations                                    |
 
 **Click on `order_items`** and explore the three tabs:
-- **Schema** — column names and data types
-- **Details** — table size, row count, creation date
-- **Preview** — sample rows without running a query (and without cost!)
 
-> **Question:** How many rows are in `order_items`? How many GB is it?
+- **Schema** - column names and data types
+- **Details** - table size, row count, creation date
+- **Preview** - sample rows without running a query (and without cost!)
+
+!!! question "Question: How many rows are in `order_items`? How many GB is it?"
 
 ---
 
@@ -112,11 +119,14 @@ FROM `bigquery-public-data.thelook_ecommerce.orders`
 LIMIT 10;
 ```
 
-**Before running** — look at the top right of the query editor. You will see a green tick and the estimated bytes. How does this compare to Query 1?
+**Before running** - look at the top right of the query editor. You will see a green tick and the estimated bytes. How does this compare to Query 1?
 
-Run it. Same 10 rows — but how much more data did it scan?
+Run it. Same 10 rows - but how much more data did it scan?
 
-> **Key insight:** `LIMIT` does **not** reduce the bytes scanned. BigQuery scans the whole column regardless of how many rows you return. `SELECT *` scans every column — avoid it in production.
+!!! info "Key insight"
+    - `LIMIT` does **not** reduce the bytes scanned.
+    - BigQuery scans the whole column regardless of how many rows you return.
+    - `SELECT *` scans every column - avoid it in production.
 
 ---
 
@@ -132,7 +142,7 @@ GROUP BY status
 ORDER BY order_count DESC;
 ```
 
-Note the bytes scanned. You're scanning the whole table — but only 3 columns.
+!!! note "Note the bytes scanned. You're scanning the whole table - but only 3 columns."
 
 ---
 
@@ -152,17 +162,19 @@ WHERE o.status = 'Complete'
 LIMIT 100;
 ```
 
-Note the bytes scanned. You are now scanning columns from two tables.
+!!! note "Note the bytes scanned. You are now scanning columns from two tables."
 
 ---
 
-## Part 3: Dry Runs — Estimating Cost Before You Run
+## Part 3: Dry Runs - Estimating Cost Before You Run
 
-A **dry run** tells BigQuery to estimate bytes without actually executing the query. This is essential before running expensive queries on large tables.
+A **dry run** tells BigQuery to estimate bytes without actually executing the query.
+
+This is essential before running expensive queries on large tables.
 
 ### Method 1: The query editor validator
 
-Every time you type a query, the editor automatically does a dry run. Look at the **top right** of the editor — it shows the estimated bytes processed with a green tick (valid) or red cross (error).
+Every time you type a query, the editor automatically does a dry run. Look at the **top right** of the editor - it shows the estimated bytes processed with a green tick (valid) or red cross (error).
 
 ### Method 2: Using the command line (bq CLI)
 
@@ -185,18 +197,18 @@ Cost = (bytes scanned / 1,000,000,000,000) × $5
 
 **Exercise:** Fill in this table for your queries above:
 
-| Query | Bytes Scanned | Estimated Cost |
-|-------|---------------|----------------|
+| Query                   | Bytes Scanned | Estimated Cost |
+|-------------------------|---------------|----------------|
 | Query 1 (SELECT 4 cols) | | |
-| Query 2 (SELECT *) | | |
-| Query 3 (Aggregation) | | |
-| Query 4 (JOIN) | | |
+| Query 2 (SELECT *)      | | |
+| Query 3 (Aggregation)   | | |
+| Query 4 (JOIN)          | | |
 
 ---
 
-## Part 4: INFORMATION_SCHEMA — Querying Your Metadata
+## Part 4: INFORMATION_SCHEMA - Querying Your Metadata
 
-Just like `sys.tables` in SQL Server, BigQuery has `INFORMATION_SCHEMA` — a set of views that describe your datasets, tables, and columns.
+Just like `sys.tables` in SQL Server, BigQuery has `INFORMATION_SCHEMA` - a set of views that describe your datasets, tables, and columns.
 
 ### List all tables in your dataset
 
@@ -209,7 +221,7 @@ SELECT
 FROM `yourname_bq`.INFORMATION_SCHEMA.TABLE_STORAGE_BY_TABLE;
 ```
 
-*(It will be empty for now — that changes in Lab 2!)*
+!!! note "It will be empty for now - that changes in Lab 2!"
 
 ### List all columns in a table
 
@@ -239,13 +251,13 @@ ORDER BY creation_time DESC
 LIMIT 20;
 ```
 
-> This shows all queries you have run today, including bytes processed. Useful for auditing your own cost!
+!!! note "This shows all queries you have run today, including bytes processed. Useful for auditing your own cost!"
 
 ---
 
 ## Part 5: Save a Query
 
-BigQuery lets you save queries for reuse — like stored procedures but simpler.
+BigQuery lets you save queries for reuse - like stored procedures but simpler.
 
 1. Write any query you want to keep
 2. Click **Save** → **Save query**
@@ -256,13 +268,13 @@ BigQuery lets you save queries for reuse — like stored procedures but simpler.
 
 ## Summary
 
-| Concept | Key Point |
-|---------|-----------|
-| Columnar storage | BigQuery scans columns, not rows — SELECT * is expensive |
-| LIMIT | Does not reduce bytes scanned |
-| Dry run | Always check cost before running on large tables |
-| INFORMATION_SCHEMA | Use it to explore metadata and query history |
-| Dataset naming | Keep your dataset organised — you own `yourname_bq` |
+| Concept            | Key Point                                                |
+|--------------------|----------------------------------------------------------|
+| Columnar storage   | BigQuery scans columns, not rows - SELECT * is expensive |
+| LIMIT              | Does not reduce bytes scanned                            |
+| Dry run            | Always check cost before running on large tables         |
+| INFORMATION_SCHEMA | Use it to explore metadata and query history             |
+| Dataset naming     | Keep your dataset organised - you own `yourname_bq`      |
 
 ---
 
@@ -270,7 +282,7 @@ BigQuery lets you save queries for reuse — like stored procedures but simpler.
 
 If you finish early, try these:
 
-1. **Find the most expensive category:** Query `order_items` joined to `products` — what product category has the highest total `sale_price`?
+1. **Find the most expensive category:** Query `order_items` joined to `products` - what product category has the highest total `sale_price`?
 
 2. **Window function preview:** Add a running total of `sale_price` per user using `SUM() OVER (PARTITION BY user_id ORDER BY created_at)`. How does the bytes scanned compare to a plain `SUM()`?
 
@@ -280,4 +292,4 @@ If you finish early, try these:
 
 ---
 
-*Next up — Lab 2: Partitioning & Clustering (after the break)*
+*Next up - Lab 2: Partitioning & Clustering (after the break)*

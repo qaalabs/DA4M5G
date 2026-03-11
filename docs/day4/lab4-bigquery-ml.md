@@ -1,4 +1,4 @@
-# Lab 4: BigQuery ML — Predicting Order Returns
+# Lab 4: BigQuery ML - Predicting Order Returns
 
 **Session:** 4 | **Time:** 14:50 – 15:50 | **Duration:** 60 minutes
 
@@ -19,16 +19,18 @@ By the end of this lab you will be able to:
 ## Background
 
 Traditionally, machine learning required:
+
 1. Exporting data from the warehouse
 2. A data scientist writing Python (pandas, scikit-learn)
 3. Training a model on a separate compute platform
 4. Importing predictions back into the warehouse
 
-**BigQuery ML removes all of that.** You train, evaluate, and predict entirely in SQL — no data movement, no Python, no separate infrastructure. The model lives inside your dataset alongside your tables and views.
+**BigQuery ML removes all of that.** You train, evaluate, and predict entirely in SQL - no data movement, no Python, no separate infrastructure. The model lives inside your dataset alongside your tables and views.
 
 For a data engineer, this is powerful because:
+
 - You can build and deploy ML models using skills you already have (SQL)
-- The data never leaves BigQuery — no pipelines, no security headaches
+- The data never leaves BigQuery - no pipelines, no security headaches
 - Models are versioned and stored like any other object in your dataset
 
 ---
@@ -38,11 +40,12 @@ For a data engineer, this is powerful because:
 The thelook_ecommerce team wants to know: **which order items are likely to be returned?**
 
 If they can predict returns early, the business can:
+
 - Flag high-risk orders for review
 - Adjust inventory planning
 - Target customers with proactive support
 
-This is a **classification problem** — for each order item, predict whether it will be returned (yes/no).
+This is a **classification problem** - for each order item, predict whether it will be returned (yes/no).
 
 ---
 
@@ -60,17 +63,20 @@ GROUP BY status
 ORDER BY item_count DESC;
 ```
 
-> How many items have been returned? What percentage of all items is that?
+!!!  question "How many items have been returned? What percentage of all items is that?"
 
-You will create a binary label: `1` if the item was returned, `0` for everything else (Complete, Shipped, Processing, Cancelled).
+!!! info "You will create a binary label:"
+    - `1` if the item was returned
+    - `0` for everything else (Complete, Shipped, Processing, Cancelled).
 
 ---
 
 ## Part 2: Build the Training Dataset
 
-A good ML model needs good features — columns that are likely to help predict the outcome.
+A good ML model needs good features - columns that are likely to help predict the outcome.
 
 Think about what might influence whether an item gets returned:
+
 - The **price** (expensive items returned more?)
 - The **product category** (clothing returned more than electronics?)
 - The **customer's age and gender**
@@ -107,7 +113,7 @@ JOIN `bigquery-public-data.thelook_ecommerce.products` p
   ON oi.product_id = p.id
 JOIN `bigquery-public-data.thelook_ecommerce.users` u
   ON oi.user_id = u.id
--- Exclude items still in progress — outcome is not yet known
+-- Exclude items still in progress - outcome is not yet known
 WHERE oi.status NOT IN ('Processing', 'Shipped');
 ```
 
@@ -122,13 +128,15 @@ FROM `yourname_bq.returns_training_data`
 GROUP BY is_returned;
 ```
 
-> Note the class balance. If 90% of items are NOT returned, a model that always predicts "not returned" would be 90% accurate but completely useless. This is why accuracy alone is not enough to evaluate a model.
+!!! note "Note the class balance."
+    - If 90% of items are NOT returned, a model that always predicts "not returned" would be 90% accurate but completely useless.
+    - This is why accuracy alone is not enough to evaluate a model.
 
 ---
 
 ## Part 3: Train the Model
 
-Now train a **logistic regression** model — the standard starting point for binary classification problems.
+Now train a **logistic regression** model - the standard starting point for binary classification problems.
 
 ```sql
 CREATE OR REPLACE MODEL `yourname_bq.model_returns`
@@ -145,17 +153,17 @@ FROM `yourname_bq.returns_training_data`;
 
 **What these options mean:**
 
-| Option | Value | Meaning |
-|--------|-------|---------|
-| `model_type` | `logistic_reg` | Binary classification model |
-| `input_label_cols` | `is_returned` | The column we are predicting |
-| `data_split_method` | `AUTO_SPLIT` | BigQuery automatically holds back 20% for testing |
-| `max_iterations` | `20` | How many training rounds to run |
-| `l2_reg` | `0.1` | Regularisation — prevents the model overfitting to training data |
+| Option              | Value          | Meaning                                                          |
+|---------------------|----------------|------------------------------------------------------------------|
+| `model_type`        | `logistic_reg` | Binary classification model                                      |
+| `input_label_cols`  | `is_returned`  | The column we are predicting                                     |
+| `data_split_method` | `AUTO_SPLIT`   | BigQuery automatically holds back 20% for testing                |
+| `max_iterations`    | `20`           | How many training rounds to run                                  |
+| `l2_reg`            | `0.1`          | Regularisation - prevents the model overfitting to training data |
 
 > **Training takes 2–4 minutes.** While you wait, read Part 4 so you are ready to interpret the results.
 
-You will see the model appear in your dataset in the left panel with a different icon — it is stored alongside your tables and views.
+You will see the model appear in your dataset in the left panel with a different icon - it is stored alongside your tables and views.
 
 ---
 
@@ -170,15 +178,17 @@ FROM ML.EVALUATE(MODEL `yourname_bq.model_returns`);
 
 You will see several metrics. Here is how to read them:
 
-| Metric | What it means | Good value |
-|--------|---------------|------------|
-| **Precision** | Of all items predicted as returned, how many actually were? | Higher is better |
-| **Recall** | Of all items that were returned, how many did the model catch? | Higher is better |
-| **F1 Score** | Balance between precision and recall | Closer to 1.0 |
-| **ROC AUC** | Overall ability to distinguish returned vs not returned | > 0.7 is reasonable |
-| **Log Loss** | How confident the model is in its wrong predictions | Lower is better |
+| Metric        | What it means                                                  | Good value          |
+|---------------|----------------------------------------------------------------|---------------------|
+| **Precision** | Of all items predicted as returned, how many actually were?    | Higher is better    |
+| **Recall**    | Of all items that were returned, how many did the model catch? | Higher is better    |
+| **F1 Score**  | Balance between precision and recall                           | Closer to 1.0       |
+| **ROC AUC**   | Overall ability to distinguish returned vs not returned        | > 0.7 is reasonable |
+| **Log Loss**  | How confident the model is in its wrong predictions            | Lower is better     |
 
-> For a returns prediction model, **recall** matters more than precision. The business would rather flag a few extra orders for review (false positives) than miss actual returns (false negatives). This trade-off is a business decision, not a technical one.
+!!! info "For a returns prediction model, **recall** matters more than precision."
+    - The business would rather flag a few extra orders for review (false positives) than miss actual returns (false negatives).
+    - This trade-off is a business decision, not a technical one.
 
 You can also look at the training progress:
 
@@ -188,7 +198,7 @@ FROM ML.TRAINING_INFO(MODEL `yourname_bq.model_returns`)
 ORDER BY iteration;
 ```
 
-Watch how the loss decreases over iterations — this is the model learning.
+!!! note "Watch how the loss decreases over iterations - this is the model learning."
 
 ---
 
@@ -211,7 +221,7 @@ LIMIT 20;
 
 ## Part 6: Make Predictions
 
-Now use the model to score new orders. Use recently shipped items — items where the outcome is not yet known:
+Now use the model to score new orders. Use recently shipped items - items where the outcome is not yet known:
 
 ```sql
 SELECT
@@ -322,12 +332,12 @@ ORDER BY avg_return_prob_pct DESC;
 
 | Concept | Key Point |
 |---------|-----------|
-| BigQuery ML | Train and predict in SQL — no data movement, no Python required |
-| Training data | Label + features — quality of features matters more than model complexity |
+| BigQuery ML | Train and predict in SQL - no data movement, no Python required |
+| Training data | Label + features - quality of features matters more than model complexity |
 | AUTO_SPLIT | BigQuery automatically splits data into training and test sets |
-| Evaluation metrics | Accuracy alone is misleading — use precision, recall, F1, and AUC |
-| Predictions | `ML.PREDICT` returns a probability score — you choose the threshold for action |
-| Production pattern | Save predictions as a table — feed downstream dashboards and pipelines |
+| Evaluation metrics | Accuracy alone is misleading - use precision, recall, F1, and AUC |
+| Predictions | `ML.PREDICT` returns a probability score - you choose the threshold for action |
+| Production pattern | Save predictions as a table - feed downstream dashboards and pipelines |
 
 ---
 
@@ -335,7 +345,7 @@ ORDER BY avg_return_prob_pct DESC;
 
 1. **Improve the model:** Add `p.retail_price` and `o.num_of_item` as features. Does the AUC improve? Retrain with `CREATE OR REPLACE MODEL` to overwrite.
 
-2. **Try a different model type:** Change `model_type` to `'boosted_tree_classifier'` — a more powerful algorithm. Compare its AUC and F1 score to logistic regression. Note that it will take longer to train.
+2. **Try a different model type:** Change `model_type` to `'boosted_tree_classifier'` - a more powerful algorithm. Compare its AUC and F1 score to logistic regression. Note that it will take longer to train.
 
 3. **Threshold tuning:** The default prediction threshold is 0.5. Query `returns_predictions` to see how many orders are flagged at thresholds of 0.3, 0.5, and 0.7. What is the trade-off?
 
@@ -352,4 +362,4 @@ FROM ML.EXPLAIN_PREDICT(
 
 ---
 
-*End of Day 4 — see you tomorrow for MS Fabric!*
+*End of Day 4*
