@@ -53,7 +53,7 @@
 ### Session 1
 
 - LAB1-INTRO
-- [LAB1](docs/day4/lab1-console-and-cost.md)
+- [Lab 1 - Columnar Storage Concept](docs/day4/lab1-console-and-cost.md)
 - LAB1-DEBRIEF
 
 ### Session 2
