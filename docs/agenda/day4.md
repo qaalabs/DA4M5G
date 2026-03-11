@@ -12,7 +12,7 @@
 ## Session 2
 
 - `11:00` LAB2-INTRO (10 mins)
-- `11:10` [LAB2](../docs/day4/lab2-partitioning-and-clustering.md) (50 mins)
+- `11:10` [Lab 2 - partitioning analogy](../docs/day4/lab2-partitioning-and-clustering.md) (50 mins)
 - `12:00` LAB2-DEBRIEF (10 mins)
 
 ## 🥪🥤 Lunch Break
@@ -20,7 +20,7 @@
 ## Session 3
 
 - `13:20` LAB3-INTRO (10 mins)
-- `13:30` [LAB3](../docs/day4/lab3-views-and-materialized-views.md) (50 mins)
+- `13:30` [Lab 3 - Reporting Layer Architecture](../docs/day4/lab3-views-and-materialized-views.md) (50 mins)
 - `14:20` LAB3-DEBRIEF (10 mins)
 
 ## ☕ Afternoon Break
@@ -28,7 +28,7 @@
 ## Session 4
 
 - `14:50` LAB4-INTRO (10 mins)
-- `15:00` [LAB4](../docs/day4/lab4-bigquery-ml.md) (40 mins)
+- `15:00` [Lab 4 - BQML](../docs/day4/lab4-bigquery-ml.md) (40 mins)
 - `15:40` LAB4-DEBRIEF (10 mins)
 
 ## Wrap

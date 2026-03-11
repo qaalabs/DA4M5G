@@ -59,19 +59,19 @@
 ### Session 2
 
 - LAB2-INTRO
-- [LAB2](docs/day4/lab2-partitioning-and-clustering.md)
+- [Lab 2 - partitioning analogy](docs/day4/lab2-partitioning-and-clustering.md)
 - LAB2-DEBRIEF
 
 ### Session 3
 
 - LAB3-INTRO
-- [LAB3](docs/day4/lab3-views-and-materialized-views.md)
+- [Lab 3 - Reporting Layer Architecture](docs/day4/lab3-views-and-materialized-views.md)
 - LAB3-DEBRIEF
 
 ### Session 4
 
 - LAB4-INTRO
-- [LAB4](docs/day4/lab4-bigquery-ml.md)
+- [Lab 4 - BQML](docs/day4/lab4-bigquery-ml.md)
 - LAB4-DEBRIEF
 
 ---
