@@ -1,0 +1,769 @@
+<!DOCTYPE html><html lang="en" class="no-js"><head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.4">
+    
+    
+      
+        <title>Day 4: Delivery Approach &amp; Managing Different Skill Levels - Module 5 - Building Data Warehouses with Google Cloud</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  <link href="../../assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="../../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
+            html.glightbox-open { overflow: initial; height: 100%; }
+            .gslide-title { margin-top: 0px; user-select: text; }
+            .gslide-desc { color: #666; user-select: text; }
+            .gslide-image img { background: white; }
+            .gscrollbar-fixer { padding-right: 15px; }
+            .gdesc-inner { font-size: 0.75rem; }
+            body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
+            body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
+            body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
+        </style></head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#day-4-delivery-approach-managing-different-skill-levels" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Module 5 - Building Data Warehouses with Google Cloud" class="md-header__button md-logo" aria-label="Module 5 - Building Data Warehouses with Google Cloud" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 3C7.58 3 4 4.79 4 7s3.58 4 8 4 8-1.79 8-4-3.58-4-8-4M4 9v3c0 2.21 3.58 4 8 4s8-1.79 8-4V9c0 2.21-3.58 4-8 4s-8-1.79-8-4m0 5v3c0 2.21 3.58 4 8 4s8-1.79 8-4v-3c0 2.21-3.58 4-8 4s-8-1.79-8-4"></path></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Module 5 - Building Data Warehouses with Google Cloud
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Day 4: Delivery Approach &amp; Managing Different Skill Levels
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required="">
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix="">
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Module 5 - Building Data Warehouses with Google Cloud" class="md-nav__button md-logo" aria-label="Module 5 - Building Data Warehouses with Google Cloud" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 3C7.58 3 4 4.79 4 7s3.58 4 8 4 8-1.79 8-4-3.58-4-8-4M4 9v3c0 2.21 3.58 4 8 4s8-1.79 8-4V9c0 2.21-3.58 4-8 4s-8-1.79-8-4m0 5v3c0 2.21 3.58 4 8 4s8-1.79 8-4v-3c0 2.21-3.58 4-8 4s-8-1.79-8-4"></path></svg>
+
+    </a>
+    Module 5 - Building Data Warehouses with Google Cloud
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix="">
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2">
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agenda
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Agenda
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../agenda/day4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Day 4
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3">
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Day 4 - BigQuery
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Day 4 - BigQuery
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lab1-console-and-cost/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 1 - Columnar Storage Concept
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lab2-partitioning-and-clustering/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 2 - Partitioning Analogy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lab3-views-and-materialized-views/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 3 - Reporting Layer Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lab4-bigquery-ml/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 4 - BQML
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../resources/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Resources
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="day-4-delivery-approach-managing-different-skill-levels">Day 4: Delivery Approach &amp; Managing Different Skill Levels</h1>
+<p><strong>Delivery:</strong> Virtual via WebEx | <strong>Reactions:</strong> ticks-crosses app for hand-raising</p>
+<hr>
+<h2 id="core-delivery-model-i-do-we-do-you-do">Core Delivery Model: I Do → We Do → You Do</h2>
+<p>For each lab, follow this pattern rather than introducing then disappearing:</p>
+<table>
+<thead>
+<tr>
+<th>Phase</th>
+<th>Time</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>I Do</strong></td>
+<td>5 min</td>
+<td>Share your screen and live-demo the first 1–2 queries in the BigQuery console. Talk out loud - "I'm looking at bytes processed here, notice it says 1.2GB..."</td>
+</tr>
+<tr>
+<td><strong>We Do</strong></td>
+<td>10 min</td>
+<td>Do the next query together. Ask the group: "What do you think will happen to the bytes if we add this column?" - run it, see if they were right</td>
+</tr>
+<tr>
+<td><strong>You Do</strong></td>
+<td>Remaining time</td>
+<td>They work independently. You stay on WebEx - available but not hovering</td>
+</tr>
+</tbody>
+</table>
+<p>This means learners are never cold-starting. They have seen the pattern, done one together, and know what success looks like before they go solo.</p>
+<hr>
+<h2 id="checkpoints-knowing-where-everyone-is">Checkpoints - Knowing Where Everyone Is</h2>
+<p>Without being able to see screens, you need to create moments where learners report back.</p>
+<p><strong>Checkpoint 1</strong> (~15 mins into "You Do"): Ask a specific question in chat or verbally:
+- <em>"Type your bytes scanned for Query 2 in the chat"</em> - you instantly see who has got there and what they got
+- Anyone who hasn't responded after 30 seconds is likely stuck - address them by name</p>
+<p><strong>Checkpoint 2</strong> (~30 mins in): A question that requires a real answer:
+- <em>"Who has finished Part 3? Use the reactions app to raise your hand"</em>
+- Or ask one person to share their screen and talk through what they got - others can compare</p>
+<p><strong>Use the ticks-crosses app</strong> for quick pulse checks - e.g. "thumbs up if you've successfully created the partitioned table" - gives you a live read on the room without interrupting everyone.</p>
+<hr>
+<h2 id="managing-different-skill-levels-virtually">Managing Different Skill Levels Virtually</h2>
+<h3 id="fast-finishers">Fast Finishers</h3>
+<ul>
+<li>Point them to stretch tasks explicitly: <em>"If you're done, scroll to the bottom of the lab - there are stretch tasks designed to push you further"</em></li>
+<li>Ask them to stay on and be available to help peers: <em>"X, you're ahead - if anyone gets stuck on Part 4 in the next 10 mins, can you be a first point of contact in the chat?"</em></li>
+<li>Keeps them engaged and reduces pressure on you</li>
+</ul>
+<h3 id="slower-learners">Slower Learners</h3>
+<ul>
+<li><strong>Virtual pairs</strong> - put 2 learners in a WebEx breakout room during "You Do". Frame it as collaboration: <em>"Work through this together and compare your bytes scanned numbers"</em>. Pair a stronger with a weaker learner</li>
+<li>Ask quieter learners by name at checkpoints - don't wait for them to ask for help, they often won't in a virtual setting</li>
+<li>If someone is falling behind, offer a 1:1 breakout room: <em>"Jump into breakout room 2 with me for 5 mins"</em> - fix the blocker and send them back</li>
+<li>It is better to help someone skip to the key concept query than have them stuck on a setup issue for 20 mins</li>
+</ul>
+<h3 id="the-middle-ground-most-learners">The Middle Ground (Most Learners)</h3>
+<ul>
+<li>These learners are fine independently - the checkpoints and debrief are what they benefit from most</li>
+<li>The comparison tables in Labs 1 and 2 (fill in your bytes scanned) give everyone a shared concrete goal</li>
+</ul>
+<hr>
+<h2 id="keeping-the-room-alive-virtually">Keeping the Room Alive Virtually</h2>
+<p>The biggest virtual risk is learners going quiet and you not knowing if they are working or lost.</p>
+<ul>
+<li><strong>Name people specifically</strong> when asking questions - "Sarah, what did you get for bytes on Query 2?" rather than open questions to the room</li>
+<li><strong>Use chat actively</strong> - ask them to post results, errors, or questions in chat. It creates a log you can refer back to</li>
+<li><strong>Normalise asking for help early</strong>: <em>"If you hit an error, paste it in the chat straight away - don't sit on it for 10 minutes"</em></li>
+<li><strong>Leave silences</strong> - after asking a question, wait. Virtual silence feels longer but people need time to think and type</li>
+<li>Keep your <strong>video on</strong> throughout - it makes a difference to engagement</li>
+</ul>
+<hr>
+<h2 id="handling-errors-virtually">Handling Errors Virtually</h2>
+<p>Errors will happen - BigQuery error messages can be cryptic. A few common ones:</p>
+<table>
+<thead>
+<tr>
+<th>Error</th>
+<th>Likely cause</th>
+<th>Quick fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Not found: Dataset</code></td>
+<td>Wrong dataset name / not created yet</td>
+<td>Check spelling of <code>yourname_bq</code></td>
+</tr>
+<tr>
+<td><code>Access Denied</code></td>
+<td>Permissions issue</td>
+<td>Check IAM roles are applied to the group</td>
+</tr>
+<tr>
+<td><code>Unrecognized name</code></td>
+<td>Typo in column name</td>
+<td>Use Preview tab to check exact column names</td>
+</tr>
+<tr>
+<td><code>Syntax error</code></td>
+<td>Copy-paste formatting issue (smart quotes, line breaks)</td>
+<td>Retype the affected line manually</td>
+</tr>
+<tr>
+<td>Materialized view fails</td>
+<td>SQL restriction (JOIN across datasets)</td>
+<td>Check source tables are in same dataset</td>
+</tr>
+</tbody>
+</table>
+<p>If someone pastes an error in chat:
+1. Read it first before responding - most BigQuery errors tell you exactly what is wrong
+2. If it is a common one, address it to the whole room
+3. If it is specific to one person, use a breakout room rather than debugging live in front of everyone</p>
+<p>Normalise errors early: <em>"You will get red errors today - that is normal and expected. Read the message, it usually tells you exactly what is wrong. Paste it in chat if you're stuck."</em></p>
+<hr>
+<h2 id="energy-management-across-the-day">Energy Management Across the Day</h2>
+<p>Virtual fatigue is real - keep sessions interactive.</p>
+<table>
+<thead>
+<tr>
+<th>Session</th>
+<th>Watch out for</th>
+<th>Approach</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Session 1 (Lab 1)</td>
+<td>Awkward silence at the start</td>
+<td>Strong "I Do" with commentary - set the tone, be enthusiastic</td>
+</tr>
+<tr>
+<td>Session 2 (Lab 2)</td>
+<td>Post-break re-engagement</td>
+<td>Quick recap of Lab 1 key finding before starting - 2 mins max</td>
+</tr>
+<tr>
+<td>Session 3 (Lab 3)</td>
+<td>Post-lunch energy dip</td>
+<td>Screen share the architecture diagram, talk them through it before they start - heads-up time before heads-down</td>
+</tr>
+<tr>
+<td>Session 4 (Lab 4)</td>
+<td>End-of-day fatigue</td>
+<td>ML is novel enough to re-engage. Lean into the business story - "you are now building something a data scientist would have taken weeks to do"</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="the-debrief-make-it-a-discussion-not-a-monologue">The Debrief - Make It a Discussion Not a Monologue</h2>
+<p>End each lab with 2–3 targeted questions. Name people rather than asking the room:</p>
+<ul>
+<li><strong>Lab 1:</strong> <em>"Sarah - what was your biggest bytes difference between SELECT * and SELECT 4 columns? Does that surprise anyone else?"</em></li>
+<li><strong>Lab 2:</strong> <em>"James - if you were designing a table at your employer, what would you partition on and why?"</em></li>
+<li><strong>Lab 3:</strong> <em>"Who can tell me one situation where you'd use a materialized view rather than a standard view?"</em></li>
+<li><strong>Lab 4:</strong> <em>"Who in the business would actually use the risk tiers table you just created - and what would they do with it?"</em></li>
+</ul>
+<p>Get 2–3 people responding per question. Stronger learners will go deeper, others consolidate the basics. Both are valid.</p>
+<hr>
+<h2 id="if-youre-running-short-on-time">If You're Running Short on Time</h2>
+<p>Priority order if a session is running over:</p>
+<table>
+<thead>
+<tr>
+<th>Lab</th>
+<th>Must complete</th>
+<th>Can skip</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lab 1</td>
+<td>Parts 1–3 (cost comparison)</td>
+<td>Parts 4–5 (INFORMATION_SCHEMA, saved queries)</td>
+</tr>
+<tr>
+<td>Lab 2</td>
+<td>Parts 1–4 (partitioned + clustered comparison)</td>
+<td>Parts 5–6 (integer partitioning, products table)</td>
+</tr>
+<tr>
+<td>Lab 3</td>
+<td>Parts 1–3 (views + materialized view)</td>
+<td>Parts 4–6 (smart matching, staleness, monthly view)</td>
+</tr>
+<tr>
+<td>Lab 4</td>
+<td>Parts 1–4 (train + evaluate)</td>
+<td>Parts 5–7 (weights, predictions, save table)</td>
+</tr>
+</tbody>
+</table>
+<p>Never cut the debrief entirely - even 5 minutes of discussion is worth more than finishing the last stretch task.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["toc.integrate", "content.code.copy"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+    
+  
+<script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
+document$.subscribe(()=>{ lightbox.reload(); });
+</script></body></html>

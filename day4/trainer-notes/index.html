@@ -1,0 +1,744 @@
+<!DOCTYPE html><html lang="en" class="no-js"><head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.4">
+    
+    
+      
+        <title>Day 4: BigQuery - Trainer Notes - Module 5 - Building Data Warehouses with Google Cloud</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  <link href="../../assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="../../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
+            html.glightbox-open { overflow: initial; height: 100%; }
+            .gslide-title { margin-top: 0px; user-select: text; }
+            .gslide-desc { color: #666; user-select: text; }
+            .gslide-image img { background: white; }
+            .gscrollbar-fixer { padding-right: 15px; }
+            .gdesc-inner { font-size: 0.75rem; }
+            body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
+            body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
+            body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
+        </style></head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#day-4-bigquery-trainer-notes" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Module 5 - Building Data Warehouses with Google Cloud" class="md-header__button md-logo" aria-label="Module 5 - Building Data Warehouses with Google Cloud" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 3C7.58 3 4 4.79 4 7s3.58 4 8 4 8-1.79 8-4-3.58-4-8-4M4 9v3c0 2.21 3.58 4 8 4s8-1.79 8-4V9c0 2.21-3.58 4-8 4s-8-1.79-8-4m0 5v3c0 2.21 3.58 4 8 4s8-1.79 8-4v-3c0 2.21-3.58 4-8 4s-8-1.79-8-4"></path></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Module 5 - Building Data Warehouses with Google Cloud
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Day 4: BigQuery - Trainer Notes
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required="">
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix="">
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Module 5 - Building Data Warehouses with Google Cloud" class="md-nav__button md-logo" aria-label="Module 5 - Building Data Warehouses with Google Cloud" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 3C7.58 3 4 4.79 4 7s3.58 4 8 4 8-1.79 8-4-3.58-4-8-4M4 9v3c0 2.21 3.58 4 8 4s8-1.79 8-4V9c0 2.21-3.58 4-8 4s-8-1.79-8-4m0 5v3c0 2.21 3.58 4 8 4s8-1.79 8-4v-3c0 2.21-3.58 4-8 4s-8-1.79-8-4"></path></svg>
+
+    </a>
+    Module 5 - Building Data Warehouses with Google Cloud
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix="">
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2">
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agenda
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Agenda
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../agenda/day4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Day 4
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3">
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Day 4 - BigQuery
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Day 4 - BigQuery
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lab1-console-and-cost/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 1 - Columnar Storage Concept
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lab2-partitioning-and-clustering/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 2 - Partitioning Analogy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lab3-views-and-materialized-views/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 3 - Reporting Layer Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lab4-bigquery-ml/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 4 - BQML
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../resources/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Resources
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="day-4-bigquery-trainer-notes">Day 4: BigQuery - Trainer Notes</h1>
+<hr>
+<h2 id="before-the-day">Before the Day</h2>
+<h3 id="gcp-setup-checklist">GCP Setup Checklist</h3>
+<ul class="task-list">
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled=""><span class="task-list-indicator"></span></label> Grant the Google Group <code>roles/bigquery.user</code> (to create datasets)</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled=""><span class="task-list-indicator"></span></label> Confirm existing roles: <code>BigQuery Data Editor</code>, <code>BigQuery Job User</code>, <code>BigQuery Read Session User</code></li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled=""><span class="task-list-indicator"></span></label> Verify you can access <code>bigquery-public-data.thelook_ecommerce</code> in the console</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled=""><span class="task-list-indicator"></span></label> Set a billing budget alert at £5–10 for peace of mind (GCP Billing → Budgets &amp; Alerts)</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled=""><span class="task-list-indicator"></span></label> Have the BigQuery console URL ready to share: <a href="https://console.cloud.google.com/bigquery">https://console.cloud.google.com/bigquery</a></li>
+</ul>
+<h3 id="know-your-learners">Know Your Learners</h3>
+<ul>
+<li>They have built snowflake and star schemas in SSMS (Day 1) and star schema in BigQuery via Colab (Days 2–3)</li>
+<li>They are comfortable with SQL</li>
+<li>They have NOT used the BigQuery console UI directly before</li>
+<li>They will all be in the same GCP project - each creates their own dataset (<code>yourname_bq</code>)</li>
+</ul>
+<hr>
+<h2 id="day-overview-paste-into-welcome-slide">Day Overview (Paste into Welcome Slide)</h2>
+<table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Session</th>
+<th>Lab</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>9:30</td>
+<td>Welcome</td>
+<td>Day overview</td>
+</tr>
+<tr>
+<td>9:40</td>
+<td>Session 1</td>
+<td>Lab 1 - Console &amp; Cost Awareness</td>
+</tr>
+<tr>
+<td>10:40</td>
+<td>Break</td>
+<td></td>
+</tr>
+<tr>
+<td>11:00</td>
+<td>Session 2</td>
+<td>Lab 2 - Partitioning &amp; Clustering</td>
+</tr>
+<tr>
+<td>12:10</td>
+<td>Lunch</td>
+<td></td>
+</tr>
+<tr>
+<td>13:20</td>
+<td>Session 3</td>
+<td>Lab 3 - Views &amp; Materialized Views</td>
+</tr>
+<tr>
+<td>14:30</td>
+<td>Break</td>
+<td></td>
+</tr>
+<tr>
+<td>14:50</td>
+<td>Session 4</td>
+<td>Lab 4 - BigQuery ML</td>
+</tr>
+<tr>
+<td>15:50</td>
+<td>Wrap-up</td>
+<td>Daily wrap</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="welcome-930940">Welcome (9:30–9:40)</h2>
+<ul>
+<li>Recap Days 1–3: SSMS → star schema → BigQuery via Colab</li>
+<li>Today stays entirely in the <strong>BigQuery console</strong> - no Colab</li>
+<li>Key theme for the day: <strong>BigQuery charges by bytes scanned, not by rows returned</strong> - this drives every decision in Labs 1 and 2</li>
+<li>Remind them to create their dataset named <code>yourname_bq</code> at the start of Lab 1</li>
+</ul>
+<hr>
+<h2 id="lab-1-console-cost-awareness">Lab 1 - Console &amp; Cost Awareness</h2>
+<p><strong>Watch out for:</strong>
+- Learners clicking <strong>Preview</strong> on a table and assuming it ran a query - Preview is free, it does not scan data
+- <code>SELECT *</code> habit from SQL Server - this is the first thing to challenge today
+- The <code>LIMIT</code> misconception - most learners assume LIMIT reduces cost. Let them discover this themselves in Query 1 vs Query 2</p>
+<p><strong>Good discussion points:</strong>
+- After Query 1 vs Query 2: <em>"Why does BigQuery scan more data even though we got the same 10 rows?"</em> - columnar storage explanation
+- The cost table exercise is a good anchor: get a few learners to share their numbers
+- <code>INFORMATION_SCHEMA.JOBS_BY_USER</code> is a favourite - they can see their own query history in real time</p>
+<p><strong>Timing:</strong>
+- Parts 1–3 should take 40–45 mins
+- Parts 4–5 are lighter - fine if fast finishers get there and others don't
+- Stretch tasks are genuinely stretching - don't worry if nobody reaches them</p>
+<hr>
+<h2 id="lab-2-partitioning-clustering">Lab 2 - Partitioning &amp; Clustering</h2>
+<p><strong>Watch out for:</strong>
+- The <code>CREATE TABLE ... AS SELECT</code> step takes 30–60 seconds - warn them so they don't think it has hung
+- <strong>Partition pruning breaking</strong> (Part 3) is the most important concept - make sure everyone runs both Query C and Query D and sees the difference
+- Learners may get confused about why <code>TIMESTAMP_TRUNC</code> breaks pruning - keep the explanation simple: <em>"BigQuery needs to see the column on its own, not wrapped in anything"</em></p>
+<p><strong>Good discussion points:</strong>
+- After filling in the comparison table: ask a few learners to share their numbers - the difference between unpartitioned and partitioned is always striking
+- <em>"When would you NOT partition?"</em> - very small tables, or tables that are always queried in full. Good to get them thinking critically
+- The library analogy (floors by genre, books sorted by author) lands well if they need a non-technical explanation</p>
+<p><strong>Timing:</strong>
+- Parts 1–4 fit the 70 mins comfortably
+- Parts 5–6 are for faster learners
+- The stretch task about <code>require_partition_filter</code> is worth flagging verbally - it is commonly used in production to prevent accidental full-table scans</p>
+<hr>
+<h2 id="lab-3-views-materialized-views">Lab 3 - Views &amp; Materialized Views</h2>
+<p><strong>Context to set after lunch:</strong>
+- This lab is about building the <strong>reporting layer</strong> - the layer that sits between the warehouse tables and the business users
+- Connect it back to Days 1–2: they built the tables, now they are building what analysts actually query
+- The architecture diagram in Part 6 is a good thing to draw on a whiteboard before they start</p>
+<p><strong>Watch out for:</strong>
+- Materialized views have <strong>SQL restrictions</strong> - no JOINs across datasets, limited functions. The lab uses <code>thelook_ecommerce</code> (one dataset) so this is fine, but learners may try variations that fail. The error messages are not always obvious
+- The materialized view takes 1–2 minutes to build the first time - normal, not broken
+- <code>NULLIF(p.cost, 0)</code> in the profit margin calculation - worth explaining why: division by zero protection</p>
+<p><strong>Good discussion points:</strong>
+- <em>"Where have you seen business logic encoded in the wrong place?"</em> - gets them thinking about spreadsheets with hidden formulas, reports that give different numbers
+- The staleness discussion (Part 5) is a real trade-off: <em>"If a dashboard refreshes every hour, how fresh does the data need to be?"</em>
+- Part 4 (smart matching / automatic query rewriting) often surprises people - it may or may not trigger, but worth showing the Execution Details tab regardless</p>
+<p><strong>Timing:</strong>
+- Parts 1–3 are the core - prioritise these
+- Parts 4–5 are interesting but not essential
+- Part 6 is a nice wrap-up to the session - the <code>vw_monthly_performance</code> query gives them something satisfying to end on</p>
+<hr>
+<h2 id="lab-4-bigquery-ml">Lab 4 - BigQuery ML</h2>
+<p><strong>Set the scene before they start:</strong>
+- This is intentionally a taster - ML is a deep field. The point is to show that <strong>as a data engineer you can build and deploy a model without leaving SQL</strong>
+- The business problem (predicting returns) is realistic - this kind of model exists in real e-commerce companies</p>
+<p><strong>Watch out for:</strong>
+- Model training takes <strong>2–4 minutes</strong> - warn them explicitly, otherwise they will assume it has failed. Tell them to read Part 4 while they wait
+- The prediction query in Part 6 is long - reassure them they do not need to memorise it, it is a template
+- <code>predicted_is_returned_probs[OFFSET(1)].prob</code> looks odd - explain briefly: BQML returns an array of probabilities for each class, <code>OFFSET(1)</code> gets the probability for class <code>1</code> (returned)
+- Some learners will want to dive deep into the ML theory - acknowledge it is interesting and point them towards Google's ML Crash Course, but keep the lab moving</p>
+<p><strong>Good discussion points:</strong>
+- After Part 2 class balance check: <em>"If 85% of items are not returned, what accuracy would a model get by always predicting 'not returned'?"</em> - introduces why accuracy alone is misleading
+- After Part 5 (model weights): <em>"Does this make sense to you as a business person? Are there any surprises?"</em>
+- Part 7 (risk tiers) is a good closer: <em>"Who in the business would consume this table? What would they do with it?"</em></p>
+<p><strong>Timing:</strong>
+- Parts 1–4 are essential - get everyone through training and evaluation
+- Parts 5–7 are the payoff - aim to get there but Part 7 can be a demo if time is tight
+- Stretch task 2 (<code>boosted_tree_classifier</code>) is a good one for fast finishers - the contrast with logistic regression is instructive</p>
+<hr>
+<h2 id="wrap-up-15501600">Wrap-up (15:50–16:00)</h2>
+<p><strong>Key messages to land:</strong>
+1. BigQuery charges by bytes scanned - column selection and partitioning are your main levers
+2. Views and materialized views are how you build a clean reporting layer
+3. BigQuery ML means data engineers can contribute to ML pipelines without Python</p>
+<p><strong>Preview for Day 5:</strong>
+- Tomorrow: MS Fabric - Microsoft's answer to the modern data lakehouse
+- Same concepts (data warehouse, schemas, reporting layer) - different platform
+- Good bridge question: <em>"What was easier in BigQuery today vs SSMS on Days 1–2? What was harder?"</em></p>
+<hr>
+<h2 id="common-questions-answers">Common Questions &amp; Answers</h2>
+<p><strong>"Is BigQuery only for Google Cloud?"</strong>
+Yes - it is a GCP-managed service. Azure has Synapse Analytics, AWS has Redshift. MS Fabric (Day 5) is Microsoft's equivalent.</p>
+<p><strong>"How does this compare to what we did in Colab?"</strong>
+Colab used Python (pandas/BigQuery client library) to interact with BigQuery programmatically. Today you are using the console directly - same underlying service, different interface.</p>
+<p><strong>"Can BigQuery connect to other tools?"</strong>
+Yes - Looker Studio, Power BI, Tableau, dbt, and many others connect natively to BigQuery.</p>
+<p><strong>"Is BigQuery ML production-ready?"</strong>
+Yes for straightforward models. For complex deep learning or custom architectures, teams typically use Vertex AI - but BQML is widely used in production for exactly the kind of classification model they built today.</p>
+<p><strong>"What is the difference between a view and a stored procedure?"</strong>
+A view is a saved SELECT query - read only. A stored procedure (BigQuery calls them procedures) can contain INSERT, UPDATE, DELETE, and control flow logic. BigQuery supports both.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["toc.integrate", "content.code.copy"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+    
+  
+<script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
+document$.subscribe(()=>{ lightbox.reload(); });
+</script></body></html>
