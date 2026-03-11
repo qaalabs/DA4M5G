@@ -53,26 +53,26 @@
 ### Session 1
 
 - LAB1-INTRO
-- [Lab 1 - Columnar Storage Concept](day4/lab1-console-and-cost.md)
-- LAB1-DEBRIEF
+- **Practice**: [Lab 1 - Columnar Storage Concept](day4/lab1-console-and-cost.md)
+- **Discussion**: LAB1-DEBRIEF
 
 ### Session 2
 
 - LAB2-INTRO
-- [Lab 2 - Partitioning Analogy](day4/lab2-partitioning-and-clustering.md)
-- LAB2-DEBRIEF
+- **Practice**: [Lab 2 - Partitioning Analogy](day4/lab2-partitioning-and-clustering.md)
+- **Discussion**: LAB2-DEBRIEF
 
 ### Session 3
 
 - LAB3-INTRO
-- [Lab 3 - Reporting Layer Architecture](day4/lab3-views-and-materialized-views.md)
-- LAB3-DEBRIEF
+- **Practice**: [Lab 3 - Reporting Layer Architecture](day4/lab3-views-and-materialized-views.md)
+- **Discussion**: LAB3-DEBRIEF
 
 ### Session 4
 
 - LAB4-INTRO
-- [Lab 4 - BQML](day4/lab4-bigquery-ml.md)
-- LAB4-DEBRIEF
+- **Practice**: [Lab 4 - BQML](day4/lab4-bigquery-ml.md)
+- **Discussion**: LAB4-DEBRIEF
 
 ---
 
