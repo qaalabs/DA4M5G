@@ -10,7 +10,6 @@ nav:
     - Day 4: agenda/day4.md
 
   - "Day 4 - BigQuery":
-    - "Welcome": docs/day4/trainer-delivery-approach.md
     - "Lab 1 - Columnar Storage Concept": docs/day4/lab1-console-and-cost.md
     - "Lab 2 - partitioning analogy": docs/day4/lab2-partitioning-and-clustering.md
     - "Lab 3 - Reporting Layer Architecture": docs/day4/lab3-views-and-materialized-views.md
@@ -21,6 +20,7 @@ nav:
 not_in_nav: |
   404.md
   trainer.md
+  docs/day4/trainer-delivery-approach.md
 
 
 # Theme

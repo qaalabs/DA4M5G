@@ -2,7 +2,7 @@
 
 ## Session 1
 
-- `09:30` [Welcome](../docs/day4/trainer-delivery-approach.md) (10 mins)
+- `09:30` Welcome (10 mins)
 - `09:40` LAB1-INTRO (10 mins)
 - `09:50` [Lab 1 - Columnar Storage Concept](../docs/day4/lab1-console-and-cost.md) (40 mins)
 - `10:30` LAB1-DEBRIEF (10 mins)
