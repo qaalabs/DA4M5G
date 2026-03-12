@@ -539,10 +539,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#part-6-partitioning-inventory-items" class="md-nav__link">
+  <a href="#part-6-partitioning-different-table" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Part 6: Partitioning Inventory Items
+        Part 6: Partitioning Different Table
       
     </span>
   </a>
@@ -964,8 +964,8 @@
 </code></pre></div>
 <p>You won't build this today - just be aware it exists.</p>
 <hr>
-<h2 id="part-6-partitioning-inventory-items">Part 6: Partitioning Inventory Items</h2>
-<p>Apply what you have learned to a different table.</p>
+<h2 id="part-6-partitioning-different-table">Part 6: Partitioning Different Table</h2>
+<p>Apply what you have learned to a different table - the <strong>inventory_items</strong> table.</p>
 <p>Create a partitioned version of the <code>inventory_items</code> table, partitioned by <code>created_at</code> and clustered by <code>product_category</code> and <code>product_brand</code>.</p>
 <div class="highlight"><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="k">OR</span><span class="w"> </span><span class="k">REPLACE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="o">`</span><span class="n">yourname_bq</span><span class="p">.</span><span class="n">inventory_optimised</span><span class="o">`</span>
 <span class="n">PARTITION</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="nb">DATE</span><span class="p">(</span><span class="n">created_at</span><span class="p">)</span>
