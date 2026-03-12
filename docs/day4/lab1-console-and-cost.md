@@ -41,7 +41,7 @@ Everyone is working in the same GCP project. To avoid conflicts, you will each c
 4. Fill in the following:
 
     - **Dataset ID:** `yourname_bq` (e.g. `sarah_bq`) - use lowercase, no spaces
-    - **Location type:** Region → `europe-west2` (London)
+    - **Location type:** `US (multiple regions in the United States)`
     - Leave everything else as default
 
 5. Click **Create dataset**
@@ -58,11 +58,12 @@ Today you will use **thelook_ecommerce** - a fictional e-commerce company with o
 
 ### Step 1: Find the dataset
 
-1. In the left panel, click **+ Add** → **Public datasets**
-2. Search for `thelook_ecommerce`
+1. In the left panel, click **+ Add data** → **Public datasets**
+2. Search for `thelook ecommerce`
 3. Click the dataset → **View dataset**
+4. Star the dataset
 
-You should now see `bigquery-public-data.thelook_ecommerce` pinned in your left panel.
+You should now see `bigquery-public-data.thelook_ecommerce` under **Starred** in your left panel.
 
 ### Step 2: Explore the tables
 
@@ -70,12 +71,13 @@ Expand the dataset and click on each table to explore:
 
 | Table                | Description                                            |
 |----------------------|--------------------------------------------------------|
-| orders               | One row per order - customer, status, dates            |
+| distribution_centers | Warehouse locations                                    |
+| events               | Events                                                 |
+| inventory_items      | Stock records                                          |
 | order_items          | One row per item in an order - product, price, status  |
+| orders               | One row per order - customer, status, dates            |
 | products             | Product catalogue - name, category, brand, cost, price |
 | users                | Customer records - name, location, age, gender         |
-| inventory_items      | Stock records                                          |
-| distribution_centers | Warehouse locations                                    |
 
 **Click on `order_items`** and explore the three tabs:
 
@@ -83,7 +85,11 @@ Expand the dataset and click on each table to explore:
 - **Details** - table size, row count, creation date
 - **Preview** - sample rows without running a query (and without cost!)
 
-!!! question "Question: How many rows are in `order_items`? How many GB is it?"
+??? question "Question: How many rows are in `order_items`? How many GB is it?"
+    - Number of rows: 181,926
+    - Total logical bytes: 13.02 MB ~ Raw size of the data
+    - Current physical bytes: 4.41 MB ~ Compressed storage BigQuery is currently using
+    - Total physical bytes: 35.27 MB ~ Includes historical snapshots
 
 ---
 
@@ -107,7 +113,9 @@ Run the query. Look at the bottom of the results pane:
 
 > *"This query will process X MB when run"*
 
-Note down how many MB were scanned for just 10 rows.
+Note down how many MB were scanned.
+
+!!! note "Change the LIMIT? Does the number change?" 
 
 ---
 
@@ -119,9 +127,9 @@ FROM `bigquery-public-data.thelook_ecommerce.orders`
 LIMIT 10;
 ```
 
-**Before running** - look at the top right of the query editor. You will see a green tick and the estimated bytes. How does this compare to Query 1?
+**Before running** - look at the bottom of the query editor. You will see a green tick and the estimated bytes. How does this compare to Query 1?
 
-Run it. Same 10 rows - but how much more data did it scan?
+Run it. Same rows - but how much more data did it scan?
 
 !!! info "Key insight"
     - `LIMIT` does **not** reduce the bytes scanned.
@@ -174,7 +182,7 @@ This is essential before running expensive queries on large tables.
 
 ### Method 1: The query editor validator
 
-Every time you type a query, the editor automatically does a dry run. Look at the **top right** of the editor - it shows the estimated bytes processed with a green tick (valid) or red cross (error).
+Every time you type a query, the editor automatically does a dry run. Look at the **bottom** of the editor - it shows the estimated bytes processed with a green tick (valid) or red cross (error).
 
 ### Method 2: Using the command line (bq CLI)
 
@@ -184,6 +192,9 @@ You won't use this today, but it's useful to know:
 bq query --dry_run --use_legacy_sql=false \
 'SELECT * FROM `bigquery-public-data.thelook_ecommerce.orders`'
 ```
+
+!!! info ""
+    Query successfully validated. Assuming the tables are not modified, running this query will process 6758464 bytes of data."
 
 ### Calculating cost
 
@@ -215,15 +226,13 @@ Just like `sys.tables` in SQL Server, BigQuery has `INFORMATION_SCHEMA` - a set 
 ```sql
 SELECT
   table_name,
-  creation_time,
-  row_count,
-  size_bytes
-FROM `yourname_bq`.INFORMATION_SCHEMA.TABLE_STORAGE_BY_TABLE;
+  creation_time
+FROM `yourname_bq.INFORMATION_SCHEMA.TABLES`;
 ```
 
 !!! note "It will be empty for now - that changes in Lab 2!"
 
-### List all columns in a table
+### List all columns in a table from `thelook_ecommerce`
 
 ```sql
 SELECT
@@ -245,8 +254,7 @@ SELECT
   total_bytes_processed,
   total_slot_ms,
   creation_time
-FROM `region-europe-west2`.INFORMATION_SCHEMA.JOBS_BY_USER
-WHERE DATE(creation_time) = CURRENT_DATE()
+FROM `region-us`.INFORMATION_SCHEMA.JOBS_BY_USER
 ORDER BY creation_time DESC
 LIMIT 20;
 ```
