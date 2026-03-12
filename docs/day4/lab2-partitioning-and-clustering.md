@@ -39,7 +39,9 @@ All tables you create today will be built from `bigquery-public-data.thelook_eco
 
 ---
 
-## Part 1: The Baseline - An Unpartitioned Table
+## Part 1: The Baseline 
+
+*An Unpartitioned Table*
 
 First, create a plain copy of `order_items` in your dataset. This is your baseline to compare against.
 
@@ -73,7 +75,7 @@ WHERE DATE(created_at) = '2023-01-01';
 
 ---
 
-## Part 2: Creating a Partitioned Table
+## Part 2: Partitioned Table
 
 Now create the same table, but partitioned by the date of `created_at`.
 
@@ -120,7 +122,9 @@ WHERE DATE(created_at) = '2023-01-01';
 
 ---
 
-## Part 3: Partition Pruning - The Rule That Must Not Be Broken
+## Part 3: Partition Pruning
+
+*The Rule That Must Not Be Broken*
 
 Partition pruning only works when BigQuery can determine **at query planning time** which partitions to read. This means the filter must directly reference the partition column.
 
@@ -205,7 +209,9 @@ WHERE DATE(created_at) BETWEEN '2023-01-01' AND '2023-06-30'
 
 ---
 
-## Part 5: When to Partition, When to Cluster
+## Part 5: Partition or Cluster
+
+*When to Partition, When to Cluster*
 
 |                               | Partitioning                                          | Clustering |
 |-------------------------------|-------------------------------------------------------|------------|
@@ -231,7 +237,7 @@ You won't build this today - just be aware it exists.
 
 ---
 
-## Part 6: Partitioning on the Products Table
+## Part 6: Partitioning Products Table
 
 Apply what you have learned to a different table. Create a partitioned version of the `products` table, partitioned by `created_at` and clustered by `category` and `brand`.
 

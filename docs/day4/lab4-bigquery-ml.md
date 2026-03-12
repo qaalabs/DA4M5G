@@ -45,7 +45,9 @@ This is a **classification problem** - for each order item, predict whether it w
 
 ---
 
-## Part 1: Explore the Target Variable
+## Part 1: Target Variable
+
+*Explore the Target Variable*
 
 First, understand what you are predicting. The `order_items` table has a `status` column.
 
@@ -70,7 +72,9 @@ We want to create a binary label:
 
 ---
 
-## Part 2: Build the Training Dataset
+## Part 2: Training Dataset
+
+*Build the Training Dataset*
 
 A good ML model needs good features - columns that are likely to help predict the outcome.
 
@@ -202,7 +206,9 @@ ORDER BY iteration;
 
 ---
 
-## Part 5: Understand What the Model Learned
+## Part 5: What the Model Learned
+
+*Understand What the Model Learned*
 
 Which features had the most influence on predictions?
 

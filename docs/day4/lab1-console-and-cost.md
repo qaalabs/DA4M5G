@@ -170,7 +170,7 @@ LIMIT 100;
 
 ---
 
-## Part 3: Dry Runs - Estimating Cost Before You Run
+## Part 3: Estimating Cost Before You Run
 
 A **dry run** tells BigQuery to estimate bytes without actually executing the query.
 
@@ -213,7 +213,7 @@ Cost = (bytes scanned / 1,000,000,000,000) × $5
 
 ---
 
-## Part 4: INFORMATION_SCHEMA - Querying Your Metadata
+## Part 4: Querying Your Metadata
 
 Just like `sys.tables` in SQL Server, BigQuery has `INFORMATION_SCHEMA` - a set of views that describe your datasets, tables, and columns.
 
@@ -259,7 +259,7 @@ LIMIT 20;
 
 ---
 
-## Part 5: Save a Query
+## Part 5: Saving a Query
 
 BigQuery lets you save queries for reuse - like stored procedures but simpler.
 

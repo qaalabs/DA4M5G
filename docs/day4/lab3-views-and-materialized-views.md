@@ -47,7 +47,9 @@ You will use the optimised tables you created in Lab 2 (`order_items_partitioned
 
 ---
 
-## Part 1: Your First View - A Clean Order Summary
+## Part 1: Create First View
+
+*Your First View - A Clean Order Summary*
 
 A view is a saved query. It looks and behaves like a table but stores no data.
 
@@ -105,7 +107,9 @@ LIMIT 50;
 
 ---
 
-## Part 2: A View That Enforces Business Logic
+## Part 2: Enforces Business Logic
+
+*A View That Enforces Business Logic*
 
 One of the most valuable uses of views is encoding business rules so analysts cannot get them wrong.
 
@@ -158,7 +162,9 @@ ORDER BY order_date, revenue DESC;
 
 ---
 
-## Part 3: Materialized Views - Pre-computing Results
+## Part 3: Materialized Views
+
+*Materialized Views - Pre-computing Results*
 
 The revenue query in the previous section joins several tables and aggregates the results. Each time analysts run that query, BigQuery must scan the underlying tables and perform the joins again.
 
@@ -220,7 +226,9 @@ Because the results are already stored, BigQuery can read the precomputed data i
 
 ---
 
-## Part 4: BigQuery's Smart Matching
+## Part 4: Smart Matching
+
+*BigQuery's Smart Matching*
 
 BigQuery has a feature called **automatic query rewriting**. If a query against a base table could be answered by a materialized view, BigQuery may automatically use the materialized view instead - even if you didn't reference it in your query.
 
@@ -248,7 +256,7 @@ Click the **Execution graph** so see more details.
 
 ---
 
-## Part 5: Understanding Staleness
+## Part 5: Staleness
 
 Materialized views are not always 100% up to date. The `refresh_interval_minutes` option you set controls how often BigQuery refreshes the stored result.
 
@@ -268,7 +276,9 @@ FROM `yourname_bq`.INFORMATION_SCHEMA.MATERIALIZED_VIEWS;
 
 ---
 
-## Part 6: Putting It Together - A Simple Reporting Layer
+## Part 6: Simple Reporting Layer
+
+*Putting It Together - A Simple Reporting Layer*
 
 You now have the building blocks of a proper reporting layer. Here is how it fits into a data warehouse architecture:
 
