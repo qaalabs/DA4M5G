@@ -158,12 +158,6 @@ ORDER BY order_date, revenue DESC;
 
 ---
 
-## Part 3: Materialized Views - Pre-computing the Results
-
-Here is a **cleaner and safer version** that avoids the BigQuery issues you hit and keeps the teaching point clear.
-
----
-
 ## Part 3: Materialized Views - Pre-computing Results
 
 The revenue query in the previous section joins several tables and aggregates the results. Each time analysts run that query, BigQuery must scan the underlying tables and perform the joins again.
@@ -218,9 +212,9 @@ ORDER BY order_date DESC;
 ```
 
 !!! info "Compare bytes processed"
-- Run the same aggregation query directly on `order_items_baseline`
-- Compare the **bytes processed**
-- The materialized view should scan **much less data**
+    - Run the same aggregation query directly on `order_items_baseline`
+    - Compare the **bytes processed**
+    - The materialized view should scan **much less data**
 
 Because the results are already stored, BigQuery can read the precomputed data instead of scanning the full transaction table each time.
 
