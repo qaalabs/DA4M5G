@@ -539,10 +539,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#part-6-partitioning-products-table" class="md-nav__link">
+  <a href="#part-6-partitioning-inventory-items" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Part 6: Partitioning Products Table
+        Part 6: Partitioning Inventory Items
       
     </span>
   </a>
@@ -949,12 +949,12 @@
 </tr>
 </tbody>
 </table>
-<div class="admonition question">
-<p class="admonition-title"><strong>When would you use integer range partitioning?</strong></p>
+<details class="question">
+<summary><strong>When would you use integer range partitioning?</strong></summary>
 <ul>
 <li>If you had a table without a date column but with a numeric ID, you can partition by ranges</li>
 </ul>
-</div>
+</details>
 <div class="highlight"><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="o">`</span><span class="n">yourname_bq</span><span class="p">.</span><span class="n">example_int_partition</span><span class="o">`</span>
 <span class="p">(</span>
 <span class="w">  </span><span class="n">id</span><span class="w"> </span><span class="n">INT64</span><span class="p">,</span>
@@ -964,27 +964,41 @@
 </code></pre></div>
 <p>You won't build this today - just be aware it exists.</p>
 <hr>
-<h2 id="part-6-partitioning-products-table">Part 6: Partitioning Products Table</h2>
-<p>Apply what you have learned to a different table. Create a partitioned version of the <code>products</code> table, partitioned by <code>created_at</code> and clustered by <code>category</code> and <code>brand</code>.</p>
-<div class="highlight"><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="k">OR</span><span class="w"> </span><span class="k">REPLACE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="o">`</span><span class="n">yourname_bq</span><span class="p">.</span><span class="n">products_optimised</span><span class="o">`</span>
+<h2 id="part-6-partitioning-inventory-items">Part 6: Partitioning Inventory Items</h2>
+<p>Apply what you have learned to a different table.</p>
+<p>Create a partitioned version of the <code>inventory_items</code> table, partitioned by <code>created_at</code> and clustered by <code>product_category</code> and <code>product_brand</code>.</p>
+<div class="highlight"><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="k">OR</span><span class="w"> </span><span class="k">REPLACE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="o">`</span><span class="n">yourname_bq</span><span class="p">.</span><span class="n">inventory_optimised</span><span class="o">`</span>
 <span class="n">PARTITION</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="nb">DATE</span><span class="p">(</span><span class="n">created_at</span><span class="p">)</span>
-<span class="k">CLUSTER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">category</span><span class="p">,</span><span class="w"> </span><span class="n">brand</span>
+<span class="k">CLUSTER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">product_category</span><span class="p">,</span><span class="w"> </span><span class="n">product_brand</span>
 <span class="k">AS</span>
 <span class="k">SELECT</span><span class="w"> </span><span class="o">*</span>
-<span class="k">FROM</span><span class="w"> </span><span class="o">`</span><span class="n">bigquery</span><span class="o">-</span><span class="k">public</span><span class="o">-</span><span class="k">data</span><span class="p">.</span><span class="n">thelook_ecommerce</span><span class="p">.</span><span class="n">products</span><span class="o">`</span><span class="p">;</span>
+<span class="k">FROM</span><span class="w"> </span><span class="o">`</span><span class="n">bigquery</span><span class="o">-</span><span class="k">public</span><span class="o">-</span><span class="k">data</span><span class="p">.</span><span class="n">thelook_ecommerce</span><span class="p">.</span><span class="n">inventory_items</span><span class="o">`</span><span class="p">;</span>
 </code></pre></div>
 <p>Then test it:</p>
 <div class="highlight"><pre><span></span><code><span class="k">SELECT</span>
-<span class="w">  </span><span class="n">name</span><span class="p">,</span>
-<span class="w">  </span><span class="n">brand</span><span class="p">,</span>
-<span class="w">  </span><span class="n">retail_price</span><span class="p">,</span>
+<span class="w">  </span><span class="n">poduct_name</span><span class="p">,</span>
+<span class="w">  </span><span class="n">product_brand</span><span class="p">,</span>
+<span class="w">  </span><span class="n">sold_at</span><span class="p">,</span>
 <span class="w">  </span><span class="n">cost</span>
-<span class="k">FROM</span><span class="w"> </span><span class="o">`</span><span class="n">yourname_bq</span><span class="p">.</span><span class="n">products_optimised</span><span class="o">`</span>
+<span class="k">FROM</span><span class="w"> </span><span class="o">`</span><span class="n">yourname_bq</span><span class="p">.</span><span class="n">inventory_optimised</span><span class="o">`</span>
 <span class="k">WHERE</span><span class="w"> </span><span class="nb">DATE</span><span class="p">(</span><span class="n">created_at</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="s1">'2023-01-01'</span>
-<span class="w">  </span><span class="k">AND</span><span class="w"> </span><span class="n">category</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'Outerwear &amp; Coats'</span>
-<span class="w">  </span><span class="k">AND</span><span class="w"> </span><span class="n">brand</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'Columbia'</span><span class="p">;</span>
+<span class="w">  </span><span class="k">AND</span><span class="w"> </span><span class="n">product_category</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'Outerwear &amp; Coats'</span>
+<span class="w">  </span><span class="k">AND</span><span class="w"> </span><span class="n">product_brand</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'Columbia'</span><span class="p">;</span>
 </code></pre></div>
 <p>Check the bytes scanned. Then run the same query against the original public table and compare.</p>
+<div class="highlight"><pre><span></span><code><span class="k">SELECT</span>
+<span class="w">  </span><span class="n">product_name</span><span class="p">,</span>
+<span class="w">  </span><span class="n">product_brand</span><span class="p">,</span>
+<span class="w">  </span><span class="n">sold_at</span><span class="p">,</span>
+<span class="w">  </span><span class="n">cost</span>
+<span class="k">FROM</span><span class="w"> </span><span class="o">`</span><span class="n">bigquery</span><span class="o">-</span><span class="k">public</span><span class="o">-</span><span class="k">data</span><span class="p">.</span><span class="n">thelook_ecommerce</span><span class="p">.</span><span class="n">inventory_items</span><span class="o">`</span>
+<span class="k">WHERE</span><span class="w"> </span><span class="nb">DATE</span><span class="p">(</span><span class="n">created_at</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="s1">'2023-01-01'</span>
+<span class="w">  </span><span class="k">AND</span><span class="w"> </span><span class="n">product_category</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'Outerwear &amp; Coats'</span>
+<span class="w">  </span><span class="k">AND</span><span class="w"> </span><span class="n">product_brand</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'Columbia'</span><span class="p">;</span>
+</code></pre></div>
+<div class="admonition question">
+<p class="admonition-title">Are the bytes returned different? Higher or lower?</p>
+</div>
 <hr>
 <h2 id="summary">Summary</h2>
 <table>
