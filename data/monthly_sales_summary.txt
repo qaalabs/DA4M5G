@@ -1,4 +1,4 @@
-CREATE OR REPLACE TABLE `yourname_bg.monthly_sales_summary` AS
+CREATE OR REPLACE TABLE `yourname_bq.monthly_sales_summary` AS
   SELECT
     FORMAT_DATE('%Y-%m', o.created_at) AS month,
     p.category,
@@ -23,5 +23,5 @@ SELECT
    total_items,
    total_revenue,
    avg_item_price
-FROM `yourname_bg.monthly_sales_summary`
+FROM `yourname_bq.monthly_sales_summary`
 WHERE category = 'Jeans';
