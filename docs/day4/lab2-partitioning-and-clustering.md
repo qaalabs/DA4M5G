@@ -221,7 +221,7 @@ WHERE DATE(created_at) BETWEEN '2023-01-01' AND '2023-06-30'
 | **Required in WHERE clause?** | Yes, for pruning to work                              | No, but filtering on cluster columns gives best savings |
 | **Use together?**             | Yes - partition first, then cluster within partitions | |
 
-!!! question "**When would you use integer range partitioning?**"
+??? question "**When would you use integer range partitioning?**"
     - If you had a table without a date column but with a numeric ID, you can partition by ranges
 
 ```sql
@@ -237,44 +237,60 @@ You won't build this today - just be aware it exists.
 
 ---
 
-## Part 6: Partitioning Products Table
+## Part 6: Partitioning Different Table
 
-Apply what you have learned to a different table. Create a partitioned version of the `products` table, partitioned by `created_at` and clustered by `category` and `brand`.
+Apply what you have learned to a different table - the **inventory_items** table.
+
+Create a partitioned version of the `inventory_items` table, partitioned by `created_at` and clustered by `product_category` and `product_brand`.
 
 ```sql
-CREATE OR REPLACE TABLE `yourname_bq.products_optimised`
+CREATE OR REPLACE TABLE `yourname_bq.inventory_optimised`
 PARTITION BY DATE(created_at)
-CLUSTER BY category, brand
+CLUSTER BY product_category, product_brand
 AS
 SELECT *
-FROM `bigquery-public-data.thelook_ecommerce.products`;
+FROM `bigquery-public-data.thelook_ecommerce.inventory_items`;
 ```
 
 Then test it:
 
 ```sql
 SELECT
-  name,
-  brand,
-  retail_price,
+  poduct_name,
+  product_brand,
+  sold_at,
   cost
-FROM `yourname_bq.products_optimised`
+FROM `yourname_bq.inventory_optimised`
 WHERE DATE(created_at) >= '2023-01-01'
-  AND category = 'Outerwear & Coats'
-  AND brand = 'Columbia';
+  AND product_category = 'Outerwear & Coats'
+  AND product_brand = 'Columbia';
 ```
 
 Check the bytes scanned. Then run the same query against the original public table and compare.
+
+```sql
+SELECT
+  product_name,
+  product_brand,
+  sold_at,
+  cost
+FROM `bigquery-public-data.thelook_ecommerce.inventory_items`
+WHERE DATE(created_at) >= '2023-01-01'
+  AND product_category = 'Outerwear & Coats'
+  AND product_brand = 'Columbia';
+```
+
+!!! question "Are the bytes returned different? Higher or lower?"
 
 ---
 
 ## Summary
 
-| Concept           | Key Point |
-|-------------------|-----------|
-| Partitioning      | Splits the table - BigQuery skips whole partitions when you filter on the partition column |
-| Clustering        | Sorts blocks within partitions - BigQuery skips blocks that don't match your filter |
-| Partition pruning | Only works with direct column filters - avoid wrapping the column in a function |
+| Concept           | Key Point                                                                                                |
+|-------------------|----------------------------------------------------------------------------------------------------------|
+| Partitioning      | Splits the table - BigQuery skips whole partitions when you filter on the partition column               |
+| Clustering        | Sorts blocks within partitions - BigQuery skips blocks that don't match your filter                      |
+| Partition pruning | Only works with direct column filters - avoid wrapping the column in a function                          |
 | Best practice     | Almost always partition on a date column in a data warehouse - it mirrors how you query time-series data |
 
 ---
