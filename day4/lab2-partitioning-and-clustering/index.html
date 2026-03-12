@@ -484,10 +484,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#part-1-the-baseline-an-unpartitioned-table" class="md-nav__link">
+  <a href="#part-1-the-baseline" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Part 1: The Baseline - An Unpartitioned Table
+        Part 1: The Baseline
       
     </span>
   </a>
@@ -495,10 +495,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#part-2-creating-a-partitioned-table" class="md-nav__link">
+  <a href="#part-2-partitioned-table" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Part 2: Creating a Partitioned Table
+        Part 2: Partitioned Table
       
     </span>
   </a>
@@ -506,10 +506,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#part-3-partition-pruning-the-rule-that-must-not-be-broken" class="md-nav__link">
+  <a href="#part-3-partition-pruning" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Part 3: Partition Pruning - The Rule That Must Not Be Broken
+        Part 3: Partition Pruning
       
     </span>
   </a>
@@ -528,10 +528,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#part-5-when-to-partition-when-to-cluster" class="md-nav__link">
+  <a href="#part-5-partition-or-cluster" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Part 5: When to Partition, When to Cluster
+        Part 5: Partition or Cluster
       
     </span>
   </a>
@@ -539,10 +539,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#part-6-partitioning-on-the-products-table" class="md-nav__link">
+  <a href="#part-6-partitioning-products-table" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Part 6: Partitioning on the Products Table
+        Part 6: Partitioning Products Table
       
     </span>
   </a>
@@ -717,7 +717,8 @@
 <p>You will work in your personal dataset (<code>yourname_bq</code>) created in Lab 1.</p>
 <p>All tables you create today will be built from <code>bigquery-public-data.thelook_ecommerce</code></p>
 <hr>
-<h2 id="part-1-the-baseline-an-unpartitioned-table">Part 1: The Baseline - An Unpartitioned Table</h2>
+<h2 id="part-1-the-baseline">Part 1: The Baseline</h2>
+<p><em>An Unpartitioned Table</em></p>
 <p>First, create a plain copy of <code>order_items</code> in your dataset. This is your baseline to compare against.</p>
 <div class="highlight"><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="k">OR</span><span class="w"> </span><span class="k">REPLACE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="o">`</span><span class="n">yourname_bq</span><span class="p">.</span><span class="n">order_items_baseline</span><span class="o">`</span><span class="w"> </span><span class="k">AS</span>
 <span class="k">SELECT</span><span class="w"> </span><span class="o">*</span>
@@ -746,7 +747,7 @@
 </ul>
 </div>
 <hr>
-<h2 id="part-2-creating-a-partitioned-table">Part 2: Creating a Partitioned Table</h2>
+<h2 id="part-2-partitioned-table">Part 2: Partitioned Table</h2>
 <p>Now create the same table, but partitioned by the date of <code>created_at</code>.</p>
 <div class="highlight"><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="k">OR</span><span class="w"> </span><span class="k">REPLACE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="o">`</span><span class="n">yourname_bq</span><span class="p">.</span><span class="n">order_items_partitioned</span><span class="o">`</span>
 <span class="n">PARTITION</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="nb">DATE</span><span class="p">(</span><span class="n">created_at</span><span class="p">)</span>
@@ -807,7 +808,8 @@
 </tbody>
 </table>
 <hr>
-<h2 id="part-3-partition-pruning-the-rule-that-must-not-be-broken">Part 3: Partition Pruning - The Rule That Must Not Be Broken</h2>
+<h2 id="part-3-partition-pruning">Part 3: Partition Pruning</h2>
+<p><em>The Rule That Must Not Be Broken</em></p>
 <p>Partition pruning only works when BigQuery can determine <strong>at query planning time</strong> which partitions to read. This means the filter must directly reference the partition column.</p>
 <p>Try these two queries and compare:</p>
 <div class="highlight"><pre><span></span><code><span class="c1">-- Query C: Direct filter - pruning works</span>
@@ -909,7 +911,8 @@
 </tbody>
 </table>
 <hr>
-<h2 id="part-5-when-to-partition-when-to-cluster">Part 5: When to Partition, When to Cluster</h2>
+<h2 id="part-5-partition-or-cluster">Part 5: Partition or Cluster</h2>
+<p><em>When to Partition, When to Cluster</em></p>
 <table>
 <thead>
 <tr>
@@ -961,7 +964,7 @@
 </code></pre></div>
 <p>You won't build this today - just be aware it exists.</p>
 <hr>
-<h2 id="part-6-partitioning-on-the-products-table">Part 6: Partitioning on the Products Table</h2>
+<h2 id="part-6-partitioning-products-table">Part 6: Partitioning Products Table</h2>
 <p>Apply what you have learned to a different table. Create a partitioned version of the <code>products</code> table, partitioned by <code>created_at</code> and clustered by <code>category</code> and <code>brand</code>.</p>
 <div class="highlight"><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="k">OR</span><span class="w"> </span><span class="k">REPLACE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="o">`</span><span class="n">yourname_bq</span><span class="p">.</span><span class="n">products_optimised</span><span class="o">`</span>
 <span class="n">PARTITION</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="nb">DATE</span><span class="p">(</span><span class="n">created_at</span><span class="p">)</span>

@@ -540,10 +540,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#part-1-explore-the-target-variable" class="md-nav__link">
+  <a href="#part-1-target-variable" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Part 1: Explore the Target Variable
+        Part 1: Target Variable
       
     </span>
   </a>
@@ -551,10 +551,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#part-2-build-the-training-dataset" class="md-nav__link">
+  <a href="#part-2-training-dataset" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Part 2: Build the Training Dataset
+        Part 2: Training Dataset
       
     </span>
   </a>
@@ -584,10 +584,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#part-5-understand-what-the-model-learned" class="md-nav__link">
+  <a href="#part-5-what-the-model-learned" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Part 5: Understand What the Model Learned
+        Part 5: What the Model Learned
       
     </span>
   </a>
@@ -735,7 +735,8 @@
 </ul>
 <p>This is a <strong>classification problem</strong> - for each order item, predict whether it will be returned (yes/no).</p>
 <hr>
-<h2 id="part-1-explore-the-target-variable">Part 1: Explore the Target Variable</h2>
+<h2 id="part-1-target-variable">Part 1: Target Variable</h2>
+<p><em>Explore the Target Variable</em></p>
 <p>First, understand what you are predicting. The <code>order_items</code> table has a <code>status</code> column.</p>
 <div class="highlight"><pre><span></span><code><span class="k">SELECT</span>
 <span class="w">  </span><span class="n">status</span><span class="p">,</span>
@@ -758,7 +759,8 @@
 <li><code>0</code> for everything else (Complete, Shipped, Processing, Cancelled).</li>
 </ul>
 <hr>
-<h2 id="part-2-build-the-training-dataset">Part 2: Build the Training Dataset</h2>
+<h2 id="part-2-training-dataset">Part 2: Training Dataset</h2>
+<p><em>Build the Training Dataset</em></p>
 <p>A good ML model needs good features - columns that are likely to help predict the outcome.</p>
 <p>Think about what might influence whether an item gets returned:</p>
 <ul>
@@ -931,7 +933,8 @@
 <p class="admonition-title">Watch how the loss decreases over iterations - this is the model learning.</p>
 </div>
 <hr>
-<h2 id="part-5-understand-what-the-model-learned">Part 5: Understand What the Model Learned</h2>
+<h2 id="part-5-what-the-model-learned">Part 5: What the Model Learned</h2>
+<p><em>Understand What the Model Learned</em></p>
 <p>Which features had the most influence on predictions?</p>
 <div class="highlight"><pre><span></span><code><span class="k">SELECT</span>
 <span class="w">  </span><span class="n">processed_input</span><span class="p">,</span>

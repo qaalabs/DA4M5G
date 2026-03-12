@@ -478,10 +478,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#part-3-dry-runs-estimating-cost-before-you-run" class="md-nav__link">
+  <a href="#part-3-estimating-cost-before-you-run" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Part 3: Dry Runs - Estimating Cost Before You Run
+        Part 3: Estimating Cost Before You Run
       
     </span>
   </a>
@@ -489,10 +489,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#part-4-information_schema-querying-your-metadata" class="md-nav__link">
+  <a href="#part-4-querying-your-metadata" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Part 4: INFORMATION_SCHEMA - Querying Your Metadata
+        Part 4: Querying Your Metadata
       
     </span>
   </a>
@@ -500,10 +500,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#part-5-save-a-query" class="md-nav__link">
+  <a href="#part-5-saving-a-query" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Part 5: Save a Query
+        Part 5: Saving a Query
       
     </span>
   </a>
@@ -859,7 +859,7 @@
 <p class="admonition-title">Note the bytes scanned. You are now scanning columns from two tables.</p>
 </div>
 <hr>
-<h2 id="part-3-dry-runs-estimating-cost-before-you-run">Part 3: Dry Runs - Estimating Cost Before You Run</h2>
+<h2 id="part-3-estimating-cost-before-you-run">Part 3: Estimating Cost Before You Run</h2>
 <p>A <strong>dry run</strong> tells BigQuery to estimate bytes without actually executing the query.</p>
 <p>This is essential before running expensive queries on large tables.</p>
 <h3 id="method-1-the-query-editor-validator">Method 1: The query editor validator</h3>
@@ -910,7 +910,7 @@
 </tbody>
 </table>
 <hr>
-<h2 id="part-4-information_schema-querying-your-metadata">Part 4: INFORMATION_SCHEMA - Querying Your Metadata</h2>
+<h2 id="part-4-querying-your-metadata">Part 4: Querying Your Metadata</h2>
 <p>Just like <code>sys.tables</code> in SQL Server, BigQuery has <code>INFORMATION_SCHEMA</code> - a set of views that describe your datasets, tables, and columns.</p>
 <h3 id="list-all-tables-in-your-dataset">List all tables in your dataset</h3>
 <div class="highlight"><pre><span></span><code><span class="k">SELECT</span>
@@ -946,7 +946,7 @@
 <p class="admonition-title">This shows all queries you have run today, including bytes processed. Useful for auditing your own cost!</p>
 </div>
 <hr>
-<h2 id="part-5-save-a-query">Part 5: Save a Query</h2>
+<h2 id="part-5-saving-a-query">Part 5: Saving a Query</h2>
 <p>BigQuery lets you save queries for reuse - like stored procedures but simpler.</p>
 <ol>
 <li>Write any query you want to keep</li>

@@ -523,10 +523,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#part-1-your-first-view-a-clean-order-summary" class="md-nav__link">
+  <a href="#part-1-create-first-view" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Part 1: Your First View - A Clean Order Summary
+        Part 1: Create First View
       
     </span>
   </a>
@@ -534,10 +534,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#part-2-a-view-that-enforces-business-logic" class="md-nav__link">
+  <a href="#part-2-enforces-business-logic" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Part 2: A View That Enforces Business Logic
+        Part 2: Enforces Business Logic
       
     </span>
   </a>
@@ -545,10 +545,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#part-3-materialized-views-pre-computing-results" class="md-nav__link">
+  <a href="#part-3-materialized-views" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Part 3: Materialized Views - Pre-computing Results
+        Part 3: Materialized Views
       
     </span>
   </a>
@@ -556,10 +556,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#part-4-bigquerys-smart-matching" class="md-nav__link">
+  <a href="#part-4-smart-matching" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Part 4: BigQuery's Smart Matching
+        Part 4: Smart Matching
       
     </span>
   </a>
@@ -567,10 +567,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#part-5-understanding-staleness" class="md-nav__link">
+  <a href="#part-5-staleness" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Part 5: Understanding Staleness
+        Part 5: Staleness
       
     </span>
   </a>
@@ -578,10 +578,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#part-6-putting-it-together-a-simple-reporting-layer" class="md-nav__link">
+  <a href="#part-6-simple-reporting-layer" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Part 6: Putting It Together - A Simple Reporting Layer
+        Part 6: Simple Reporting Layer
       
     </span>
   </a>
@@ -762,7 +762,8 @@
 <p>You will work in your personal dataset (<code>yourname_bq</code>).</p>
 <p>You will use the optimised tables you created in Lab 2 (<code>order_items_partitioned</code>, <code>order_items_clustered</code>) as well as the public dataset directly.</p>
 <hr>
-<h2 id="part-1-your-first-view-a-clean-order-summary">Part 1: Your First View - A Clean Order Summary</h2>
+<h2 id="part-1-create-first-view">Part 1: Create First View</h2>
+<p><em>Your First View - A Clean Order Summary</em></p>
 <p>A view is a saved query. It looks and behaves like a table but stores no data.</p>
 <p>Create a view that joins <code>orders</code>, <code>order_items</code>, <code>products</code>, and <code>users</code> into a single clean summary:</p>
 <div class="highlight"><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="k">OR</span><span class="w"> </span><span class="k">REPLACE</span><span class="w"> </span><span class="k">VIEW</span><span class="w"> </span><span class="o">`</span><span class="n">yourname_bq</span><span class="p">.</span><span class="n">vw_order_summary</span><span class="o">`</span><span class="w"> </span><span class="k">AS</span>
@@ -817,7 +818,8 @@
 </ul>
 </div>
 <hr>
-<h2 id="part-2-a-view-that-enforces-business-logic">Part 2: A View That Enforces Business Logic</h2>
+<h2 id="part-2-enforces-business-logic">Part 2: Enforces Business Logic</h2>
+<p><em>A View That Enforces Business Logic</em></p>
 <p>One of the most valuable uses of views is encoding business rules so analysts cannot get them wrong.</p>
 <p>Create a view that calculates revenue the "right" way for this business - only counting items with status <code>'Complete'</code> or <code>'Shipped'</code>, and applying a standard 10% discount for orders with more than 5 items:</p>
 <div class="highlight"><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="k">OR</span><span class="w"> </span><span class="k">REPLACE</span><span class="w"> </span><span class="k">VIEW</span><span class="w"> </span><span class="o">`</span><span class="n">yourname_bq</span><span class="p">.</span><span class="n">vw_revenue</span><span class="o">`</span><span class="w"> </span><span class="k">AS</span>
@@ -863,7 +865,8 @@
 </ul>
 </div>
 <hr>
-<h2 id="part-3-materialized-views-pre-computing-results">Part 3: Materialized Views - Pre-computing Results</h2>
+<h2 id="part-3-materialized-views">Part 3: Materialized Views</h2>
+<p><em>Materialized Views - Pre-computing Results</em></p>
 <p>The revenue query in the previous section joins several tables and aggregates the results. Each time analysts run that query, BigQuery must scan the underlying tables and perform the joins again.</p>
 <p>If the same query is run frequently, this repeated work can increase both <strong>query time</strong> and <strong>data scanned</strong>.</p>
 <p>A <strong>materialized view</strong> stores the result of a query so BigQuery does not need to recompute the full aggregation every time. Instead, queries can read the precomputed results.</p>
@@ -916,7 +919,8 @@
 </div>
 <p>Because the results are already stored, BigQuery can read the precomputed data instead of scanning the full transaction table each time.</p>
 <hr>
-<h2 id="part-4-bigquerys-smart-matching">Part 4: BigQuery's Smart Matching</h2>
+<h2 id="part-4-smart-matching">Part 4: Smart Matching</h2>
+<p><em>BigQuery's Smart Matching</em></p>
 <p>BigQuery has a feature called <strong>automatic query rewriting</strong>. If a query against a base table could be answered by a materialized view, BigQuery may automatically use the materialized view instead - even if you didn't reference it in your query.</p>
 <p>Try this:</p>
 <div class="highlight"><pre><span></span><code><span class="c1">-- Querying the base tables directly</span>
@@ -936,7 +940,7 @@
 <p>Check the <strong>Execution details</strong> tab in the results pane. You may see a note that a materialized view was used. This does not always trigger - it depends on whether BigQuery's optimiser determines it is beneficial - but it shows that materialized views can benefit queries beyond just direct reads.</p>
 <p>Click the <strong>Execution graph</strong> so see more details.</p>
 <hr>
-<h2 id="part-5-understanding-staleness">Part 5: Understanding Staleness</h2>
+<h2 id="part-5-staleness">Part 5: Staleness</h2>
 <p>Materialized views are not always 100% up to date. The <code>refresh_interval_minutes</code> option you set controls how often BigQuery refreshes the stored result.</p>
 <ul>
 <li>In production, a 60-minute refresh is common for reporting data</li>
@@ -951,7 +955,8 @@
 <span class="k">FROM</span><span class="w"> </span><span class="o">`</span><span class="n">yourname_bq</span><span class="o">`</span><span class="p">.</span><span class="n">INFORMATION_SCHEMA</span><span class="p">.</span><span class="n">MATERIALIZED_VIEWS</span><span class="p">;</span>
 </code></pre></div>
 <hr>
-<h2 id="part-6-putting-it-together-a-simple-reporting-layer">Part 6: Putting It Together - A Simple Reporting Layer</h2>
+<h2 id="part-6-simple-reporting-layer">Part 6: Simple Reporting Layer</h2>
+<p><em>Putting It Together - A Simple Reporting Layer</em></p>
 <p>You now have the building blocks of a proper reporting layer. Here is how it fits into a data warehouse architecture:</p>
 <div class="highlight"><pre><span></span><code>Raw / Staging Layer          Core / Warehouse Layer         Reporting / Semantic Layer
 --------------------         ------------------------       -----------------------------
