@@ -745,14 +745,18 @@
 <span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">status</span>
 <span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">item_count</span><span class="w"> </span><span class="k">DESC</span><span class="p">;</span>
 </code></pre></div>
-<p>!!!  question "How many items have been returned? What percentage of all items is that?"</p>
-<div class="admonition info">
-<p class="admonition-title">You will create a binary label:</p>
+<details class="question">
+<summary>How many items have been returned? What percentage of all items is that?</summary>
+<ul>
+<li>18,420 items Returned</li>
+<li>That is 10.15%</li>
+</ul>
+</details>
+<p>We want to create a binary label:</p>
 <ul>
 <li><code>1</code> if the item was returned</li>
 <li><code>0</code> for everything else (Complete, Shipped, Processing, Cancelled).</li>
 </ul>
-</div>
 <hr>
 <h2 id="part-2-build-the-training-dataset">Part 2: Build the Training Dataset</h2>
 <p>A good ML model needs good features - columns that are likely to help predict the outcome.</p>
@@ -804,7 +808,7 @@
 <span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">is_returned</span><span class="p">;</span>
 </code></pre></div>
 <div class="admonition note">
-<p class="admonition-title">Note the class balance.</p>
+<p class="admonition-title">Note the ratio ~ 80 vs 20</p>
 <ul>
 <li>If 90% of items are NOT returned, a model that always predicts "not returned" would be 90% accurate but completely useless.</li>
 <li>This is why accuracy alone is not enough to evaluate a model.</li>
@@ -835,35 +839,38 @@
 </thead>
 <tbody>
 <tr>
-<td><code>model_type</code></td>
+<td>model_type</td>
 <td><code>logistic_reg</code></td>
 <td>Binary classification model</td>
 </tr>
 <tr>
-<td><code>input_label_cols</code></td>
+<td>input_label_cols</td>
 <td><code>is_returned</code></td>
 <td>The column we are predicting</td>
 </tr>
 <tr>
-<td><code>data_split_method</code></td>
+<td>data_split_method</td>
 <td><code>AUTO_SPLIT</code></td>
 <td>BigQuery automatically holds back 20% for testing</td>
 </tr>
 <tr>
-<td><code>max_iterations</code></td>
+<td>max_iterations</td>
 <td><code>20</code></td>
 <td>How many training rounds to run</td>
 </tr>
 <tr>
-<td><code>l2_reg</code></td>
+<td>l2_reg</td>
 <td><code>0.1</code></td>
 <td>Regularisation - prevents the model overfitting to training data</td>
 </tr>
 </tbody>
 </table>
-<blockquote>
-<p><strong>Training takes 2–4 minutes.</strong> While you wait, read Part 4 so you are ready to interpret the results.</p>
-</blockquote>
+<div class="admonition note">
+<p class="admonition-title">Training takes 2–4 minutes.</p>
+<ul>
+<li>While you wait, read Part 4 so you are ready to interpret the results.</li>
+</ul>
+</div>
 <p>You will see the model appear in your dataset in the left panel with a different icon - it is stored alongside your tables and views.</p>
 <hr>
 <h2 id="part-4-evaluate-the-model">Part 4: Evaluate the Model</h2>
@@ -933,9 +940,16 @@
 <span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="k">ABS</span><span class="p">(</span><span class="n">weight</span><span class="p">)</span><span class="w"> </span><span class="k">DESC</span>
 <span class="k">LIMIT</span><span class="w"> </span><span class="mi">20</span><span class="p">;</span>
 </code></pre></div>
-<blockquote>
-<p>Positive weights push the model towards predicting a return. Negative weights push away from it. Which features matter most? Does this make business sense?</p>
-</blockquote>
+<div class="admonition info">
+<p class="admonition-title">Explanation of the weights:</p>
+<ul>
+<li>Positive weights push the model towards predicting a return.</li>
+<li>Negative weights push away from it.</li>
+</ul>
+</div>
+<div class="admonition question">
+<p class="admonition-title">Which features matter most? Does this make business sense?</p>
+</div>
 <hr>
 <h2 id="part-6-make-predictions">Part 6: Make Predictions</h2>
 <p>Now use the model to score new orders. Use recently shipped items - items where the outcome is not yet known:</p>
@@ -981,9 +995,14 @@
 <span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">return_probability</span><span class="w"> </span><span class="k">DESC</span>
 <span class="k">LIMIT</span><span class="w"> </span><span class="mi">50</span><span class="p">;</span>
 </code></pre></div>
-<blockquote>
-<p>The top 50 rows are the shipped orders most likely to be returned. A business might use this list to proactively contact customers or flag orders for warehouse teams.</p>
-</blockquote>
+<div class="admonition note">
+<p class="admonition-title">Notice: <code>ORDER BY return_probability DESC</code></p>
+<ul>
+<li>The top 50 rows are the shipped orders most likely to be returned.</li>
+<li>A business might use this list to proactively contact customers </li>
+<li>Or to flag orders for warehouse teams</li>
+</ul>
+</div>
 <hr>
 <h2 id="part-7-save-predictions-as-a-table">Part 7: Save Predictions as a Table</h2>
 <p>In a real pipeline, you would save predictions back into the warehouse for dashboards and downstream use:</p>
