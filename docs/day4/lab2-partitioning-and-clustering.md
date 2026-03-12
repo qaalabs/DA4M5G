@@ -14,15 +14,18 @@ By the end of this lab you will be able to:
 
 ## Background
 
-In Lab 1 you saw that BigQuery charges by bytes scanned. With millions or billions of rows, this adds up fast. Two of BigQuery's most powerful cost-saving features are:
+In Lab 1 you saw that BigQuery charges by bytes scanned. With millions or billions of rows, this adds up fast.
+
+Two of BigQuery's most powerful cost-saving features are:
 
 **Partitioning** - splits a table into segments based on a column value (usually a date). When you filter on that column, BigQuery only scans the relevant partitions rather than the whole table.
 
 **Clustering** - within each partition, sorts the data by one or more columns. Queries filtering on clustered columns skip large blocks of data automatically.
 
-Think of it like this:
-
-> A library (partitioning) is split into floors by genre. Within each floor (clustering), books are sorted alphabetically by author. Finding a specific book is much faster than searching every shelf in the building.
+!!! success "Think of it like this:"
+    - A library (partitioning) is split into floors by genre.
+    - Within each floor (clustering), books are sorted alphabetically by author.
+    - Finding a specific book is much faster than searching every shelf in the building.
 
 Used together, partitioning and clustering can reduce query costs by **90% or more** on the right workloads.
 
@@ -66,6 +69,7 @@ WHERE DATE(created_at) = '2023-01-01';
 ```
 
 !!! note "Note the bytes scanned. BigQuery had to read the **entire table** to find rows from one day."
+    - Comment out the WHERE clause line to confirm this
 
 ---
 
@@ -80,6 +84,10 @@ AS
 SELECT *
 FROM `bigquery-public-data.thelook_ecommerce.order_items`;
 ```
+
+!!! warning "This query will take long to run!"
+    - Take a note of the run time
+    - Take a note of the slot time
 
 Click the new table in the left panel → **Details** tab. You will see a new field: **Partitioning**.
 
@@ -101,6 +109,7 @@ WHERE DATE(created_at) = '2023-01-01';
 
 !!! note "Compare bytes scanned between Query A and Query B."
     - The partitioned table should scan a tiny fraction of the data.
+    - Around 7MB vs. 2KB
 
 ### Fill in the comparison table:
 
@@ -118,14 +127,14 @@ Partition pruning only works when BigQuery can determine **at query planning tim
 Try these two queries and compare:
 
 ```sql
--- Query C: Direct filter - pruning works ✅
+-- Query C: Direct filter - pruning works
 SELECT COUNT(*)
 FROM `yourname_bq.order_items_partitioned`
 WHERE DATE(created_at) BETWEEN '2023-01-01' AND '2023-03-31';
 ```
 
 ```sql
--- Query D: Wrapping the column in a function - pruning breaks ❌
+-- Query D: Wrapping the column in a function - pruning breaks
 SELECT COUNT(*)
 FROM `yourname_bq.order_items_partitioned`
 WHERE TIMESTAMP_TRUNC(created_at, MONTH) = TIMESTAMP('2023-01-01');
@@ -135,6 +144,8 @@ WHERE TIMESTAMP_TRUNC(created_at, MONTH) = TIMESTAMP('2023-01-01');
     - Query D will scan the whole table even though it looks similar.
     - Whenever you wrap the partition column in a function, BigQuery cannot prune.
     - Always filter directly on the column.
+
+!!! info "Partition pruning depends on how many partitions must be scanned, not just the SQL syntax."
 
 ---
 
