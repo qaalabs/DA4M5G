@@ -86,8 +86,8 @@ FROM `bigquery-public-data.thelook_ecommerce.order_items`;
 ```
 
 !!! warning "This query will take long to run!"
-    - Take a note of the run time
-    - Take a note of the slot time
+    - Take a note of the **Elapsed time**
+    - Take a note of the **Slot time consumed**
 
 Click the new table in the left panel → **Details** tab. You will see a new field: **Partitioning**.
 

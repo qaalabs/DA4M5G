@@ -160,51 +160,69 @@ ORDER BY order_date, revenue DESC;
 
 ## Part 3: Materialized Views - Pre-computing the Results
 
-The revenue view above joins four tables every time it is queried. If analysts run this 50 times a day, that is 50 full scans. A **materialized view** runs the query once and stores the result.
+Here is a **cleaner and safer version** that avoids the BigQuery issues you hit and keeps the teaching point clear.
 
-Create a materialized view that pre-aggregates daily revenue by category:
+---
+
+## Part 3: Materialized Views - Pre-computing Results
+
+The revenue query in the previous section joins several tables and aggregates the results. Each time analysts run that query, BigQuery must scan the underlying tables and perform the joins again.
+
+If the same query is run frequently, this repeated work can increase both **query time** and **data scanned**.
+
+A **materialized view** stores the result of a query so BigQuery does not need to recompute the full aggregation every time. Instead, queries can read the precomputed results.
+
+Create a materialized view that aggregates daily revenue:
 
 ```sql
-CREATE MATERIALIZED VIEW `yourname_bq.mv_daily_revenue_by_category`
-OPTIONS (enable_refresh = TRUE, refresh_interval_minutes = 60)
+CREATE MATERIALIZED VIEW `yourname_bq.mv_daily_revenue`
 AS
 SELECT
-  DATE(o.created_at)  AS order_date,
-  p.category,
-  p.department,
-  COUNT(DISTINCT o.order_id)  AS order_count,
-  COUNT(oi.id)                AS item_count,
-  ROUND(SUM(oi.sale_price), 2) AS total_revenue,
-  ROUND(SUM(p.cost), 2)       AS total_cost,
-  ROUND(SUM(oi.sale_price - p.cost), 2) AS total_profit
-FROM `bigquery-public-data.thelook_ecommerce.orders` o
-JOIN `bigquery-public-data.thelook_ecommerce.order_items` oi
-  ON o.order_id = oi.order_id
-JOIN `bigquery-public-data.thelook_ecommerce.products` p
-  ON oi.product_id = p.id
-WHERE o.status IN ('Complete', 'Shipped')
-GROUP BY 1, 2, 3;
+  DATE(created_at) AS order_date,
+  COUNT(*) AS item_count,
+  SUM(sale_price) AS total_revenue
+FROM `yourname_bq.order_items_baseline`
+GROUP BY order_date;
 ```
 
-!!! note "Note: BigQuery may take a minute or two to build the materialized view the first time."
+!!! note "BigQuery may take a short time to build the materialized view the first time."
+
+Run the original query again
+
+```sql
+SELECT
+  DATE(created_at) AS order_date,
+  COUNT(*) AS item_count,
+  SUM(sale_price) AS total_revenue
+FROM `yourname_bq.order_items_baseline`
+GROUP BY order_date;
+```
+
+Check bytes processed.
+
+!!! info "What you should see"
+    - The first time this query ran it scanned the full table
+    - After creating the materialized view, BigQuery may automatically use the materialized view instead
+    - The bytes processed should now be much smaller
 
 Now query the materialized view:
 
 ```sql
 SELECT
   order_date,
-  category,
-  total_revenue,
-  total_profit,
-  ROUND(total_profit / NULLIF(total_revenue, 0) * 100, 2) AS margin_pct
-FROM `yourname_bq.mv_daily_revenue_by_category`
+  item_count,
+  total_revenue
+FROM `yourname_bq.mv_daily_revenue`
 WHERE order_date >= '2023-01-01'
-ORDER BY order_date DESC, total_revenue DESC;
+ORDER BY order_date DESC;
 ```
 
-!!! info "Compare bytes scanned against the same query on `vw_revenue`."
-    - The materialized view should scan **significantly less data**
-    - It is reading from the stored result, not re-running the joins
+!!! info "Compare bytes processed"
+- Run the same aggregation query directly on `order_items_baseline`
+- Compare the **bytes processed**
+- The materialized view should scan **much less data**
+
+Because the results are already stored, BigQuery can read the precomputed data instead of scanning the full transaction table each time.
 
 ---
 
@@ -231,6 +249,8 @@ GROUP BY 1, 2;
 ```
 
 Check the **Execution details** tab in the results pane. You may see a note that a materialized view was used. This does not always trigger - it depends on whether BigQuery's optimiser determines it is beneficial - but it shows that materialized views can benefit queries beyond just direct reads.
+
+Click the **Execution graph** so see more details.
 
 ---
 
@@ -271,17 +291,12 @@ Create one final view that wraps the materialized view and adds a human-readable
 ```sql
 CREATE OR REPLACE VIEW `yourname_bq.vw_monthly_performance` AS
 SELECT
-  FORMAT_DATE('%Y-%m', order_date)  AS year_month,
-  category,
-  department,
-  SUM(order_count)                  AS orders,
-  SUM(item_count)                   AS items_sold,
-  ROUND(SUM(total_revenue), 2)      AS revenue,
-  ROUND(SUM(total_profit), 2)       AS profit,
-  ROUND(SUM(total_profit) / NULLIF(SUM(total_revenue), 0) * 100, 2) AS margin_pct
-FROM `yourname_bq.mv_daily_revenue_by_category`
-GROUP BY 1, 2, 3
-ORDER BY 1 DESC, revenue DESC;
+  FORMAT_DATE('%Y-%m', order_date) AS year_month,
+  SUM(item_count)                  AS items_sold,
+  ROUND(SUM(total_revenue), 2)     AS revenue
+FROM `yourname_bq.mv_daily_revenue`
+GROUP BY 1
+ORDER BY 1 DESC;
 ```
 
 Query it:
@@ -298,6 +313,16 @@ This is a very small amount of data scanned - the view reads from the materializ
 ---
 
 ## Summary
+
+```
+raw transaction table
+↓
+materialized view (daily aggregation)
+↓
+analyst view (monthly summary)
+↓
+analyst query
+```
 
 | Concept           | Key Point                                                                                           |
 |-------------------|-----------------------------------------------------------------------------------------------------|
