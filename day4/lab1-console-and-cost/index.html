@@ -677,8 +677,6 @@
 
 
 <h1 id="lab-1-exploring-bigquery-understanding-costs">Lab 1: Exploring BigQuery &amp; Understanding Costs</h1>
-<p><strong>Session:</strong> 1 | <strong>Time:</strong> 9:40 – 10:40 | <strong>Duration:</strong> 60 minutes</p>
-<hr>
 <h2 id="learning-objectives">Learning Objectives</h2>
 <p>By the end of this lab you will be able to:</p>
 <ul>
@@ -716,7 +714,7 @@
 <p>Fill in the following:</p>
 <ul>
 <li><strong>Dataset ID:</strong> <code>yourname_bq</code> (e.g. <code>sarah_bq</code>) - use lowercase, no spaces</li>
-<li><strong>Location type:</strong> Region → <code>europe-west2</code> (London)</li>
+<li><strong>Location type:</strong> <code>US (multiple regions in the United States)</code></li>
 <li>Leave everything else as default</li>
 </ul>
 </li>
@@ -733,11 +731,12 @@
 <p>Today you will use <strong>thelook_ecommerce</strong> - a fictional e-commerce company with orders, products, users, and more.</p>
 <h3 id="step-1-find-the-dataset">Step 1: Find the dataset</h3>
 <ol>
-<li>In the left panel, click <strong>+ Add</strong> → <strong>Public datasets</strong></li>
-<li>Search for <code>thelook_ecommerce</code></li>
+<li>In the left panel, click <strong>+ Add data</strong> → <strong>Public datasets</strong></li>
+<li>Search for <code>thelook ecommerce</code></li>
 <li>Click the dataset → <strong>View dataset</strong></li>
+<li>Star the dataset</li>
 </ol>
-<p>You should now see <code>bigquery-public-data.thelook_ecommerce</code> pinned in your left panel.</p>
+<p>You should now see <code>bigquery-public-data.thelook_ecommerce</code> under <strong>Starred</strong> in your left panel.</p>
 <h3 id="step-2-explore-the-tables">Step 2: Explore the tables</h3>
 <p>Expand the dataset and click on each table to explore:</p>
 <table>
@@ -749,12 +748,24 @@
 </thead>
 <tbody>
 <tr>
-<td>orders</td>
-<td>One row per order - customer, status, dates</td>
+<td>distribution_centers</td>
+<td>Warehouse locations</td>
+</tr>
+<tr>
+<td>events</td>
+<td>Events</td>
+</tr>
+<tr>
+<td>inventory_items</td>
+<td>Stock records</td>
 </tr>
 <tr>
 <td>order_items</td>
 <td>One row per item in an order - product, price, status</td>
+</tr>
+<tr>
+<td>orders</td>
+<td>One row per order - customer, status, dates</td>
 </tr>
 <tr>
 <td>products</td>
@@ -764,14 +775,6 @@
 <td>users</td>
 <td>Customer records - name, location, age, gender</td>
 </tr>
-<tr>
-<td>inventory_items</td>
-<td>Stock records</td>
-</tr>
-<tr>
-<td>distribution_centers</td>
-<td>Warehouse locations</td>
-</tr>
 </tbody>
 </table>
 <p><strong>Click on <code>order_items</code></strong> and explore the three tabs:</p>
@@ -780,9 +783,15 @@
 <li><strong>Details</strong> - table size, row count, creation date</li>
 <li><strong>Preview</strong> - sample rows without running a query (and without cost!)</li>
 </ul>
-<div class="admonition question">
-<p class="admonition-title">Question: How many rows are in <code>order_items</code>? How many GB is it?</p>
-</div>
+<details class="question">
+<summary>Question: How many rows are in <code>order_items</code>? How many GB is it?</summary>
+<ul>
+<li>Number of rows: 181,926</li>
+<li>Total logical bytes: 13.02 MB ~ Raw size of the data</li>
+<li>Current physical bytes: 4.41 MB ~ Compressed storage BigQuery is currently using</li>
+<li>Total physical bytes: 35.27 MB ~ Includes historical snapshots</li>
+</ul>
+</details>
 <hr>
 <h2 id="part-2-running-your-first-queries">Part 2: Running Your First Queries</h2>
 <p>Open a new <strong>Query tab</strong> (click the <code>+</code> icon at the top).</p>
@@ -799,15 +808,18 @@
 <blockquote>
 <p><em>"This query will process X MB when run"</em></p>
 </blockquote>
-<p>Note down how many MB were scanned for just 10 rows.</p>
+<p>Note down how many MB were scanned.</p>
+<div class="admonition note">
+<p class="admonition-title">Change the LIMIT? Does the number change?</p>
+</div>
 <hr>
 <h3 id="query-2-the-cost-of-select">Query 2: The cost of SELECT *</h3>
 <div class="highlight"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span>
 <span class="k">FROM</span><span class="w"> </span><span class="o">`</span><span class="n">bigquery</span><span class="o">-</span><span class="k">public</span><span class="o">-</span><span class="k">data</span><span class="p">.</span><span class="n">thelook_ecommerce</span><span class="p">.</span><span class="n">orders</span><span class="o">`</span>
 <span class="k">LIMIT</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span>
 </code></pre></div>
-<p><strong>Before running</strong> - look at the top right of the query editor. You will see a green tick and the estimated bytes. How does this compare to Query 1?</p>
-<p>Run it. Same 10 rows - but how much more data did it scan?</p>
+<p><strong>Before running</strong> - look at the bottom of the query editor. You will see a green tick and the estimated bytes. How does this compare to Query 1?</p>
+<p>Run it. Same rows - but how much more data did it scan?</p>
 <div class="admonition info">
 <p class="admonition-title">Key insight</p>
 <ul>
@@ -851,12 +863,15 @@
 <p>A <strong>dry run</strong> tells BigQuery to estimate bytes without actually executing the query.</p>
 <p>This is essential before running expensive queries on large tables.</p>
 <h3 id="method-1-the-query-editor-validator">Method 1: The query editor validator</h3>
-<p>Every time you type a query, the editor automatically does a dry run. Look at the <strong>top right</strong> of the editor - it shows the estimated bytes processed with a green tick (valid) or red cross (error).</p>
+<p>Every time you type a query, the editor automatically does a dry run. Look at the <strong>bottom</strong> of the editor - it shows the estimated bytes processed with a green tick (valid) or red cross (error).</p>
 <h3 id="method-2-using-the-command-line-bq-cli">Method 2: Using the command line (bq CLI)</h3>
 <p>You won't use this today, but it's useful to know:</p>
 <div class="highlight"><pre><span></span><code>bq<span class="w"> </span>query<span class="w"> </span>--dry_run<span class="w"> </span>--use_legacy_sql<span class="o">=</span><span class="nb">false</span><span class="w"> </span><span class="se">\</span>
 <span class="s1">'SELECT * FROM `bigquery-public-data.thelook_ecommerce.orders`'</span>
 </code></pre></div>
+<div class="admonition info">
+<p>Query successfully validated. Assuming the tables are not modified, running this query will process 6758464 bytes of data."</p>
+</div>
 <h3 id="calculating-cost">Calculating cost</h3>
 <p>BigQuery's on-demand pricing is approximately <strong>$5 per TB</strong> scanned (the first 1 TB per month is free).</p>
 <p>Use this formula:</p>
@@ -900,15 +915,13 @@
 <h3 id="list-all-tables-in-your-dataset">List all tables in your dataset</h3>
 <div class="highlight"><pre><span></span><code><span class="k">SELECT</span>
 <span class="w">  </span><span class="k">table_name</span><span class="p">,</span>
-<span class="w">  </span><span class="n">creation_time</span><span class="p">,</span>
-<span class="w">  </span><span class="k">row_count</span><span class="p">,</span>
-<span class="w">  </span><span class="n">size_bytes</span>
-<span class="k">FROM</span><span class="w"> </span><span class="o">`</span><span class="n">yourname_bq</span><span class="o">`</span><span class="p">.</span><span class="n">INFORMATION_SCHEMA</span><span class="p">.</span><span class="n">TABLE_STORAGE_BY_TABLE</span><span class="p">;</span>
+<span class="w">  </span><span class="n">creation_time</span>
+<span class="k">FROM</span><span class="w"> </span><span class="o">`</span><span class="n">yourname_bq</span><span class="p">.</span><span class="n">INFORMATION_SCHEMA</span><span class="p">.</span><span class="n">TABLES</span><span class="o">`</span><span class="p">;</span>
 </code></pre></div>
 <div class="admonition note">
 <p class="admonition-title">It will be empty for now - that changes in Lab 2!</p>
 </div>
-<h3 id="list-all-columns-in-a-table">List all columns in a table</h3>
+<h3 id="list-all-columns-in-a-table-from-thelook_ecommerce">List all columns in a table from <code>thelook_ecommerce</code></h3>
 <div class="highlight"><pre><span></span><code><span class="k">SELECT</span>
 <span class="w">  </span><span class="k">table_name</span><span class="p">,</span>
 <span class="w">  </span><span class="k">column_name</span><span class="p">,</span>
@@ -925,8 +938,7 @@
 <span class="w">  </span><span class="n">total_bytes_processed</span><span class="p">,</span>
 <span class="w">  </span><span class="n">total_slot_ms</span><span class="p">,</span>
 <span class="w">  </span><span class="n">creation_time</span>
-<span class="k">FROM</span><span class="w"> </span><span class="o">`</span><span class="n">region</span><span class="o">-</span><span class="n">europe</span><span class="o">-</span><span class="n">west2</span><span class="o">`</span><span class="p">.</span><span class="n">INFORMATION_SCHEMA</span><span class="p">.</span><span class="n">JOBS_BY_USER</span>
-<span class="k">WHERE</span><span class="w"> </span><span class="nb">DATE</span><span class="p">(</span><span class="n">creation_time</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">CURRENT_DATE</span><span class="p">()</span>
+<span class="k">FROM</span><span class="w"> </span><span class="o">`</span><span class="n">region</span><span class="o">-</span><span class="n">us</span><span class="o">`</span><span class="p">.</span><span class="n">INFORMATION_SCHEMA</span><span class="p">.</span><span class="n">JOBS_BY_USER</span>
 <span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">creation_time</span><span class="w"> </span><span class="k">DESC</span>
 <span class="k">LIMIT</span><span class="w"> </span><span class="mi">20</span><span class="p">;</span>
 </code></pre></div>

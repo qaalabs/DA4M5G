@@ -688,8 +688,6 @@
 
 
 <h1 id="lab-2-partitioning-clustering">Lab 2: Partitioning &amp; Clustering</h1>
-<p><strong>Session:</strong> 2 | <strong>Time:</strong> 11:00 – 12:10 | <strong>Duration:</strong> 70 minutes</p>
-<hr>
 <h2 id="learning-objectives">Learning Objectives</h2>
 <p>By the end of this lab you will be able to:</p>
 <ul>
@@ -701,13 +699,18 @@
 </ul>
 <hr>
 <h2 id="background">Background</h2>
-<p>In Lab 1 you saw that BigQuery charges by bytes scanned. With millions or billions of rows, this adds up fast. Two of BigQuery's most powerful cost-saving features are:</p>
+<p>In Lab 1 you saw that BigQuery charges by bytes scanned. With millions or billions of rows, this adds up fast.</p>
+<p>Two of BigQuery's most powerful cost-saving features are:</p>
 <p><strong>Partitioning</strong> - splits a table into segments based on a column value (usually a date). When you filter on that column, BigQuery only scans the relevant partitions rather than the whole table.</p>
 <p><strong>Clustering</strong> - within each partition, sorts the data by one or more columns. Queries filtering on clustered columns skip large blocks of data automatically.</p>
-<p>Think of it like this:</p>
-<blockquote>
-<p>A library (partitioning) is split into floors by genre. Within each floor (clustering), books are sorted alphabetically by author. Finding a specific book is much faster than searching every shelf in the building.</p>
-</blockquote>
+<div class="admonition success">
+<p class="admonition-title">Think of it like this:</p>
+<ul>
+<li>A library (partitioning) is split into floors by genre.</li>
+<li>Within each floor (clustering), books are sorted alphabetically by author.</li>
+<li>Finding a specific book is much faster than searching every shelf in the building.</li>
+</ul>
+</div>
 <p>Used together, partitioning and clustering can reduce query costs by <strong>90% or more</strong> on the right workloads.</p>
 <hr>
 <h2 id="setup">Setup</h2>
@@ -738,6 +741,9 @@
 </code></pre></div>
 <div class="admonition note">
 <p class="admonition-title">Note the bytes scanned. BigQuery had to read the <strong>entire table</strong> to find rows from one day.</p>
+<ul>
+<li>Comment out the WHERE clause line to confirm this</li>
+</ul>
 </div>
 <hr>
 <h2 id="part-2-creating-a-partitioned-table">Part 2: Creating a Partitioned Table</h2>
@@ -748,6 +754,13 @@
 <span class="k">SELECT</span><span class="w"> </span><span class="o">*</span>
 <span class="k">FROM</span><span class="w"> </span><span class="o">`</span><span class="n">bigquery</span><span class="o">-</span><span class="k">public</span><span class="o">-</span><span class="k">data</span><span class="p">.</span><span class="n">thelook_ecommerce</span><span class="p">.</span><span class="n">order_items</span><span class="o">`</span><span class="p">;</span>
 </code></pre></div>
+<div class="admonition warning">
+<p class="admonition-title">This query will take long to run!</p>
+<ul>
+<li>Take a note of the run time</li>
+<li>Take a note of the slot time</li>
+</ul>
+</div>
 <p>Click the new table in the left panel → <strong>Details</strong> tab. You will see a new field: <strong>Partitioning</strong>.</p>
 <p>Also click <strong>Partitions</strong> (if available) to see the individual date partitions.</p>
 <p>Now run the same query as before:</p>
@@ -765,6 +778,7 @@
 <p class="admonition-title">Compare bytes scanned between Query A and Query B.</p>
 <ul>
 <li>The partitioned table should scan a tiny fraction of the data.</li>
+<li>Around 7MB vs. 2KB</li>
 </ul>
 </div>
 <h3 id="fill-in-the-comparison-table">Fill in the comparison table:</h3>
@@ -796,12 +810,12 @@
 <h2 id="part-3-partition-pruning-the-rule-that-must-not-be-broken">Part 3: Partition Pruning - The Rule That Must Not Be Broken</h2>
 <p>Partition pruning only works when BigQuery can determine <strong>at query planning time</strong> which partitions to read. This means the filter must directly reference the partition column.</p>
 <p>Try these two queries and compare:</p>
-<div class="highlight"><pre><span></span><code><span class="c1">-- Query C: Direct filter - pruning works ✅</span>
+<div class="highlight"><pre><span></span><code><span class="c1">-- Query C: Direct filter - pruning works</span>
 <span class="k">SELECT</span><span class="w"> </span><span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span>
 <span class="k">FROM</span><span class="w"> </span><span class="o">`</span><span class="n">yourname_bq</span><span class="p">.</span><span class="n">order_items_partitioned</span><span class="o">`</span>
 <span class="k">WHERE</span><span class="w"> </span><span class="nb">DATE</span><span class="p">(</span><span class="n">created_at</span><span class="p">)</span><span class="w"> </span><span class="k">BETWEEN</span><span class="w"> </span><span class="s1">'2023-01-01'</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="s1">'2023-03-31'</span><span class="p">;</span>
 </code></pre></div>
-<div class="highlight"><pre><span></span><code><span class="c1">-- Query D: Wrapping the column in a function - pruning breaks ❌</span>
+<div class="highlight"><pre><span></span><code><span class="c1">-- Query D: Wrapping the column in a function - pruning breaks</span>
 <span class="k">SELECT</span><span class="w"> </span><span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span>
 <span class="k">FROM</span><span class="w"> </span><span class="o">`</span><span class="n">yourname_bq</span><span class="p">.</span><span class="n">order_items_partitioned</span><span class="o">`</span>
 <span class="k">WHERE</span><span class="w"> </span><span class="n">TIMESTAMP_TRUNC</span><span class="p">(</span><span class="n">created_at</span><span class="p">,</span><span class="w"> </span><span class="k">MONTH</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">TIMESTAMP</span><span class="p">(</span><span class="s1">'2023-01-01'</span><span class="p">);</span>
@@ -812,6 +826,9 @@
 <li>Whenever you wrap the partition column in a function, BigQuery cannot prune.</li>
 <li>Always filter directly on the column.</li>
 </ul>
+</div>
+<div class="admonition info">
+<p class="admonition-title">Partition pruning depends on how many partitions must be scanned, not just the SQL syntax.</p>
 </div>
 <hr>
 <h2 id="part-4-adding-clustering">Part 4: Adding Clustering</h2>
