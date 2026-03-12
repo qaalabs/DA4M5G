@@ -556,6 +556,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#part-3-materialized-views-pre-computing-results" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Part 3: Materialized Views - Pre-computing Results
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#part-4-bigquerys-smart-matching" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -864,49 +875,60 @@
 </div>
 <hr>
 <h2 id="part-3-materialized-views-pre-computing-the-results">Part 3: Materialized Views - Pre-computing the Results</h2>
-<p>The revenue view above joins four tables every time it is queried. If analysts run this 50 times a day, that is 50 full scans. A <strong>materialized view</strong> runs the query once and stores the result.</p>
-<p>Create a materialized view that pre-aggregates daily revenue by category:</p>
-<div class="highlight"><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="n">MATERIALIZED</span><span class="w"> </span><span class="k">VIEW</span><span class="w"> </span><span class="o">`</span><span class="n">yourname_bq</span><span class="p">.</span><span class="n">mv_daily_revenue_by_category</span><span class="o">`</span>
-<span class="k">OPTIONS</span><span class="w"> </span><span class="p">(</span><span class="n">enable_refresh</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">TRUE</span><span class="p">,</span><span class="w"> </span><span class="n">refresh_interval_minutes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">60</span><span class="p">)</span>
+<p>Here is a <strong>cleaner and safer version</strong> that avoids the BigQuery issues you hit and keeps the teaching point clear.</p>
+<hr>
+<h2 id="part-3-materialized-views-pre-computing-results">Part 3: Materialized Views - Pre-computing Results</h2>
+<p>The revenue query in the previous section joins several tables and aggregates the results. Each time analysts run that query, BigQuery must scan the underlying tables and perform the joins again.</p>
+<p>If the same query is run frequently, this repeated work can increase both <strong>query time</strong> and <strong>data scanned</strong>.</p>
+<p>A <strong>materialized view</strong> stores the result of a query so BigQuery does not need to recompute the full aggregation every time. Instead, queries can read the precomputed results.</p>
+<p>Create a materialized view that aggregates daily revenue:</p>
+<div class="highlight"><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="n">MATERIALIZED</span><span class="w"> </span><span class="k">VIEW</span><span class="w"> </span><span class="o">`</span><span class="n">yourname_bq</span><span class="p">.</span><span class="n">mv_daily_revenue</span><span class="o">`</span>
 <span class="k">AS</span>
 <span class="k">SELECT</span>
-<span class="w">  </span><span class="nb">DATE</span><span class="p">(</span><span class="n">o</span><span class="p">.</span><span class="n">created_at</span><span class="p">)</span><span class="w">  </span><span class="k">AS</span><span class="w"> </span><span class="n">order_date</span><span class="p">,</span>
-<span class="w">  </span><span class="n">p</span><span class="p">.</span><span class="n">category</span><span class="p">,</span>
-<span class="w">  </span><span class="n">p</span><span class="p">.</span><span class="n">department</span><span class="p">,</span>
-<span class="w">  </span><span class="k">COUNT</span><span class="p">(</span><span class="k">DISTINCT</span><span class="w"> </span><span class="n">o</span><span class="p">.</span><span class="n">order_id</span><span class="p">)</span><span class="w">  </span><span class="k">AS</span><span class="w"> </span><span class="n">order_count</span><span class="p">,</span>
-<span class="w">  </span><span class="k">COUNT</span><span class="p">(</span><span class="n">oi</span><span class="p">.</span><span class="n">id</span><span class="p">)</span><span class="w">                </span><span class="k">AS</span><span class="w"> </span><span class="n">item_count</span><span class="p">,</span>
-<span class="w">  </span><span class="n">ROUND</span><span class="p">(</span><span class="k">SUM</span><span class="p">(</span><span class="n">oi</span><span class="p">.</span><span class="n">sale_price</span><span class="p">),</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">total_revenue</span><span class="p">,</span>
-<span class="w">  </span><span class="n">ROUND</span><span class="p">(</span><span class="k">SUM</span><span class="p">(</span><span class="n">p</span><span class="p">.</span><span class="n">cost</span><span class="p">),</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w">       </span><span class="k">AS</span><span class="w"> </span><span class="n">total_cost</span><span class="p">,</span>
-<span class="w">  </span><span class="n">ROUND</span><span class="p">(</span><span class="k">SUM</span><span class="p">(</span><span class="n">oi</span><span class="p">.</span><span class="n">sale_price</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">cost</span><span class="p">),</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">total_profit</span>
-<span class="k">FROM</span><span class="w"> </span><span class="o">`</span><span class="n">bigquery</span><span class="o">-</span><span class="k">public</span><span class="o">-</span><span class="k">data</span><span class="p">.</span><span class="n">thelook_ecommerce</span><span class="p">.</span><span class="n">orders</span><span class="o">`</span><span class="w"> </span><span class="n">o</span>
-<span class="k">JOIN</span><span class="w"> </span><span class="o">`</span><span class="n">bigquery</span><span class="o">-</span><span class="k">public</span><span class="o">-</span><span class="k">data</span><span class="p">.</span><span class="n">thelook_ecommerce</span><span class="p">.</span><span class="n">order_items</span><span class="o">`</span><span class="w"> </span><span class="n">oi</span>
-<span class="w">  </span><span class="k">ON</span><span class="w"> </span><span class="n">o</span><span class="p">.</span><span class="n">order_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">oi</span><span class="p">.</span><span class="n">order_id</span>
-<span class="k">JOIN</span><span class="w"> </span><span class="o">`</span><span class="n">bigquery</span><span class="o">-</span><span class="k">public</span><span class="o">-</span><span class="k">data</span><span class="p">.</span><span class="n">thelook_ecommerce</span><span class="p">.</span><span class="n">products</span><span class="o">`</span><span class="w"> </span><span class="n">p</span>
-<span class="w">  </span><span class="k">ON</span><span class="w"> </span><span class="n">oi</span><span class="p">.</span><span class="n">product_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">id</span>
-<span class="k">WHERE</span><span class="w"> </span><span class="n">o</span><span class="p">.</span><span class="n">status</span><span class="w"> </span><span class="k">IN</span><span class="w"> </span><span class="p">(</span><span class="s1">'Complete'</span><span class="p">,</span><span class="w"> </span><span class="s1">'Shipped'</span><span class="p">)</span>
-<span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">;</span>
+<span class="w">  </span><span class="nb">DATE</span><span class="p">(</span><span class="n">created_at</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">order_date</span><span class="p">,</span>
+<span class="w">  </span><span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">item_count</span><span class="p">,</span>
+<span class="w">  </span><span class="k">SUM</span><span class="p">(</span><span class="n">sale_price</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">total_revenue</span>
+<span class="k">FROM</span><span class="w"> </span><span class="o">`</span><span class="n">yourname_bq</span><span class="p">.</span><span class="n">order_items_baseline</span><span class="o">`</span>
+<span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">order_date</span><span class="p">;</span>
 </code></pre></div>
 <div class="admonition note">
-<p class="admonition-title">Note: BigQuery may take a minute or two to build the materialized view the first time.</p>
+<p class="admonition-title">BigQuery may take a short time to build the materialized view the first time.</p>
+</div>
+<p>Run the original query again</p>
+<div class="highlight"><pre><span></span><code><span class="k">SELECT</span>
+<span class="w">  </span><span class="nb">DATE</span><span class="p">(</span><span class="n">created_at</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">order_date</span><span class="p">,</span>
+<span class="w">  </span><span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">item_count</span><span class="p">,</span>
+<span class="w">  </span><span class="k">SUM</span><span class="p">(</span><span class="n">sale_price</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">total_revenue</span>
+<span class="k">FROM</span><span class="w"> </span><span class="o">`</span><span class="n">yourname_bq</span><span class="p">.</span><span class="n">order_items_baseline</span><span class="o">`</span>
+<span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">order_date</span><span class="p">;</span>
+</code></pre></div>
+<p>Check bytes processed.</p>
+<div class="admonition info">
+<p class="admonition-title">What you should see</p>
+<ul>
+<li>The first time this query ran it scanned the full table</li>
+<li>After creating the materialized view, BigQuery may automatically use the materialized view instead</li>
+<li>The bytes processed should now be much smaller</li>
+</ul>
 </div>
 <p>Now query the materialized view:</p>
 <div class="highlight"><pre><span></span><code><span class="k">SELECT</span>
 <span class="w">  </span><span class="n">order_date</span><span class="p">,</span>
-<span class="w">  </span><span class="n">category</span><span class="p">,</span>
-<span class="w">  </span><span class="n">total_revenue</span><span class="p">,</span>
-<span class="w">  </span><span class="n">total_profit</span><span class="p">,</span>
-<span class="w">  </span><span class="n">ROUND</span><span class="p">(</span><span class="n">total_profit</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="k">NULLIF</span><span class="p">(</span><span class="n">total_revenue</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">100</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">margin_pct</span>
-<span class="k">FROM</span><span class="w"> </span><span class="o">`</span><span class="n">yourname_bq</span><span class="p">.</span><span class="n">mv_daily_revenue_by_category</span><span class="o">`</span>
+<span class="w">  </span><span class="n">item_count</span><span class="p">,</span>
+<span class="w">  </span><span class="n">total_revenue</span>
+<span class="k">FROM</span><span class="w"> </span><span class="o">`</span><span class="n">yourname_bq</span><span class="p">.</span><span class="n">mv_daily_revenue</span><span class="o">`</span>
 <span class="k">WHERE</span><span class="w"> </span><span class="n">order_date</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="s1">'2023-01-01'</span>
-<span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">order_date</span><span class="w"> </span><span class="k">DESC</span><span class="p">,</span><span class="w"> </span><span class="n">total_revenue</span><span class="w"> </span><span class="k">DESC</span><span class="p">;</span>
+<span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">order_date</span><span class="w"> </span><span class="k">DESC</span><span class="p">;</span>
 </code></pre></div>
 <div class="admonition info">
-<p class="admonition-title">Compare bytes scanned against the same query on <code>vw_revenue</code>.</p>
-<ul>
-<li>The materialized view should scan <strong>significantly less data</strong></li>
-<li>It is reading from the stored result, not re-running the joins</li>
-</ul>
+<p class="admonition-title">Compare bytes processed</p>
 </div>
+<ul>
+<li>Run the same aggregation query directly on <code>order_items_baseline</code></li>
+<li>Compare the <strong>bytes processed</strong></li>
+<li>The materialized view should scan <strong>much less data</strong></li>
+</ul>
+<p>Because the results are already stored, BigQuery can read the precomputed data instead of scanning the full transaction table each time.</p>
 <hr>
 <h2 id="part-4-bigquerys-smart-matching">Part 4: BigQuery's Smart Matching</h2>
 <p>BigQuery has a feature called <strong>automatic query rewriting</strong>. If a query against a base table could be answered by a materialized view, BigQuery may automatically use the materialized view instead - even if you didn't reference it in your query.</p>
@@ -926,6 +948,7 @@
 <span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span>
 </code></pre></div>
 <p>Check the <strong>Execution details</strong> tab in the results pane. You may see a note that a materialized view was used. This does not always trigger - it depends on whether BigQuery's optimiser determines it is beneficial - but it shows that materialized views can benefit queries beyond just direct reads.</p>
+<p>Click the <strong>Execution graph</strong> so see more details.</p>
 <hr>
 <h2 id="part-5-understanding-staleness">Part 5: Understanding Staleness</h2>
 <p>Materialized views are not always 100% up to date. The <code>refresh_interval_minutes</code> option you set controls how often BigQuery refreshes the stored result.</p>
@@ -953,17 +976,12 @@ thelook_ecommerce            order_items_partitioned        vw_order_summary
 <p>Create one final view that wraps the materialized view and adds a human-readable month label - the kind of thing an analyst or dashboard would consume:</p>
 <div class="highlight"><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="k">OR</span><span class="w"> </span><span class="k">REPLACE</span><span class="w"> </span><span class="k">VIEW</span><span class="w"> </span><span class="o">`</span><span class="n">yourname_bq</span><span class="p">.</span><span class="n">vw_monthly_performance</span><span class="o">`</span><span class="w"> </span><span class="k">AS</span>
 <span class="k">SELECT</span>
-<span class="w">  </span><span class="n">FORMAT_DATE</span><span class="p">(</span><span class="s1">'%Y-%m'</span><span class="p">,</span><span class="w"> </span><span class="n">order_date</span><span class="p">)</span><span class="w">  </span><span class="k">AS</span><span class="w"> </span><span class="n">year_month</span><span class="p">,</span>
-<span class="w">  </span><span class="n">category</span><span class="p">,</span>
-<span class="w">  </span><span class="n">department</span><span class="p">,</span>
-<span class="w">  </span><span class="k">SUM</span><span class="p">(</span><span class="n">order_count</span><span class="p">)</span><span class="w">                  </span><span class="k">AS</span><span class="w"> </span><span class="n">orders</span><span class="p">,</span>
-<span class="w">  </span><span class="k">SUM</span><span class="p">(</span><span class="n">item_count</span><span class="p">)</span><span class="w">                   </span><span class="k">AS</span><span class="w"> </span><span class="n">items_sold</span><span class="p">,</span>
-<span class="w">  </span><span class="n">ROUND</span><span class="p">(</span><span class="k">SUM</span><span class="p">(</span><span class="n">total_revenue</span><span class="p">),</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w">      </span><span class="k">AS</span><span class="w"> </span><span class="n">revenue</span><span class="p">,</span>
-<span class="w">  </span><span class="n">ROUND</span><span class="p">(</span><span class="k">SUM</span><span class="p">(</span><span class="n">total_profit</span><span class="p">),</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w">       </span><span class="k">AS</span><span class="w"> </span><span class="n">profit</span><span class="p">,</span>
-<span class="w">  </span><span class="n">ROUND</span><span class="p">(</span><span class="k">SUM</span><span class="p">(</span><span class="n">total_profit</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="k">NULLIF</span><span class="p">(</span><span class="k">SUM</span><span class="p">(</span><span class="n">total_revenue</span><span class="p">),</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">100</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">margin_pct</span>
-<span class="k">FROM</span><span class="w"> </span><span class="o">`</span><span class="n">yourname_bq</span><span class="p">.</span><span class="n">mv_daily_revenue_by_category</span><span class="o">`</span>
-<span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span>
-<span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="k">DESC</span><span class="p">,</span><span class="w"> </span><span class="n">revenue</span><span class="w"> </span><span class="k">DESC</span><span class="p">;</span>
+<span class="w">  </span><span class="n">FORMAT_DATE</span><span class="p">(</span><span class="s1">'%Y-%m'</span><span class="p">,</span><span class="w"> </span><span class="n">order_date</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">year_month</span><span class="p">,</span>
+<span class="w">  </span><span class="k">SUM</span><span class="p">(</span><span class="n">item_count</span><span class="p">)</span><span class="w">                  </span><span class="k">AS</span><span class="w"> </span><span class="n">items_sold</span><span class="p">,</span>
+<span class="w">  </span><span class="n">ROUND</span><span class="p">(</span><span class="k">SUM</span><span class="p">(</span><span class="n">total_revenue</span><span class="p">),</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w">     </span><span class="k">AS</span><span class="w"> </span><span class="n">revenue</span>
+<span class="k">FROM</span><span class="w"> </span><span class="o">`</span><span class="n">yourname_bq</span><span class="p">.</span><span class="n">mv_daily_revenue</span><span class="o">`</span>
+<span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="mi">1</span>
+<span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="k">DESC</span><span class="p">;</span>
 </code></pre></div>
 <p>Query it:</p>
 <div class="highlight"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span>
@@ -974,6 +992,14 @@ thelook_ecommerce            order_items_partitioned        vw_order_summary
 <p>This is a very small amount of data scanned - the view reads from the materialized view, which has already done the heavy lifting.</p>
 <hr>
 <h2 id="summary">Summary</h2>
+<div class="highlight"><pre><span></span><code>raw transaction table
+↓
+materialized view (daily aggregation)
+↓
+analyst view (monthly summary)
+↓
+analyst query
+</code></pre></div>
 <table>
 <thead>
 <tr>
