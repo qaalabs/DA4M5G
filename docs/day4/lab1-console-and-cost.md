@@ -1,9 +1,5 @@
 # Lab 1: Exploring BigQuery & Understanding Costs
 
-**Session:** 1 | **Time:** 9:40 – 10:40 | **Duration:** 60 minutes
-
----
-
 ## Learning Objectives
 
 By the end of this lab you will be able to:

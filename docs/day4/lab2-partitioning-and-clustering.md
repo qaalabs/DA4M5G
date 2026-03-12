@@ -1,9 +1,5 @@
 # Lab 2: Partitioning & Clustering
 
-**Session:** 2 | **Time:** 11:00 – 12:10 | **Duration:** 70 minutes
-
----
-
 ## Learning Objectives
 
 By the end of this lab you will be able to:

@@ -1,9 +1,5 @@
 # Lab 3: Views & Materialized Views
 
-**Session:** 3 | **Time:** 13:20 – 14:30 | **Duration:** 70 minutes
-
----
-
 ## Learning Objectives
 
 By the end of this lab you will be able to:

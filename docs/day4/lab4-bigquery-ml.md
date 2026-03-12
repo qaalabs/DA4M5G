@@ -1,9 +1,5 @@
 # Lab 4: BigQuery ML - Predicting Order Returns
 
-**Session:** 4 | **Time:** 14:50 – 15:50 | **Duration:** 60 minutes
-
----
-
 ## Learning Objectives
 
 By the end of this lab you will be able to:
