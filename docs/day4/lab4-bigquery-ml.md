@@ -59,11 +59,14 @@ GROUP BY status
 ORDER BY item_count DESC;
 ```
 
-!!!  question "How many items have been returned? What percentage of all items is that?"
+??? question "How many items have been returned? What percentage of all items is that?"
+    - 18,420 items Returned
+    - That is 10.15%
 
-!!! info "You will create a binary label:"
-    - `1` if the item was returned
-    - `0` for everything else (Complete, Shipped, Processing, Cancelled).
+We want to create a binary label:
+
+- `1` if the item was returned
+- `0` for everything else (Complete, Shipped, Processing, Cancelled).
 
 ---
 
@@ -124,7 +127,7 @@ FROM `yourname_bq.returns_training_data`
 GROUP BY is_returned;
 ```
 
-!!! note "Note the class balance."
+!!! note "Note the ratio ~ 80 vs 20"
     - If 90% of items are NOT returned, a model that always predicts "not returned" would be 90% accurate but completely useless.
     - This is why accuracy alone is not enough to evaluate a model.
 
@@ -149,15 +152,16 @@ FROM `yourname_bq.returns_training_data`;
 
 **What these options mean:**
 
-| Option              | Value          | Meaning                                                          |
-|---------------------|----------------|------------------------------------------------------------------|
-| `model_type`        | `logistic_reg` | Binary classification model                                      |
-| `input_label_cols`  | `is_returned`  | The column we are predicting                                     |
-| `data_split_method` | `AUTO_SPLIT`   | BigQuery automatically holds back 20% for testing                |
-| `max_iterations`    | `20`           | How many training rounds to run                                  |
-| `l2_reg`            | `0.1`          | Regularisation - prevents the model overfitting to training data |
+| Option            | Value          | Meaning                                                          |
+|-------------------|----------------|------------------------------------------------------------------|
+| model_type        | `logistic_reg` | Binary classification model                                      |
+| input_label_cols  | `is_returned`  | The column we are predicting                                     |
+| data_split_method | `AUTO_SPLIT`   | BigQuery automatically holds back 20% for testing                |
+| max_iterations    | `20`           | How many training rounds to run                                  |
+| l2_reg            | `0.1`          | Regularisation - prevents the model overfitting to training data |
 
-> **Training takes 2–4 minutes.** While you wait, read Part 4 so you are ready to interpret the results.
+!!! note "Training takes 2–4 minutes."
+    - While you wait, read Part 4 so you are ready to interpret the results.
 
 You will see the model appear in your dataset in the left panel with a different icon - it is stored alongside your tables and views.
 
@@ -211,7 +215,11 @@ ORDER BY ABS(weight) DESC
 LIMIT 20;
 ```
 
-> Positive weights push the model towards predicting a return. Negative weights push away from it. Which features matter most? Does this make business sense?
+!!! info "Explanation of the weights:"
+    - Positive weights push the model towards predicting a return.
+    - Negative weights push away from it.
+
+!!! question "Which features matter most? Does this make business sense?"
 
 ---
 
@@ -263,7 +271,10 @@ ORDER BY return_probability DESC
 LIMIT 50;
 ```
 
-> The top 50 rows are the shipped orders most likely to be returned. A business might use this list to proactively contact customers or flag orders for warehouse teams.
+!!! note "Notice: `ORDER BY return_probability DESC`"
+    - The top 50 rows are the shipped orders most likely to be returned.
+    - A business might use this list to proactively contact customers 
+    - Or to flag orders for warehouse teams
 
 ---
 
@@ -326,14 +337,14 @@ ORDER BY avg_return_prob_pct DESC;
 
 ## Summary
 
-| Concept | Key Point |
-|---------|-----------|
-| BigQuery ML | Train and predict in SQL - no data movement, no Python required |
-| Training data | Label + features - quality of features matters more than model complexity |
-| AUTO_SPLIT | BigQuery automatically splits data into training and test sets |
-| Evaluation metrics | Accuracy alone is misleading - use precision, recall, F1, and AUC |
-| Predictions | `ML.PREDICT` returns a probability score - you choose the threshold for action |
-| Production pattern | Save predictions as a table - feed downstream dashboards and pipelines |
+| Concept            | Key Point                                                                      |
+|--------------------|--------------------------------------------------------------------------------|
+| BigQuery ML        | Train and predict in SQL - no data movement, no Python required                |
+| Training data      | Label + features - quality of features matters more than model complexity      |
+| AUTO_SPLIT         | BigQuery automatically splits data into training and test sets                 |
+| Evaluation metrics | Accuracy alone is misleading - use precision, recall, F1, and AUC              |
+| Predictions        | `ML.PREDICT` returns a probability score - you choose the threshold for action |
+| Production pattern | Save predictions as a table - feed downstream dashboards and pipelines         |
 
 ---
 
