@@ -545,17 +545,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#part-3-materialized-views-pre-computing-the-results" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Part 3: Materialized Views - Pre-computing the Results
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#part-3-materialized-views-pre-computing-results" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -874,9 +863,6 @@
 </ul>
 </div>
 <hr>
-<h2 id="part-3-materialized-views-pre-computing-the-results">Part 3: Materialized Views - Pre-computing the Results</h2>
-<p>Here is a <strong>cleaner and safer version</strong> that avoids the BigQuery issues you hit and keeps the teaching point clear.</p>
-<hr>
 <h2 id="part-3-materialized-views-pre-computing-results">Part 3: Materialized Views - Pre-computing Results</h2>
 <p>The revenue query in the previous section joins several tables and aggregates the results. Each time analysts run that query, BigQuery must scan the underlying tables and perform the joins again.</p>
 <p>If the same query is run frequently, this repeated work can increase both <strong>query time</strong> and <strong>data scanned</strong>.</p>
@@ -922,12 +908,12 @@
 </code></pre></div>
 <div class="admonition info">
 <p class="admonition-title">Compare bytes processed</p>
-</div>
 <ul>
 <li>Run the same aggregation query directly on <code>order_items_baseline</code></li>
 <li>Compare the <strong>bytes processed</strong></li>
 <li>The materialized view should scan <strong>much less data</strong></li>
 </ul>
+</div>
 <p>Because the results are already stored, BigQuery can read the precomputed data instead of scanning the full transaction table each time.</p>
 <hr>
 <h2 id="part-4-bigquerys-smart-matching">Part 4: BigQuery's Smart Matching</h2>
