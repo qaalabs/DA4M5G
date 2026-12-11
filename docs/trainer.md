@@ -1,50 +1,93 @@
 # Trainer Notes
 
-## Day 1 - Theory
+## Day 1 ~ Data Warehouse Theory
 
 ### Session 1
 
+- `09:30` **Slides**: 🌅 Welcome to Day 1 DA4 Module 5G (10 mins)
+- `10:00` Module overview - one warehouse, three platforms (10 mins)
+- `10:10` **Discussion**: Learner introductions - the data platforms you use at work (30 mins)
 
 ### Session 2
 
+- `11:00` 0.1 - OLTP vs OLAP (20 mins)
+- `11:20` **Discussion**: Your systems: OLTP or OLAP? (10 mins)
+- `11:30` **Demo**: 1.1 - Step 1: Create database and load Sales.txt (20 mins)
+- `11:50` **Activity**: 1.2 - Step 1: Load the staging table (20 mins)
 
 ### Session 3
 
+- `13:20` **Demo**: 1.3 - Step 2: Create and populate dim tables (20 mins)
+- `13:40` **Activity**: 1.4 - Step 2: Learners repeat the demo (10 mins)
+- `13:50` **Practice**: 1.5 - Step 2: Region and Customer (10 mins)
+- `14:00` **Demo**: 1.6 - Step 2 solution: Region and Customer (10 mins)
+- `14:10` **Practice**: 1.7 - Step 2: Product and Country (10 mins)
+- `14:20` **Demo**: 1.8 - Step 2 solution: Product and Country (10 mins)
 
 ### Session 4
 
+- `14:50` **Demo**: 1.9 - Step 3: Create and populate the fact table (20 mins)
+- `15:10` **Activity**: 1.10 - Step 3: Build FACTSale (20 mins)
+- `15:30` **Discussion**: Staging to dims to fact - reading the snowflake (20 mins)
 
 ---
 
-## Day 2 - Building
+## Day 2 ~ Building a Data Warehouse
 
 ### Session 1
 
+- `09:30` **Slides**: 🌅 Welcome to Day 2 DA4 Module 5G (10 mins)
+- `09:50` Monday recap - staging, dims, fact (10 mins)
+- `10:00` **Demo**: 2.1 - Step 1: Load Superstore.csv (BULK INSERT) (10 mins)
+- `10:10` **Activity**: 2.2 - Step 1: Load the staging table (10 mins)
+- `10:20` **Practice**: 2.3 - Step 2: Create the dim tables (20 mins)
 
 ### Session 2
 
+- `11:00` **Demo**: 2.4 - Step 2 solution: when the business key isn't unique (20 mins)
+- `11:20` **Practice**: 2.5 - Step 3: Populate the dim tables (30 mins)
+- `11:50` **Demo**: 2.6 - Step 3 solution: check the row counts (20 mins)
 
 ### Session 3
 
+- `13:20` **Demo**: 2.7 - Step 4: dimDate (20 mins)
+- `13:40` **Demo**: 2.8 - Step 5: Create FACTOrderItem (10 mins)
+- `13:50` **Practice**: 2.9 - Step 5: Populate the fact table (30 mins)
+- `14:20` **Demo**: 2.10 - Step 5 solution: 9,994 or 10,372? (10 mins)
 
 ### Session 4
 
+- `14:50` Design a Data Warehouse - brief (10 mins)
+- `15:00` **Breakout**: 👥 Design a Data Warehouse (30 mins)
+- `15:30` **Report-Back**: Design a Data Warehouse - share (20 mins)
 
 ---
 
-## Day 3 - DataLake
+## Day 3 ~ Build a DW in Google Colab
 
 ### Session 1
 
+- `09:30` **Slides**: 🌅 Welcome to Day 3 DA4 Module 5G (10 mins)
+- `09:40` Tuesday's warehouse - the counts to match today (10 mins)
+- `09:50` **Slides**: [Google Colab](slides/google-colab.md) (10 mins)
+- `10:00` **Practice**: Notebook 1 - Colab and the staging table (40 mins)
 
 ### Session 2
 
+- `11:00` **Discussion**: Staging in SQL Server vs pandas (10 mins)
+- `11:10` **Demo**: Notebook 2 - SQL to pandas: dimShipMode and dimProduct (20 mins)
+- `11:30` **Practice**: Notebook 2 - dimCustomer, dimGeog and dimDate (40 mins)
 
 ### Session 3
 
+- `13:20` **Practice**: Notebook 2 - Fact table and Tuesday's check (30 mins)
+- `13:50` **Discussion**: Same warehouse? Compare with Tuesday's counts (20 mins)
+- `14:10` **Demo**: Notebook 3 - Authenticate and load into your own dataset (20 mins)
 
 ### Session 4
 
+- `14:50` **Practice**: Notebook 3 - Load and query your warehouse in BigQuery (40 mins)
+- `15:30` **Discussion**: One warehouse, three tools - what an ETL tool does (20 mins)
 
 ---
 
@@ -52,42 +95,55 @@
 
 ### Session 1
 
-- LAB1-INTRO
-- **Practice**: [Lab 1 - Columnar Storage Concept](day4/lab1-console-and-cost.md)
-- **Discussion**: LAB1-DEBRIEF
+- `09:30` **Slides**: [🌅 Welcome to Day 4 DA4 Module 5G](day4/trainer-delivery-approach.md) (10 mins)
+- `09:40` Lab 1 - Console and cost (10 mins)
+- `09:50` **Practice**: [Lab 1 - Columnar storage concept](day4/lab1-console-and-cost.md) (40 mins)
+- `10:30` **Discussion**: Lab 1 - Debrief (10 mins)
 
 ### Session 2
 
-- LAB2-INTRO
-- **Practice**: [Lab 2 - Partitioning Analogy](day4/lab2-partitioning-and-clustering.md)
-- **Discussion**: LAB2-DEBRIEF
+- `11:00` Lab 2 - Partitioning and clustering (10 mins)
+- `11:10` **Practice**: [Lab 2 - Partitioning analogy](day4/lab2-partitioning-and-clustering.md) (50 mins)
+- `12:00` **Discussion**: Lab 2 - Debrief (10 mins)
 
 ### Session 3
 
-- LAB3-INTRO
-- **Practice**: [Lab 3 - Reporting Layer Architecture](day4/lab3-views-and-materialized-views.md)
-- **Discussion**: LAB3-DEBRIEF
+- `13:20` Lab 3 - A reporting layer on your warehouse (10 mins)
+- `13:30` **Practice**: [Lab 3 - Cubes on your warehouse](day4/lab3-views-and-materialized-views.md) (50 mins)
+- `14:20` **Discussion**: Lab 3 - Debrief (10 mins)
 
 ### Session 4
 
-- LAB4-INTRO
-- **Practice**: [Lab 4 - BQML](day4/lab4-bigquery-ml.md)
-- **Discussion**: LAB4-DEBRIEF
+- `14:50` Lab 4 - BigQuery ML (10 mins)
+- `15:00` **Practice**: [Lab 4 - BQML](day4/lab4-bigquery-ml.md) (40 mins)
+- `15:40` **Discussion**: Lab 4 - Debrief (10 mins)
 
 ---
 
-## Day 5 - Testing
+## Day 5 ~ Testing and Reporting
 
 ### Session 1
 
+- `09:30` **Slides**: 🌅 Welcome to Day 5 DA4 Module 5G (10 mins)
+- `09:40` Thursday recap - your reporting layer (10 mins)
+- `09:50` 5.1 - Testing a DW: entity, column, record, value (20 mins)
+- `10:10` **Demo**: [5.2 - Your first test: staging vs fact](day5/lab5-testing.md) (20 mins)
+- `10:30` Test your warehouse - brief (10 mins)
 
 ### Session 2
 
+- `11:00` **Breakout**: [👥 Test your warehouse and reporting views](day5/lab5-testing.md) (50 mins)
+- `11:50` **Report-Back**: What did your tests find? (20 mins)
 
 ### Session 3
 
+- `13:20` **Demo**: [5.3 - Model solution: raise it, don't fix it](day5/testing-model-solution.md) (20 mins)
+- `13:40` **Demo**: [From Tableau to Looker Studio](day5/lab5-looker-studio.md) (20 mins)
+- `14:00` **Practice**: [Looker Studio on your reporting layer](day5/lab5-looker-studio.md) (30 mins)
 
 ### Session 4
 
+- `14:50` **Report-Back**: Show your report (20 mins)
+- `15:10` **Discussion**: The week: one warehouse, built, moved, tested, reported (20 mins)
 
 ---

@@ -1,17 +1,32 @@
 [project]
-site_name = "Module 5 - Building Data Warehouses with Google Cloud"
+site_name = "Module 5 - Data Warehouses with Google Cloud"
 dev_addr = "0.0.0.0:8000"
 
 nav = [
   {"Overview" = "index.md"},
   {"Agenda" = [
+    {"Day 1" = "agenda/day1.md"},
+    {"Day 2" = "agenda/day2.md"},
     {"Day 4" = "agenda/day4.md"},
+    {"Day 5" = "agenda/day5.md"},
+  ]},
+  {"Day 1 ~ Data Warehouse Theory" = [
+    {"🖥️ VM setup" = "https://storage.googleapis.com/ingwane-qa-files/DA4-M5G.zip"},
+  ]},
+  {"Day 2 ~ Building a Data Warehouse" = [
+    {"🖥️ VM setup" = "https://storage.googleapis.com/ingwane-qa-files/DA4-M5G.zip"},
   ]},
   {"Day 4 - BigQuery" = [
-    {"Lab 1 - Columnar Storage Concept" = "day4/lab1-console-and-cost.md"},
-    {"Lab 2 - Partitioning Analogy" = "day4/lab2-partitioning-and-clustering.md"},
-    {"Lab 3 - Reporting Layer Architecture" = "day4/lab3-views-and-materialized-views.md"},
+    {"Lab 1 - Columnar storage concept" = "day4/lab1-console-and-cost.md"},
+    {"Lab 2 - Partitioning analogy" = "day4/lab2-partitioning-and-clustering.md"},
+    {"Lab 3 - Cubes on your warehouse" = "day4/lab3-views-and-materialized-views.md"},
     {"Lab 4 - BQML" = "day4/lab4-bigquery-ml.md"},
+  ]},
+  {"Day 5 ~ Testing and Reporting" = [
+    {"5.2 - Your first test: staging vs fact" = "day5/lab5-testing.md"},
+    {"👥 Test your warehouse and reporting views" = "day5/lab5-testing.md"},
+    {"From Tableau to Looker Studio" = "day5/lab5-looker-studio.md"},
+    {"Looker Studio on your reporting layer" = "day5/lab5-looker-studio.md"},
   ]},
   {"Resources" = "resources.md"},
 ]
