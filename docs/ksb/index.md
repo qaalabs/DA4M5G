@@ -1,22 +1,8 @@
 # Course: DA4 - Module 5
+> Knowledge, Skills, and Behaviours (KSBs) are the core attributes which you need to be competent in, to excel in your profession and to pass the end-point assessment (EPA) as part of this apprenticeship.
 
-## Behaviour:
-
-B1: Maintain a productive, professional and secure working environment
-
-B2: Show initiative, being resourceful when faced with a problem and taking responsibility for solving problems within their own remit
-
-B3: Work independently and collaboratively
-
-B4: Logical and analytical
-
-B5: Identify issues quickly, investigating and solving complex problems and applying appropriate solutions. Ensures the true root cause of any problem is found and a solution is identified which prevents recurrence
-
-B6: Resilient - viewing obstacles as challenges and learning from failure
-
-B7: Adaptable to changing contexts within the scope of a project, direction of the organisation or Data Analyst role
-
-## Knowledge:
+## Knowledge
+> Knowledge refers to the learning you acquire whilst on your apprenticeship. It's the information covered in the Discover stage and Practise stage activities. Some of the knowledge will be generic, and some will be more specific to your role.
 
 K6: The fundamentals of data structures, database system design, implementation and maintenance
 
@@ -30,7 +16,9 @@ K11: Approaches to organisational tools and methods for data analysis
 
 K12: Organisational data architecture
 
-## Skill:
+
+## Skill
+> Skills refer to how you apply the knowledge you have gained in your job. You will develop your skills as you progress through the modules, utilising your on and off-the-job training.
 
 S1: Use data systems securely to meet requirements and in line with organisational procedures and legislation including principles of Privacy by Design
 
@@ -55,3 +43,22 @@ S13: Use a range of analytical techniques such as data mining, time series forec
 S14: Collate and interpret qualitative and quantitative data and convert into infographics, reports, tables, dashboards and graphs
 
 S15: Select and apply the most appropriate data tools to achieve the optimum outcome
+
+
+## Behaviour
+> Behaviours are the way in which you work, and your mindset. You need to act in a way that is appropriate for your organisation and profession.
+
+B1: Maintain a productive, professional and secure working environment
+
+B2: Show initiative, being resourceful when faced with a problem and taking responsibility for solving problems within their own remit
+
+B3: Work independently and collaboratively
+
+B4: Logical and analytical
+
+B5: Identify issues quickly, investigating and solving complex problems and applying appropriate solutions. Ensures the true root cause of any problem is found and a solution is identified which prevents recurrence
+
+B6: Resilient - viewing obstacles as challenges and learning from failure
+
+B7: Adaptable to changing contexts within the scope of a project, direction of the organisation or Data Analyst role
+
