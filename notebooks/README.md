@@ -1,29 +1,34 @@
-# Notebooks
+# Notebooks - Wednesday (Day 3)
 
-For IAM, here's what you need to do tonight in the GCP console:
+Three Colab notebooks that rebuild Tuesday's SQL Server warehouse (`DW_Superstore_Manual`) in pandas and load it into BigQuery. Same tables, columns and row counts as Tuesday:
 
-**1. Create the project**
+| Table | Rows |
+|---|---|
+| SuperstoreStaging | 9,994 |
+| dimShipMode | 4 |
+| dimGeog | 632 |
+| dimProduct | 1,894 |
+| dimCustomer | 794 |
+| dimDate | 1,458 |
+| FACTOrderItem | 9,994 |
 
-Go to https://console.cloud.google.com, create a new project called `ingwane-da4-608`
+- `nbN_learner.ipynb` - what learners get. Task cells are empty; each task has an empty "✅ TASK N SOLUTION" heading for the trainer to paste the solution under.
+- `nbN_solution.ipynb` - the same notebook with every task answered. All code cells have been run end to end (BigQuery calls stubbed, SQL checked against the same tables).
+- The paste-in solutions are in `labs-ingwane/da4m5g/solutions/nbN.txt`.
 
-**2. Enable the BigQuery API**
+The data is read from `https://storage.googleapis.com/ingwane-da4/Superstore.csv` (identical to the copy in the learner zip).
 
-In the project, go to APIs & Services → Enable APIs → search for BigQuery API → Enable it.
+## GCP setup before Wednesday
 
-**3. Create the dataset**
+Notebook 3 has each learner create their **own** dataset, `yourname_dw` (location US), and load the seven tables into it. That dataset is then used on Thursday (reporting layer) and Friday (testing). Thursday's Lab 1 sandbox `yourname_bq` is separate.
 
-Go to BigQuery → your project → Create Dataset → call it `superstore_dw`, leave everything else as default.
+1. **Project** - the notebooks use `ingwane-da4-611`. Check it exists and has billing before the day; if you use a different project, change `PROJECT_ID` in Notebook 3 (and the console step text).
+2. **BigQuery API** - enabled in the project.
+3. **Roles for learners** (grant to the learners' Google Group, or to each Gmail address):
+    - **BigQuery User** (`roles/bigquery.user`) - lets them create their own dataset and run jobs
+    - **BigQuery Data Editor** - create and replace tables
+    - **BigQuery Job User** - run queries and load jobs
+    - **BigQuery Read Session User** - read results back through the Storage API (used by `to_dataframe()`)
+4. **Sign-in** - learners sign in with the Google account that has those roles. Colab asks for access to Google Drive and their profile; they click Allow.
 
-**4. Add learners**
-
-Go to IAM & Admin → IAM → Grant Access. For each Gmail address you need to add three roles:
-
-- **BigQuery Data Editor** - lets them create and write tables in the dataset
-- **BigQuery Job User** - lets them actually run queries and jobs
-- **BigQuery Read Session User** - read data back via Storage API
-
-Without both roles it won't work. Data Editor alone is not enough - they need Job User to execute anything.
-
-**5. Tomorrow morning**
-
-Ask learners to drop their Gmail in the chat, add them live during the Notebook 1 session. Takes about 2 minutes per person once you're in the IAM screen.
+No shared dataset is needed any more. The old `superstore_dw` dataset (if it still exists) is not used.

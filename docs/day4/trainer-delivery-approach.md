@@ -71,7 +71,7 @@ Errors will happen - BigQuery error messages can be cryptic. A few common ones:
 
 | Error | Likely cause | Quick fix |
 |-------|-------------|-----------|
-| `Not found: Dataset` | Wrong dataset name / not created yet | Check spelling of `yourname_bq` |
+| `Not found: Dataset` | Wrong dataset name / not created yet | Check spelling of `yourname_bq` (Labs 1, 2, 4) or `yourname_dw` (Lab 3) |
 | `Access Denied` | Permissions issue | Check IAM roles are applied to the group |
 | `Unrecognized name` | Typo in column name | Use Preview tab to check exact column names |
 | `Syntax error` | Copy-paste formatting issue (smart quotes, line breaks) | Retype the affected line manually |
@@ -120,7 +120,7 @@ Priority order if a session is running over:
 |-----|--------------|----------|
 | Lab 1 | Parts 1–3 (cost comparison) | Parts 4–5 (INFORMATION_SCHEMA, saved queries) |
 | Lab 2 | Parts 1–4 (partitioned + clustered comparison) | Parts 5–6 (integer partitioning, products table) |
-| Lab 3 | Parts 1–3 (views + materialized view) | Parts 4–6 (smart matching, staleness, monthly view) |
+| Lab 3 | Parts 1-4 (Cube0-Cube3 on `yourname_dw` - needed on Friday) | Part 5 (materialized view - demo it instead) |
 | Lab 4 | Parts 1–4 (train + evaluate) | Parts 5–7 (weights, predictions, save table) |
 
 Never cut the debrief entirely - even 5 minutes of discussion is worth more than finishing the last stretch task.

@@ -12,10 +12,10 @@
 - [ ] Have the BigQuery console URL ready to share: https://console.cloud.google.com/bigquery
 
 ### Know Your Learners
-- They have built snowflake and star schemas in SSMS (Day 1) and star schema in BigQuery via Colab (Days 2–3)
-- They are comfortable with SQL
-- They have NOT used the BigQuery console UI directly before
-- They will all be in the same GCP project - each creates their own dataset (`yourname_bq`)
+- They built a snowflake schema (Day 1) and the Superstore star schema (Day 2) in SQL Server, then rebuilt the same star schema in Colab and loaded it into their own BigQuery dataset `yourname_dw` (Day 3)
+- SQL confidence varies a lot - some will not be confident writing joins
+- They have only seen the BigQuery console briefly at the end of Day 3
+- They are all in the same GCP project. Labs 1, 2 and 4 use a sandbox dataset `yourname_bq` (created in Lab 1); Lab 3 uses their warehouse `yourname_dw`
 
 ---
 
@@ -28,7 +28,7 @@
 | 10:40 | Break | |
 | 11:00 | Session 2 | Lab 2 - Partitioning & Clustering |
 | 12:10 | Lunch | |
-| 13:20 | Session 3 | Lab 3 - Views & Materialized Views |
+| 13:20 | Session 3 | Lab 3 - A Reporting Layer on Your Warehouse |
 | 14:30 | Break | |
 | 14:50 | Session 4 | Lab 4 - BigQuery ML |
 | 15:50 | Wrap-up | Daily wrap |
@@ -37,7 +37,7 @@
 
 ## Welcome (9:30–9:40)
 
-- Recap Days 1–3: SSMS → star schema → BigQuery via Colab
+- Recap Days 1-3: SSMS snowflake → Superstore star schema → the same warehouse in BigQuery via Colab (`yourname_dw`)
 - Today stays entirely in the **BigQuery console** - no Colab
 - Key theme for the day: **BigQuery charges by bytes scanned, not by rows returned** - this drives every decision in Labs 1 and 2
 - Remind them to create their dataset named `yourname_bq` at the start of Lab 1
@@ -82,27 +82,29 @@
 
 ---
 
-## Lab 3 - Views & Materialized Views
+## Lab 3 - A Reporting Layer on Your Warehouse
 
 **Context to set after lunch:**
-- This lab is about building the **reporting layer** - the layer that sits between the warehouse tables and the business users
-- Connect it back to Days 1–2: they built the tables, now they are building what analysts actually query
-- The architecture diagram in Part 6 is a good thing to draw on a whiteboard before they start
+- This is DA4M5 Activity 4 (reporting cubes) on their own warehouse, `yourname_dw`. Check everyone has the seven tables from Wednesday; anyone missing them re-runs Notebook 3
+- Draw the architecture before they start: staging → warehouse → reporting layer (cubes) → reporting tool
+- "Why build a warehouse at all? For reporting." The tool reads cubes, not the fact table
 
 **Watch out for:**
-- Materialized views have **SQL restrictions** - no JOINs across datasets, limited functions. The lab uses `thelook_ecommerce` (one dataset) so this is fine, but learners may try variations that fail. The error messages are not always obvious
-- The materialized view takes 1–2 minutes to build the first time - normal, not broken
-- `NULLIF(p.cost, 0)` in the profit margin calculation - worth explaining why: division by zero protection
+- Forgetting to replace `yourname_dw` with their own dataset name - the most common error
+- Task 1: the spec as written gives 4,904 rows; with Year and Customer_SK added, 4,983 (the hint explains why)
+- Task 2: 3,856 rows both ways, but BigQuery's `EXTRACT(WEEK)` starts at week 0 and dimDate (SQL Server rules) at week 1 - a good illustration of why dimDate exists
+- The materialized view (Part 5) takes 1-2 minutes to build the first time - normal, not broken
+- SELECT A vs SELECT B: on 9,994 rows there is no visible speed difference. Be honest about it; the point is scale (Lab 1's bytes)
 
 **Good discussion points:**
-- *"Where have you seen business logic encoded in the wrong place?"* - gets them thinking about spreadsheets with hidden formulas, reports that give different numbers
-- The staleness discussion (Part 5) is a real trade-off: *"If a dashboard refreshes every hour, how fresh does the data need to be?"*
-- Part 4 (smart matching / automatic query rewriting) often surprises people - it may or may not trigger, but worth showing the Execution Details tab regardless
+- "Your query on staging gave the same answer - so why build the warehouse and the cubes?"
+- "Where have you seen business logic encoded in the wrong place?" - spreadsheets with hidden formulas, two reports giving different numbers
+- "If a dashboard refreshes every hour, how fresh does the data need to be?" (materialized views)
 
 **Timing:**
-- Parts 1–3 are the core - prioritise these
-- Parts 4–5 are interesting but not essential
-- Part 6 is a nice wrap-up to the session - the `vw_monthly_performance` query gives them something satisfying to end on
+- Parts 1-4 are must-complete: Cube1, Cube2 and Cube3 are tested on Friday and used for Friday's reports
+- Part 5 (materialized view, on Lab 2's `order_items_baseline`) can become a demo if time is short
+- Stretch tasks are for fast finishers
 
 ---
 
@@ -134,12 +136,12 @@
 
 **Key messages to land:**
 1. BigQuery charges by bytes scanned - column selection and partitioning are your main levers
-2. Views and materialized views are how you build a clean reporting layer
+2. A reporting layer of views (cubes) sits between the warehouse and the reporting tool; materialized views store summaries for speed
 3. BigQuery ML means data engineers can contribute to ML pipelines without Python
 
 **Preview for Day 5:**
-- Tomorrow: MS Fabric - Microsoft's answer to the modern data lakehouse
-- Same concepts (data warehouse, schemas, reporting layer) - different platform
+- Tomorrow: test your own warehouse and cubes against staging (DA4M5 Activity 5), then build reports on the cubes in Looker Studio
+- Keep `yourname_dw` and its cubes - tomorrow depends on them
 - Good bridge question: *"What was easier in BigQuery today vs SSMS on Days 1–2? What was harder?"*
 
 ---
@@ -147,7 +149,7 @@
 ## Common Questions & Answers
 
 **"Is BigQuery only for Google Cloud?"**
-Yes - it is a GCP-managed service. Azure has Synapse Analytics, AWS has Redshift. MS Fabric (Day 5) is Microsoft's equivalent.
+Yes - it is a GCP-managed service. Microsoft has Fabric (and Synapse Analytics before it), AWS has Redshift.
 
 **"How does this compare to what we did in Colab?"**
 Colab used Python (pandas/BigQuery client library) to interact with BigQuery programmatically. Today you are using the console directly - same underlying service, different interface.
