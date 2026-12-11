@@ -16,7 +16,7 @@ Three Colab notebooks that rebuild Tuesday's SQL Server warehouse (`DW_Superstor
 - `nbN_solution.ipynb` - the same notebook with every task answered. All code cells have been run end to end (BigQuery calls stubbed, SQL checked against the same tables).
 - The paste-in solutions are in `labs-ingwane/da4m5g/solutions/nbN.txt`.
 
-The data is read from `https://storage.googleapis.com/ingwane-da4/Superstore.csv` (identical to the copy in the learner zip).
+The data is read from `https://storage.googleapis.com/ingwane-da4/Superstore.csv`, the same file learners load into SQL Server on Tuesday.
 
 ## GCP setup before Wednesday
 

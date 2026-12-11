@@ -2,7 +2,7 @@
 
 **File: Day 2 - Building Superstore DW manually/Step 5 - Create and populate FACTs table.txt**
 
-- The Task 5 file says FACTOrderItem "has been created for you", but nothing in the zip creates it (Step 4 drops it). Create it now on your screen and paste this into the chat:
+- The Task 5 file says FACTOrderItem "has been created for you", but no step file creates it (Step 4 drops it). Create it now on your screen and paste this into the chat:
 
 ```sql
 DROP TABLE IF EXISTS FACTOrderItem
