@@ -69,7 +69,7 @@
 
 - `09:30` **Slides**: 🌅 Welcome to Day 3 DA4 Module 5G (10 mins)
 - `09:40` Tuesday's warehouse - the counts to match today (10 mins)
-- `09:50` **Slides**: [Google Colab](slides/google-colab.md) (10 mins)
+- `09:50` **Slides**: Google Colab (10 mins)
 - `10:00` **Practice**: Notebook 1 - Colab and the staging table (40 mins)
 
 ### Session 2
