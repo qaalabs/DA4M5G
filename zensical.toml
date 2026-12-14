@@ -5,16 +5,8 @@ dev_addr = "0.0.0.0:8000"
 nav = [
   {"Overview" = "index.md"},
   {"Agenda" = [
-    {"Day 1" = "agenda/day1.md"},
-    {"Day 2" = "agenda/day2.md"},
     {"Day 4" = "agenda/day4.md"},
     {"Day 5" = "agenda/day5.md"},
-  ]},
-  {"Day 1 ~ Data Warehouse Theory" = [
-    {"🖥️ VM setup" = "https://storage.googleapis.com/ingwane-qa-files/DA4-M5G.zip"},
-  ]},
-  {"Day 2 ~ Building a Data Warehouse" = [
-    {"🖥️ VM setup" = "https://storage.googleapis.com/ingwane-qa-files/DA4-M5G.zip"},
   ]},
   {"Day 4 - BigQuery" = [
     {"Lab 1 - Columnar storage concept" = "day4/lab1-console-and-cost.md"},

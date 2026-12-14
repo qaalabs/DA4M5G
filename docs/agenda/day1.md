@@ -3,7 +3,7 @@
 ## Session 1
 
 - [ ] **Slides**: 🌅 Welcome to Day 1 DA4 Module 5G
-- [ ] **Setup**: [🖥️ VM setup](https://storage.googleapis.com/ingwane-qa-files/DA4-M5G.zip)
+- [ ] **Setup**: 🖥️ VM setup
 - [ ] Module overview - one warehouse, three platforms
 - [ ] **Discussion**: Learner introductions - the data platforms you use at work
 

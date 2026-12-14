@@ -3,7 +3,7 @@
 ## Session 1
 
 - [ ] **Slides**: 🌅 Welcome to Day 2 DA4 Module 5G
-- [ ] **Setup**: [🖥️ VM setup](https://storage.googleapis.com/ingwane-qa-files/DA4-M5G.zip)
+- [ ] **Setup**: 🖥️ VM setup
 - [ ] Monday recap - staging, dims, fact
 - [ ] **Demo**: 2.1 - Step 1: Load Superstore.csv (BULK INSERT)
 - [ ] **Activity**: 2.2 - Step 1: Load the staging table
