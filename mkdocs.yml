@@ -19,6 +19,7 @@ nav:
     - "1.5 - Step 2: Region and Customer": day1/step2-region-customer.md
     - "1.7 - Step 2: Product and Country": day1/step2-product-country.md
     - "1.10 - Step 3: Build FACTSale": day1/step3-build-factsale.md
+    - "1.11 - Query your warehouse": day1/query-your-dw.md
 
   - Resources: resources.md
 
@@ -31,7 +32,6 @@ not_in_nav: |
   day1/step2-region-customer-solution.md
   day1/step2-product-country-solution.md
   day1/step3-fact-demo.md
-  day1/schema-review.md
   day2/monday-recap.md
   day2/step1-bulk-insert-demo.md
   day2/step2-solution.md

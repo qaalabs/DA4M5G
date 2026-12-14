@@ -20,7 +20,8 @@
 
 ## Session 3
 
-- [ ] **Demo**: 1.3 - Step 2: Create and populate dim tables
+- [ ] **Slides**: 0.2 - Dimension and fact tables
+- [ ] **Slides**: 1.3 - Step 2: Create and populate dim tables
 - [ ] **Activity**: [1.4 - Step 2: Learners repeat the demo](../day1/step2-saleschannel.md)
 - [ ] **Practice**: [1.5 - Step 2: Region and Customer](../day1/step2-region-customer.md)
 - [ ] **Demo**: 1.6 - Step 2 solution: Region and Customer
@@ -33,7 +34,7 @@
 
 - [ ] **Demo**: 1.9 - Step 3: Create and populate the fact table
 - [ ] **Activity**: [1.10 - Step 3: Build FACTSale](../day1/step3-build-factsale.md)
-- [ ] **Discussion**: Staging to dims to fact - reading the snowflake
+- [ ] **Activity**: [1.11 - Query your warehouse](../day1/query-your-dw.md)
 
 ## 🎁 Wrap
 

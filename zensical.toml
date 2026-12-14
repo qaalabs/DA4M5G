@@ -17,6 +17,7 @@ nav = [
     {"1.5 - Step 2: Region and Customer" = "day1/step2-region-customer.md"},
     {"1.7 - Step 2: Product and Country" = "day1/step2-product-country.md"},
     {"1.10 - Step 3: Build FACTSale" = "day1/step3-build-factsale.md"},
+    {"1.11 - Query your warehouse" = "day1/query-your-dw.md"},
   ]},
   {"Day 2 ~ Building a Data Warehouse" = [
     {"2.2 - Step 1: Load the staging table" = "day2/step1-load-staging.md"},
