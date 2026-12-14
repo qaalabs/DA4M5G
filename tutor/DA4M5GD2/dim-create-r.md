@@ -2,9 +2,8 @@
 
 **File: Day 2 - Building Superstore DW manually/solutions/Solution ~ Step 2 - Create dim tables.txt**
 
-- Release the solution file and walk it table by table
-- **Every** table gets a surrogate key, even where a business key exists. `ProductId` and `CustomerId` are kept as ordinary columns for searching
-- dimProduct: why not key on `ProductId`? Run `SELECT COUNT(DISTINCT Product_ID)` (1,862) and say: remember that number - dimProduct will end up with 1,894 rows
-- dimCustomer with `CustomerSegment` breaks 3NF: segment should be its own table. In a warehouse we denormalise on purpose - one fewer join for every report. That is what keeps this a **star**
-- dimGeog: `Country` has a single value (United States), but keep it - the business may expand
-- `PostalCode CHAR(5)`, not a number: postal codes can start with 0. (Friday's testing finds some in the file that have already lost it)
+- Share your screen with the solution file and step through it one table at a time; learners follow in their own copy
+- Every table gets a surrogate key, even where a business key exists
+- Plant the number: 1,862 product IDs, but dimProduct will hold 1,894
+- Segment in dimCustomer: denormalising on purpose keeps it a star
+- Detail: `docs/day2/step2-solution.md`

@@ -4,4 +4,4 @@
 
 - Learners run Step 1
 - Check: 9,994 rows
-- Common problems: "Cannot bulk load... file does not exist" - the CSV isn't at `C:\Superstore.csv`; date conversion errors - `SET DATEFORMAT dmy` wasn't run first (it must be in the same session)
+- Learner page `docs/day2/step1-load-staging.md` has the steps, check and common problems

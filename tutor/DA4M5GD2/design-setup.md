@@ -2,8 +2,8 @@
 
 **File: DA4M5-Design-Data-Warehouse.pdf** (pages 1-2 only)
 
-- So far learners have built a warehouse someone else designed. Now they design one
-- Share your screen on pages 1-2 of the PDF: the requirements and the source ERD (a sales system: orders, order lines, products, addresses, territories). Page 3 holds the possible answers - tell learners not to open it
-- Groups of 3-4 in breakout rooms. Each group draws an ERD: tables, fields, primary and foreign keys, arrows. Paper photo, draw.io or PowerPoint - anything that can be shared on screen
-- The tip in the PDF: minimum 4 tables, maximum 6
-- Read the requirements aloud. Highlight the two that change the design: no customers ("lowest level would be city") and no weeks
+- So far they've built someone else's design - now they design one
+- Share pages 1-2 of the PDF on your screen. Page 3 is the possible answers - ask learners to design first, then compare
+- WebEx breakout sessions of 3-4, one ERD per group, in any tool they can screen-share (draw.io, PowerPoint)
+- Read the requirements aloud: highlight no customers and no weeks
+- The tip in the PDF: 4 to 6 tables

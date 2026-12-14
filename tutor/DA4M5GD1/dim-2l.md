@@ -2,8 +2,7 @@
 
 **File: Day 1 - Building simple DW/Step 2 - Create and populate dim tables.txt** (TASK 1)
 
-- Release TASK 1, first two tables only: **Region** (2 fields, 8 rows), then **Customer** (2 fields, 744 rows)
-- Region follows the SalesChannel pattern exactly
-- Customer keeps the source `custId` as its primary key - no IDENTITY. (Not a recommendation, just a second technique)
-- The file is honest: learners aren't expected to finish, and the solution comes next. Use the status signals in the file (green / yellow / red) to see where the room is
-- Learners should not scroll past TASK 1 - the solution is below it in the same file
+- Release TASK 1, first two tables only: Region (8 rows), Customer (744)
+- Learners aren't expected to finish - the solution comes next
+- Learners post the file's green / yellow / red status in the chat - use it to see who's stuck
+- The solution is below TASK 1 in the same file - encourage a real attempt first
