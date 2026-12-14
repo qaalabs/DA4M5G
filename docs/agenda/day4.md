@@ -31,5 +31,5 @@
 - [ ] **Practice**: [Lab 4 - BQML](../day4/lab4-bigquery-ml.md)
 - [ ] **Discussion**: Lab 4 - Debrief
 
-## Wrap
+## 🎁 Wrap
 

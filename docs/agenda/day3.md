@@ -30,5 +30,5 @@
 - [ ] **Practice**: Notebook 3 - Load and query your warehouse in BigQuery
 - [ ] **Discussion**: One warehouse, three tools - what an ETL tool does
 
-## Wrap
+## 🎁 Wrap
 

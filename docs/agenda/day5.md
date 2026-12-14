@@ -29,7 +29,7 @@
 
 - [ ] **Report-Back**: Show your report
 - [ ] **Discussion**: The week: one warehouse, built, moved, tested, reported
-- [ ] **Activity**: Live event evaluation
+- [ ] **Activity**: 💯 Evaluation
 
-## Wrap
+## 🎁 Wrap
 

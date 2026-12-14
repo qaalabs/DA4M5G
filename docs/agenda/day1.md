@@ -3,7 +3,7 @@
 ## Session 1
 
 - [ ] **Slides**: 🌅 Welcome to Day 1 DA4 Module 5G
-- [ ] **Setup**: 🖥️ VM setup
+- [ ] [🖥️ VM setup](../day1/course-files.md)
 - [ ] Module overview - one warehouse, three platforms
 - [ ] **Discussion**: Learner introductions - the data platforms you use at work
 
@@ -11,20 +11,20 @@
 
 ## Session 2
 
-- [ ] 0.1 - OLTP vs OLAP
+- [ ] **Slides**: 0.1 - OLTP vs OLAP
 - [ ] **Discussion**: Your systems: OLTP or OLAP?
 - [ ] **Demo**: 1.1 - Step 1: Create database and load Sales.txt
-- [ ] **Activity**: 1.2 - Step 1: Load the staging table
+- [ ] **Activity**: [1.2 - Step 1: Load the staging table](../day1/step1-load-staging.md)
 
 ## 🥪🥤 Lunch break
 
 ## Session 3
 
 - [ ] **Demo**: 1.3 - Step 2: Create and populate dim tables
-- [ ] **Activity**: 1.4 - Step 2: Learners repeat the demo
-- [ ] **Practice**: 1.5 - Step 2: Region and Customer
+- [ ] **Activity**: [1.4 - Step 2: Learners repeat the demo](../day1/step2-saleschannel.md)
+- [ ] **Practice**: [1.5 - Step 2: Region and Customer](../day1/step2-region-customer.md)
 - [ ] **Demo**: 1.6 - Step 2 solution: Region and Customer
-- [ ] **Practice**: 1.7 - Step 2: Product and Country
+- [ ] **Practice**: [1.7 - Step 2: Product and Country](../day1/step2-product-country.md)
 - [ ] **Demo**: 1.8 - Step 2 solution: Product and Country
 
 ## ☕ Afternoon break
@@ -32,8 +32,8 @@
 ## Session 4
 
 - [ ] **Demo**: 1.9 - Step 3: Create and populate the fact table
-- [ ] **Activity**: 1.10 - Step 3: Build FACTSale
+- [ ] **Activity**: [1.10 - Step 3: Build FACTSale](../day1/step3-build-factsale.md)
 - [ ] **Discussion**: Staging to dims to fact - reading the snowflake
 
-## Wrap
+## 🎁 Wrap
 
