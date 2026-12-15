@@ -10,7 +10,7 @@ The download starts after a second. Unzip it somewhere easy to find, such as you
 
 | Folder | Used on | Contents |
 |---|---|---|
-| `Day 1 - Building simple DW` | Monday | `data/Sales.txt`, Steps 1-3, `ERD.png` |
+| `Day 1 - Building simple DW` | Monday | `data/Sales.txt`, Steps 1-3, `solutions/`, `ERD.png` |
 | `Day 2 - Building Superstore DW manually` | Tuesday | `data/Superstore.csv`, Steps 1-5, `solutions/`, `ERD.png` |
 | `DA4M5-Design-Data-Warehouse.pdf` | Tuesday afternoon | The group design exercise |
 

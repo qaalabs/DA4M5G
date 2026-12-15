@@ -2,6 +2,7 @@
 backup/
 zanyana/
 .vault/
+learner/
 
 # Byte-compiled / optimized / DLL files
 __pycache__/

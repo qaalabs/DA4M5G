@@ -1,6 +1,6 @@
 # Step 2 solution: Product and Country (trainer)
 
-**File:** `Day 1 - Building simple DW/Step 2 - Create and populate dim tables.txt` (Product, Country)
+**File:** `Day 1 - Building simple DW/solutions/Solution ~ Step 2 - Create and populate dim tables.txt` (Product, Country)
 
 ## Product
 

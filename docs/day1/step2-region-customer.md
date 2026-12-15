@@ -2,7 +2,7 @@
 
 **File:** `Day 1 - Building simple DW/Step 2 - Create and populate dim tables.txt` (TASK 1)
 
-Use the same four moves as SalesChannel to create and fill two more dim tables. The solution is further down the same file - have a real go before you look.
+Use the same four moves as SalesChannel to create and fill two more dim tables. The solution is in `Day 1 - Building simple DW/solutions/Solution ~ Step 2 - Create and populate dim tables.txt` - have a real go before you look.
 
 | Table | Fields (including the key) | Rows |
 |---|---|---|

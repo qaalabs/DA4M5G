@@ -4,6 +4,8 @@
 
 Run Step 3 to the end, one section at a time.
 
+Step 3 needs all five dim tables. If you didn't finish Step 2, run `Day 1 - Building simple DW/solutions/Solution ~ Step 2 - Create and populate dim tables.txt` first.
+
 ## Steps
 
 1. Create the fact table `Sale`

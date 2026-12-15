@@ -1,6 +1,6 @@
 # Step 2 solution: Region and Customer (trainer)
 
-**File:** `Day 1 - Building simple DW/Step 2 - Create and populate dim tables.txt` (Region, Customer)
+**File:** `Day 1 - Building simple DW/solutions/Solution ~ Step 2 - Create and populate dim tables.txt` (Region, Customer)
 
 ## Region
 
