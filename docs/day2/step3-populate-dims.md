@@ -30,3 +30,7 @@ Probably an INSERT run twice. `TRUNCATE TABLE` and insert again.
 - **Green Working:** dimShipMode populated
 - **Done Star:** all four populated, with the right counts
 - **Red Help:** stuck - the solution walkthrough is coming
+
+## Finished early?
+
+There are 631 different postal codes in `SuperstoreStaging`, but dimGeog has 632 rows. Find the postal code that causes it.

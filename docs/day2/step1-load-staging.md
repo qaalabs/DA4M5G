@@ -21,3 +21,11 @@ SELECT COUNT(*) FROM SuperstoreStaging   -- 9,994
 
 - **"Cannot bulk load... file does not exist":** `Superstore.csv` isn't at `C:\Superstore.csv`
 - **Date conversion errors:** `SET DATEFORMAT dmy` wasn't run first. It must run in the same session as the BULK INSERT
+
+## Finished early?
+
+Later today you build a date table with one row for every day. Find out:
+
+1. The earliest and latest `Order_Date`
+2. How many days that range covers
+3. How many different order dates actually appear in the data. Why would a date table hold days with no orders?
