@@ -526,6 +526,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../query-your-star/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Query your star
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../design-a-dw/" class="md-nav__link">
         
   
@@ -602,7 +630,7 @@
 <p><strong>File:</strong> <code>Day 2 - Building Superstore DW manually/solutions/Solution ~ Step 2 - Create dim tables.txt</code></p>
 <ul>
 <li><strong>Every</strong> table gets a surrogate key, even where a business key exists. <code>ProductId</code> and <code>CustomerId</code> are kept as ordinary columns for searching</li>
-<li><strong>dimProduct:</strong> why not key on <code>ProductId</code>? Run <code>SELECT COUNT(DISTINCT Product_ID)</code>: 1,862. dimProduct will end up with 1,894 rows - leave that hanging</li>
+<li><strong>dimProduct:</strong> why not key on <code>ProductId</code>? The solution file runs <code>SELECT COUNT(DISTINCT Product_ID)</code> just above the business-key note: 1,862. dimProduct will end up with 1,894 rows - leave that hanging</li>
 <li><strong>dimCustomer</strong> with <code>CustomerSegment</code> breaks 3NF: segment should be its own table. In a warehouse we denormalise on purpose - one fewer join for every report. That is what keeps this a <strong>star</strong></li>
 <li><strong>dimGeog:</strong> <code>Country</code> has a single value (United States), but keep it - the business may expand</li>
 <li><code>PostalCode CHAR(5)</code>, not a number: postal codes can start with 0. Friday's testing finds some in the file that have already lost it</li>
