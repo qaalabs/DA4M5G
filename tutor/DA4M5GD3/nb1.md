@@ -1,9 +1,8 @@
 ## Notebook 1 - Colab and the staging table
 
-- Parts 1-3: learners run the cells. Each pandas check is paired with the SQL they ran on Tuesday (`SELECT COUNT(*)`, `SELECT TOP 10 *`)
+- Paste the learner page `day3/notebooks.md` (or the NB1 Colab link) in the chat. Everyone: File -> Save a copy in Drive first, and sign in with the Google account that has the project roles
+- Parts 1-3 only: Colab, load the staging table, explore it. Learners run the cells; each pandas check is paired with Tuesday's SQL (`SELECT COUNT(*)`, `SELECT TOP 10 *`)
 - The load matches Tuesday's `BULK INSERT`: same column names (`Order_Date`, `Sub_Category`), dates read as day/month/year, Postal Code kept as text
-- Part 4 shows Tuesday's trap again in pandas: 1,862 Product IDs but 1,894 (ID, name) pairs - 32 IDs have two names
-- Before Task 1 ask: "Looking at these columns, which are dimensions and which are facts?" Facts: Sales, Quantity, Discount, Profit
-- Task 1 (5 questions) - learners work alone, circulate and check screens. Question 5 sets up dimGeog: 631 postal codes, 632 (postal code, city) pairs
-- Paste the solutions from `solutions/nb1.txt` under the "✅ TASK 1 SOLUTION" heading and explain each line, do not just run it
-- Before the break: check everyone's Google account has the project roles (see `notebooks/README.md`). Notebook 3 needs them
+- Each Colab session is a fresh machine: after a disconnect, Runtime -> Run before
+- Checkpoint at 10 min: "type your staging row count in the chat" (9,994). Anyone silent is stuck in sign-in or the load
+- Stop everyone at the Part 4 heading

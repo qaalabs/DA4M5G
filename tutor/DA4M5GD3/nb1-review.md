@@ -1,5 +1,7 @@
-## Staging in SQL Server vs pandas
+## Task 1 answers - staging in SQL Server vs pandas
 
-- Whole-class: what was the same as Tuesday, and what was different?
-- Same: the data, the staging table, the row count, the non-unique business keys
-- Different: no CREATE TABLE first (pandas works out the types), file read from a URL, nothing stored yet - the DataFrame disappears when the session ends
+- Paste the solutions from `solutions/nb1.txt` under "✅ TASK 1 SOLUTION" and say the SQL for each line
+- Question 5 sets up dimGeog: 631 postal codes, 632 (postal code, city) pairs - the same trap as Product_ID
+- One question to the group: what was the same as Tuesday, and what was different?
+- Same: data, row count, non-unique business keys. Different: no CREATE TABLE first, file read from a URL, nothing stored - the DataFrame disappears when the session ends
+- Before the break: check everyone's Google account has the project roles (see `notebooks/README.md`). Notebook 3 needs them

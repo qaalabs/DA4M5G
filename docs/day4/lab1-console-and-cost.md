@@ -42,7 +42,7 @@ Everyone is working in the same GCP project. To avoid conflicts, you will each c
 
 5. Click **Create dataset**
 
-!!! note "You should now see your dataset in the left panel. This is your personal workspace for today."
+!!! note "You should now see your dataset in the left panel. This is your personal workspace for the BigQuery labs."
 
 ---
 
