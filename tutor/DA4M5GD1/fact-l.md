@@ -1,4 +1,4 @@
-## 1.10 - Step 3: Build FACTSale
+## 1.3.2 - Step 3: Build FACTSale
 
 **File: Day 1 - Building simple DW/Step 3 - Create and populate FACTs table.txt**
 

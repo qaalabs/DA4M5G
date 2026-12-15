@@ -1,4 +1,4 @@
-## 2.4 - Step 2 solution: when the business key isn't unique
+## 2.2.2 - Step 2 solution: when the business key isn't unique
 
 **File: Day 2 - Building Superstore DW manually/solutions/Solution ~ Step 2 - Create dim tables.txt**
 

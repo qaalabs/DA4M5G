@@ -1,4 +1,4 @@
-## 1.5 - Step 2: Region and Customer
+## 1.2.3 - Step 2: Region and Customer
 
 **File: Day 1 - Building simple DW/Step 2 - Create and populate dim tables.txt** (TASK 1)
 

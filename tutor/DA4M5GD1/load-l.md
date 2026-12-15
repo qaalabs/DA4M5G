@@ -1,4 +1,4 @@
-## 1.2 - Step 1: Load the staging table
+## 1.1.2 - Step 1: Load the staging table
 
 **File: Day 1 - Building simple DW/Step 1 - Create database and load dataset.txt**
 

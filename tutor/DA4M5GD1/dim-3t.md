@@ -1,4 +1,4 @@
-## 1.8 - Step 2 solution: Product and Country
+## 1.2.6 - Step 2 solution: Product and Country
 
 **File: Day 1 - Building simple DW/Step 2 - Create and populate dim tables.txt** (Product, Country)
 

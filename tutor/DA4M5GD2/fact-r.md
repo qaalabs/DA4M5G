@@ -1,4 +1,4 @@
-## 2.10 - Step 5 solution: 9,994 or 10,372?
+## 2.5.3 - Step 5 solution: 9,994 or 10,372?
 
 **File: Day 2 - Building Superstore DW manually/solutions/Solution ~ Step 5 - Create and populate FACTs table.txt**
 

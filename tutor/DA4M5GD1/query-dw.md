@@ -1,4 +1,4 @@
-## 1.11 - Query your warehouse
+## Query your warehouse
 
 **Learner page: docs/day1/query-your-dw.md**
 

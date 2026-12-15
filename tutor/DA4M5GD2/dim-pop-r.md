@@ -1,4 +1,4 @@
-## 2.6 - Step 3 solution: check the row counts
+## 2.3.2 - Step 3 solution: check the row counts
 
 **File: Day 2 - Building Superstore DW manually/solutions/Solution ~ Step 3 - Populate dim tables.txt**
 

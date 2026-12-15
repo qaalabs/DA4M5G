@@ -1,4 +1,4 @@
-## 1.1 - Step 1: Create database and load Sales.txt
+## 1.1.1 - Step 1: Create database and load Sales.txt
 
 **File: Day 1 - Building simple DW/Step 1 - Create database and load dataset.txt**
 

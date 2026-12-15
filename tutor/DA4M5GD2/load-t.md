@@ -1,4 +1,4 @@
-## 2.1 - Step 1: Load Superstore.csv (BULK INSERT)
+## 2.1.1 - Step 1: Load Superstore.csv (BULK INSERT)
 
 **File: Day 2 - Building Superstore DW manually/Step 1 - Create database and load dataset.txt**
 

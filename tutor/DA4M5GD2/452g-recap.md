@@ -1,5 +1,7 @@
 ## Monday recap - staging, dims, fact
 
+**Slides: slides/452g-recap.md**
+
 - Four questions - answers in the chat first, then call on one or two learners:
   - What's the build order?
   - How many rows must the fact table have?

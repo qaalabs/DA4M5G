@@ -1,4 +1,4 @@
-## 2.8 - Step 5: Create FACTOrderItem
+## 2.5.1 - Step 5: Create FACTOrderItem
 
 **File: Day 2 - Building Superstore DW manually/Step 5 - Create and populate FACTs table.txt** (to "How to approach this task")
 

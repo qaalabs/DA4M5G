@@ -1,4 +1,4 @@
-## 2.9 - Step 5: Populate the fact table
+## 2.5.2 - Step 5: Populate the fact table
 
 **File: Day 2 - Building Superstore DW manually/Step 5 - Create and populate FACTs table.txt** (TASK 5)
 

@@ -1,4 +1,4 @@
-## 0.2 - Dimension and fact tables
+## Dimension and fact tables
 
 **Slides: slides/dim-fact.md**
 

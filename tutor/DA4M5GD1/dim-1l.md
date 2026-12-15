@@ -1,4 +1,4 @@
-## 1.4 - Step 2: Learners repeat the demo
+## 1.2.2 - Step 2: Learners repeat the demo
 
 **File: Day 1 - Building simple DW/Step 2 - Create and populate dim tables.txt**
 

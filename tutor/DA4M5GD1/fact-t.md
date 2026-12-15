@@ -1,4 +1,4 @@
-## 1.9 - Step 3: Create and populate the fact table
+## 1.3.1 - Step 3: Create and populate the fact table
 
 **File: Day 1 - Building simple DW/Step 3 - Create and populate FACTs table.txt**
 

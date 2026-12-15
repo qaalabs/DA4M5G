@@ -1,4 +1,4 @@
-## 2.7 - Step 4: dimDate
+## 2.4.1 - Step 4: dimDate
 
 **File: Day 2 - Building Superstore DW manually/Step 4 - Create and populate dimDate table.txt**
 

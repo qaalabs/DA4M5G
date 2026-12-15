@@ -1,4 +1,4 @@
-## 2.5 - Step 3: Populate the dim tables
+## 2.3.1 - Step 3: Populate the dim tables
 
 **File: Day 2 - Building Superstore DW manually/Step 3 - Populate dim tables.txt** (TASK 3)
 

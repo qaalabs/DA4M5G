@@ -1,4 +1,4 @@
-## 1.3 - Step 2: Create and populate dim tables
+## 1.2.1 - Step 2: Create and populate dim tables
 
 **Slides: slides/dim-1t.md**
 

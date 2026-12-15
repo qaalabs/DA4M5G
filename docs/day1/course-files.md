@@ -4,7 +4,7 @@ Download the course files on your VM:
 
 **files.qaalabs.com/da4m5g**
 
-The download starts after a second. Unzip it somewhere easy to find, such as your Documents folder.
+The download starts after a second. Unzip it somewhere easy to find, such as your VM Desktop.
 
 ## What's inside
 

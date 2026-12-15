@@ -1,4 +1,4 @@
-## 2.3 - Step 2: Create the dim tables
+## 2.2.1 - Step 2: Create the dim tables
 
 **File: Day 2 - Building Superstore DW manually/Step 2 - Create dim tables.txt** (TASK 2)
 

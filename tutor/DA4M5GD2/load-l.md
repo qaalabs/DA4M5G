@@ -1,4 +1,4 @@
-## 2.2 - Step 1: Load the staging table
+## 2.1.2 - Step 1: Load the staging table
 
 **File: Day 2 - Building Superstore DW manually/Step 1 - Create database and load dataset.txt**
 

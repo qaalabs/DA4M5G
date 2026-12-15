@@ -1,4 +1,4 @@
-## 0.1 - OLTP vs OLAP
+## OLTP vs OLAP
 
 **Slides: slides/dw-theory.md**
 
