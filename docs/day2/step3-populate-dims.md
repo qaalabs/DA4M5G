@@ -33,4 +33,5 @@ Probably an INSERT run twice. `TRUNCATE TABLE` and insert again.
 
 ## Finished early?
 
-There are 631 different postal codes in `SuperstoreStaging`, but dimGeog has 632 rows. Find the postal code that causes it.
+1. There are 631 different postal codes in `SuperstoreStaging`, but dimGeog has 632 rows. Find the postal code that causes it.
+2. There are 1,862 different Product IDs in `SuperstoreStaging`, but dimProduct has 1,894 rows. Why the extra 32? Find a Product ID that appears more than once in dimProduct, and post it with its product names in the chat.

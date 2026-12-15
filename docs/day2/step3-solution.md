@@ -24,3 +24,21 @@ One row: **92024**, which is both San Diego and Encinitas. A postal code is not 
 - **dimProduct:** DISTINCT on ID, name, category and sub-category gives 1,894, not 1,862. Some product IDs carry two different names: the last query in the solution file lists them (32 IDs, 1,862 + 32 = 1,894). Which is right? We can't tell, so we keep both, each with its own SK
 - **dimCustomer:** 794
 - The UNION ALL check at the end compares actual and expected in one result. This habit - counting against a known figure - becomes Friday's testing
+
+## Stretch answer: the extra 32 products
+
+The 2.3.1 learner page also asks why dimProduct has 1,894 rows when there are 1,862 Product IDs:
+
+```sql
+SELECT ProductId, ProductName
+FROM dimProduct
+WHERE ProductId IN (
+    SELECT ProductId
+    FROM dimProduct
+    GROUP BY ProductId
+    HAVING COUNT(*) > 1
+)
+ORDER BY ProductId, ProductName      -- 64 rows: 32 IDs x 2 names
+```
+
+First in the list: `FUR-BO-10002213` is both "DMI Eclipse Executive Suite Bookcases" and "Sauder Forest Hills Library, Woodland Oak Finish".
