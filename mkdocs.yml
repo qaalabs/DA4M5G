@@ -1,5 +1,5 @@
 # Site name
-site_name: Module 5 - Data Warehouses with Google Cloud
+site_name: DA4M5G - Apprenticeship Materials
 site_url: https://qaalabs.github.io/DA4M5G/
 dev_addr: '0.0.0.0:8000'
 
@@ -10,15 +10,7 @@ nav:
 
   - Agenda:
     - Topics: agenda/index.md
-    - Day 2: agenda/day2.md
-
-  - "Day 2 ~ Building a Data Warehouse":
-    - "2.1.2 - Step 1: Load the staging table": day2/step1-load-staging.md
-    - "2.2.1 - Step 2: Create the dim tables": day2/step2-create-dims.md
-    - "2.3.1 - Step 3: Populate the dim tables": day2/step3-populate-dims.md
-    - "2.5.2 - Step 5: Populate the fact table": day2/step5-populate-fact.md
-    - "Query your star": day2/query-your-star.md
-    - "👥 Design a Data Warehouse": day2/design-a-dw.md
+    - Day 3: agenda/day3.md
 
   - Resources: resources.md
 
