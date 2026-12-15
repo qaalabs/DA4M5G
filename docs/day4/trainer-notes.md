@@ -14,8 +14,8 @@
 ### Know Your Learners
 - They built a snowflake schema (Day 1) and the Superstore star schema (Day 2) in SQL Server, then rebuilt the same star schema in Colab and loaded it into their own BigQuery dataset `yourname_dw` (Day 3)
 - SQL confidence varies a lot - some will not be confident writing joins
-- They have only seen the BigQuery console briefly at the end of Day 3
-- They are all in the same GCP project. Labs 1, 2 and 4 use a sandbox dataset `yourname_bq` (created in Lab 1); Lab 3 uses their warehouse `yourname_dw`
+- They met the BigQuery console on Day 3: their own warehouse at the end of Notebook 3, then Lab 1 (console and cost)
+- They are all in the same GCP project. Labs 1, 2 and 4 use a sandbox dataset `yourname_bq` (created in Lab 1 on Day 3); Lab 3 uses their warehouse `yourname_dw`
 
 ---
 
