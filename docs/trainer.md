@@ -28,8 +28,8 @@
 ### Session 4
 
 - `14:50` **Demo**: [1.9 - Step 3: Create and populate the fact table](day1/step3-fact-demo.md) (20 mins)
-- `15:10` **Activity**: [1.10 - Step 3: Build FACTSale](day1/step3-build-factsale.md) (20 mins)
-- `15:30` **Activity**: [1.11 - Query your warehouse](day1/query-your-dw.md) (20 mins)
+- `15:10` **Activity**: [1.10 - Step 3: Build FACTSale](day1/step3-build-factsale.md) (10 mins)
+- `15:20` **Activity**: [1.11 - Query your warehouse](day1/query-your-dw.md) (30 mins)
 
 ---
 
@@ -46,15 +46,15 @@
 ### Session 2
 
 - `11:00` **Demo**: [2.4 - Step 2 solution: when the business key isn't unique](day2/step2-solution.md) (20 mins)
-- `11:20` **Practice**: [2.5 - Step 3: Populate the dim tables](day2/step3-populate-dims.md) (30 mins)
-- `11:50` **Demo**: [2.6 - Step 3 solution: check the row counts](day2/step3-solution.md) (20 mins)
+- `11:20` **Practice**: [2.5 - Step 3: Populate the dim tables](day2/step3-populate-dims.md) (20 mins)
+- `11:40` **Demo**: [2.6 - Step 3 solution: check the row counts](day2/step3-solution.md) (10 mins)
+- `11:50` **Demo**: [2.7 - Step 4: dimDate](day2/step4-dimdate-demo.md) (20 mins)
 
 ### Session 3
 
-- `13:20` **Demo**: [2.7 - Step 4: dimDate](day2/step4-dimdate-demo.md) (20 mins)
-- `13:40` **Demo**: [2.8 - Step 5: Create FACTOrderItem](day2/step5-fact-demo.md) (10 mins)
-- `13:50` **Practice**: [2.9 - Step 5: Populate the fact table](day2/step5-populate-fact.md) (30 mins)
-- `14:20` **Demo**: [2.10 - Step 5 solution: 9,994 or 10,372?](day2/step5-solution.md) (10 mins)
+- `13:20` **Demo**: [2.8 - Step 5: Create FACTOrderItem](day2/step5-fact-demo.md) (20 mins)
+- `13:40` **Practice**: [2.9 - Step 5: Populate the fact table](day2/step5-populate-fact.md) (30 mins)
+- `14:10` **Demo**: [2.10 - Step 5 solution: 9,994 or 10,372?](day2/step5-solution.md) (20 mins)
 
 ### Session 4
 
