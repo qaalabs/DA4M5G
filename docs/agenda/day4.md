@@ -3,9 +3,6 @@
 ## Session 1
 
 - [ ] **Slides**: 🌅 Welcome to Day 4 DA4 Module 5G
-- [ ] Lab 1 - Console and cost
-- [ ] **Practice**: [Lab 1 - Columnar storage concept](../day4/lab1-console-and-cost.md)
-- [ ] **Discussion**: Lab 1 - Debrief
 
 ## ☕ Morning break
 

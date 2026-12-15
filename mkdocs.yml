@@ -1,5 +1,5 @@
 # Site name
-site_name: DA4M5G - Apprenticeship Materials
+site_name: Module 5 - Data Warehouses with Google Cloud
 site_url: https://qaalabs.github.io/DA4M5G/
 dev_addr: '0.0.0.0:8000'
 
@@ -11,6 +11,10 @@ nav:
   - Agenda:
     - Topics: agenda/index.md
     - Day 3: agenda/day3.md
+
+  - "Day 3 ~ Build a DW in Google Colab":
+    - "Notebook 1 - Colab and the staging table": day3/notebooks.md
+    - "Lab 1 - Parts 1-2: explore and run your first queries": day4/lab1-console-and-cost.md
 
   - Resources: resources.md
 

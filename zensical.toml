@@ -7,6 +7,7 @@ nav = [
   {"Agenda" = [
     {"Day 1" = "agenda/day1.md"},
     {"Day 2" = "agenda/day2.md"},
+    {"Day 3" = "agenda/day3.md"},
     {"Day 4" = "agenda/day4.md"},
     {"Day 5" = "agenda/day5.md"},
   ]},
@@ -27,8 +28,11 @@ nav = [
     {"Query your star" = "day2/query-your-star.md"},
     {"👥 Design a Data Warehouse" = "day2/design-a-dw.md"},
   ]},
+  {"Day 3 ~ Build a DW in Google Colab" = [
+    {"Notebook 1 - Colab and the staging table" = "day3/notebooks.md"},
+    {"Lab 1 - Parts 1-2: explore and run your first queries" = "day4/lab1-console-and-cost.md"},
+  ]},
   {"Day 4 - BigQuery" = [
-    {"Lab 1 - Columnar storage concept" = "day4/lab1-console-and-cost.md"},
     {"Lab 2 - Partitioning analogy" = "day4/lab2-partitioning-and-clustering.md"},
     {"Lab 3 - Cubes on your warehouse" = "day4/lab3-views-and-materialized-views.md"},
     {"Lab 4 - BQML" = "day4/lab4-bigquery-ml.md"},

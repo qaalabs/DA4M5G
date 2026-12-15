@@ -71,25 +71,33 @@
 
 - `09:30` **Slides**: 🌅 Welcome to Day 3 DA4 Module 5G (10 mins)
 - `09:40` Tuesday's warehouse - the counts to match today (10 mins)
-- `09:50` **Slides**: Google Colab (10 mins)
-- `10:00` **Practice**: Notebook 1 - Colab and the staging table (40 mins)
+- `09:50` **Practice**: [Notebook 1 - Colab and the staging table](day3/notebooks.md) (20 mins)
+- `10:10` **Demo**: SQL to pandas in six moves (10 mins)
+- `10:20` **Activity**: Notebook 1 - Task 1: explore the staging data (10 mins)
+- `10:30` **Report-Back**: Task 1 answers - staging in SQL Server vs pandas (10 mins)
 
 ### Session 2
 
-- `11:00` **Discussion**: Staging in SQL Server vs pandas (10 mins)
-- `11:10` **Demo**: Notebook 2 - SQL to pandas: dimShipMode and dimProduct (20 mins)
-- `11:30` **Practice**: Notebook 2 - dimCustomer, dimGeog and dimDate (40 mins)
+- `11:00` **Demo**: Notebook 2 - SQL to pandas: dimShipMode and dimProduct (20 mins)
+- `11:20` **Practice**: Notebook 2 - Task 1: dimCustomer and dimGeog (20 mins)
+- `11:40` **Demo**: Notebook 2 - Check your counts, then dimDate (10 mins)
+- `11:50` **Practice**: Notebook 2 - Task 2: the fact table (20 mins)
 
 ### Session 3
 
-- `13:20` **Practice**: Notebook 2 - Fact table and Tuesday's check (30 mins)
-- `13:50` **Discussion**: Same warehouse? Compare with Tuesday's counts (20 mins)
-- `14:10` **Demo**: Notebook 3 - Authenticate and load into your own dataset (20 mins)
+- `13:20` **Activity**: Notebook 2 - Task 3: check the measures (10 mins)
+- `13:30` **Consolidation**: Same warehouse? Compare with Tuesday's counts (10 mins)
+- `13:40` **Demo**: Notebook 3 - Sign in and create your own dataset (10 mins)
+- `13:50` **Practice**: Notebook 3 - Load and query your warehouse in BigQuery (20 mins)
+- `14:10` **Report-Back**: Task 1 answers - your warehouse in the BigQuery console (10 mins)
+- `14:20` **Consolidation**: One warehouse, three tools - what an ETL tool does (10 mins)
 
 ### Session 4
 
-- `14:50` **Practice**: Notebook 3 - Load and query your warehouse in BigQuery (40 mins)
-- `15:30` **Discussion**: One warehouse, three tools - what an ETL tool does (20 mins)
+- `14:50` Lab 1 - Console and cost (10 mins)
+- `15:00` **Practice**: [Lab 1 - Parts 1-2: explore and run your first queries](day4/lab1-console-and-cost.md) (20 mins)
+- `15:20` **Report-Back**: Lab 1 - Bytes scanned: what did SELECT * cost? (10 mins)
+- `15:30` **Practice**: Lab 1 - Parts 3-5: estimate cost before you run (20 mins)
 
 ---
 
@@ -98,9 +106,6 @@
 ### Session 1
 
 - `09:30` **Slides**: [🌅 Welcome to Day 4 DA4 Module 5G](day4/trainer-delivery-approach.md) (10 mins)
-- `09:40` Lab 1 - Console and cost (10 mins)
-- `09:50` **Practice**: [Lab 1 - Columnar storage concept](day4/lab1-console-and-cost.md) (40 mins)
-- `10:30` **Discussion**: Lab 1 - Debrief (10 mins)
 
 ### Session 2
 
