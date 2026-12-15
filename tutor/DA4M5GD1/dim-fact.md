@@ -1,7 +1,5 @@
 ## Dimension and fact tables
 
-**Slides: slides/dim-fact.md**
-
 - Bridge from the morning: this is how a warehouse is "built differently"
 - Dimension first (what we report by), then fact (what happened and how much: the measures)
 - Land the definition: a dimension is a direction of a report, chosen by business need

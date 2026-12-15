@@ -1,7 +1,5 @@
 ## OLTP vs OLAP
 
-**Slides: slides/dw-theory.md**
-
 - Open with the one idea: a data warehouse is just a database, built differently
 - Ask for examples of OLTP and OLAP in the chat - the learner introductions should have given you some
 - CRUD: check who remembers it from earlier modules
