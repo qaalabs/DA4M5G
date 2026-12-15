@@ -46,15 +46,16 @@
 ### Session 2
 
 - `11:00` **Demo**: [2.2.2 - Step 2 solution: when the business key isn't unique](day2/step2-solution.md) (20 mins)
-- `11:20` **Practice**: [2.3.1 - Step 3: Populate the dim tables](day2/step3-populate-dims.md) (20 mins)
-- `11:40` **Demo**: [2.3.2 - Step 3 solution: check the row counts](day2/step3-solution.md) (10 mins)
+- `11:20` **Practice**: [2.3.1 - Step 3: Populate the dim tables](day2/step3-populate-dims.md) (10 mins)
+- `11:30` **Demo**: [2.3.2 - Step 3 solution: why 632 and 1,894?](day2/step3-solution.md) (20 mins)
 - `11:50` **Demo**: [2.4.1 - Step 4: dimDate](day2/step4-dimdate-demo.md) (20 mins)
 
 ### Session 3
 
 - `13:20` **Demo**: [2.5.1 - Step 5: Create FACTOrderItem](day2/step5-fact-demo.md) (20 mins)
-- `13:40` **Practice**: [2.5.2 - Step 5: Populate the fact table](day2/step5-populate-fact.md) (30 mins)
-- `14:10` **Demo**: [2.5.3 - Step 5 solution: 9,994 or 10,372?](day2/step5-solution.md) (20 mins)
+- `13:40` **Practice**: [2.5.2 - Step 5: Populate the fact table](day2/step5-populate-fact.md) (20 mins)
+- `14:00` **Demo**: [2.5.3 - Step 5 solution: 9,994 or 10,372?](day2/step5-solution.md) (10 mins)
+- `14:10` **Activity**: [Query your star](day2/query-your-star.md) (20 mins)
 
 ### Session 4
 

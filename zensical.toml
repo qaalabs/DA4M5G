@@ -24,6 +24,7 @@ nav = [
     {"2.2.1 - Step 2: Create the dim tables" = "day2/step2-create-dims.md"},
     {"2.3.1 - Step 3: Populate the dim tables" = "day2/step3-populate-dims.md"},
     {"2.5.2 - Step 5: Populate the fact table" = "day2/step5-populate-fact.md"},
+    {"Query your star" = "day2/query-your-star.md"},
     {"👥 Design a Data Warehouse" = "day2/design-a-dw.md"},
   ]},
   {"Day 4 - BigQuery" = [
