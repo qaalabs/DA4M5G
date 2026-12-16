@@ -3,7 +3,7 @@
 ## Session 1
 
 - [ ] **Slides**: 🌅 Welcome to Day 3 DA4 Module 5G
-- [ ] Tuesday's warehouse - the counts to match today
+- [ ] **Slides**: Tuesday's warehouse - the counts to match today
 - [ ] **Practice**: [Notebook 1 - Colab and the staging table](../day3/notebooks.md)
 - [ ] **Demo**: SQL to pandas in six moves
 - [ ] **Activity**: Notebook 1 - Task 1: explore the staging data
@@ -17,6 +17,7 @@
 - [ ] **Practice**: Notebook 2 - Task 1: dimCustomer and dimGeog
 - [ ] **Demo**: Notebook 2 - Check your counts, then dimDate
 - [ ] **Practice**: Notebook 2 - Task 2: the fact table
+- [ ] **Report-Back**: Tuesday's final check - every table ticked?
 
 ## 🥪🥤 Lunch break
 

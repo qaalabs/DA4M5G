@@ -70,9 +70,9 @@
 ### Session 1
 
 - `09:30` **Slides**: 🌅 Welcome to Day 3 DA4 Module 5G (10 mins)
-- `09:40` Tuesday's warehouse - the counts to match today (10 mins)
-- `09:50` **Practice**: [Notebook 1 - Colab and the staging table](day3/notebooks.md) (20 mins)
-- `10:10` **Demo**: SQL to pandas in six moves (10 mins)
+- `09:40` **Slides**: Tuesday's warehouse - the counts to match today (10 mins)
+- `09:50` **Practice**: [Notebook 1 - Colab and the staging table](day3/notebooks.md) (10 mins)
+- `10:00` **Demo**: [SQL to pandas in six moves](day3/pandas-sql-demo.md) (20 mins)
 - `10:20` **Activity**: Notebook 1 - Task 1: explore the staging data (10 mins)
 - `10:30` **Report-Back**: Task 1 answers - staging in SQL Server vs pandas (10 mins)
 
@@ -82,6 +82,7 @@
 - `11:20` **Practice**: Notebook 2 - Task 1: dimCustomer and dimGeog (20 mins)
 - `11:40` **Demo**: Notebook 2 - Check your counts, then dimDate (10 mins)
 - `11:50` **Practice**: Notebook 2 - Task 2: the fact table (20 mins)
+- `12:10` **Report-Back**: Tuesday's final check - every table ticked? (10 mins)
 
 ### Session 3
 
