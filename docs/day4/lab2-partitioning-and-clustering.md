@@ -51,6 +51,10 @@ Today you create tables of your own, built from `bigquery-public-data.thelook_ec
 
 !!! note "Your dataset opens on the page. To see it in the left panel too, click **Refresh** at the top of the panel. This is your workspace for Labs 2 and 4."
 
+!!! warning "Use your own name, everywhere"
+    - Your dataset is your first name plus `_bq`, e.g. `sarah_bq` - never the word `yourname_bq`
+    - In every query below, replace `yourname_bq` with your dataset name. If you see `Not found: Dataset ingwane-da4m5:yourname_bq`, you've missed one
+
 ---
 
 ## Part 1: The Baseline 

@@ -43,6 +43,9 @@ If they can predict returns early, the business can:
 
 This is a **classification problem** - for each order item, predict whether it will be returned (yes/no).
 
+!!! warning "Use your own dataset"
+    In every query below, replace `yourname_bq` with the dataset you created in Lab 2, e.g. `sarah_bq`. If you see `Not found: Dataset ingwane-da4m5:yourname_bq`, you've missed one.
+
 ---
 
 ## Part 1: Target Variable
