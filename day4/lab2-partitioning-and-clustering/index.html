@@ -8,6 +8,10 @@
         <link rel="canonical" href="https://qaalabs.github.io/DA4M5G/day4/lab2-partitioning-and-clustering/">
       
       
+        <link rel="prev" href="../../agenda/day4/">
+      
+      
+        <link rel="next" href="../lab3-views-and-materialized-views/">
       
       
         
@@ -18,7 +22,7 @@
     
     
       
-        <title>Lab 2: Partitioning &amp; Clustering - Module 5 - Data Warehouses with Google Cloud</title>
+        <title>Lab 2 - Setup and Parts 1-2: baseline vs partitioned - Module 5 - Data Warehouses with Google Cloud</title>
       
     
     
@@ -105,7 +109,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Lab 2: Partitioning &amp; Clustering
+              Lab 2 - Setup and Parts 1-2: baseline vs partitioned
             
           </span>
         </div>
@@ -332,14 +336,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../../agenda/day3/" class="md-nav__link">
+      <a href="../../agenda/day4/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Day 3
+    Day 4
   
 
     
@@ -364,18 +368,20 @@
       
   
   
+    
   
   
+  
     
     
     
     
     
-    <li class="md-nav__item md-nav__item--nested">
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4">
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked="">
         
           
           <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
@@ -385,7 +391,7 @@
   <span class="md-ellipsis">
     
   
-    Day 3 ~ Build a DW in Google Colab
+    Day 4 - BigQuery
   
 
     
@@ -396,12 +402,12 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
           <label class="md-nav__title" for="__nav_4">
             <span class="md-nav__icon md-icon"></span>
             
   
-    Day 3 ~ Build a DW in Google Colab
+    Day 4 - BigQuery
   
 
           </label>
@@ -411,17 +417,213 @@
                 
   
   
+    
   
   
-    <li class="md-nav__item">
-      <a href="../../day3/notebooks/" class="md-nav__link">
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 2 - Setup and Parts 1-2: baseline vs partitioned
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
         
   
   
   <span class="md-ellipsis">
     
   
-    Notebook 1 - Colab and the staging table
+    Lab 2 - Setup and Parts 1-2: baseline vs partitioned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#learning-objectives" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Learning Objectives
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#background" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Background
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#setup-create-your-personal-dataset" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Setup: Create Your Personal Dataset
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#part-1-the-baseline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Part 1: The Baseline
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#part-2-partitioned-table" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Part 2: Partitioned Table
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#part-3-partition-pruning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Part 3: Partition Pruning
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#part-4-adding-clustering" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Part 4: Adding Clustering
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#part-5-partition-or-cluster" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Part 5: Partition or Cluster
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#part-6-partitioning-different-table" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Part 6: Partitioning Different Table
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Summary
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stretch-tasks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stretch Tasks
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lab3-views-and-materialized-views/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 3 - Task 1: Cube1
   
 
     
@@ -442,14 +644,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../lab1-console-and-cost/" class="md-nav__link">
+      <a href="../lab4-bigquery-ml/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Lab 1 - Parts 1-2: explore and run your first queries
+    Lab 4 - Parts 1-3: prepare the data and train the model
   
 
     
@@ -566,6 +768,13 @@
 </ol>
 <div class="admonition note">
 <p class="admonition-title">Your dataset opens on the page. To see it in the left panel too, click <strong>Refresh</strong> at the top of the panel. This is your workspace for Labs 2 and 4.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Use your own name, everywhere</p>
+<ul>
+<li>Your dataset is your first name plus <code>_bq</code>, e.g. <code>sarah_bq</code> - never the word <code>yourname_bq</code></li>
+<li>In every query below, replace <code>yourname_bq</code> with your dataset name. If you see <code>Not found: Dataset ingwane-da4m5:yourname_bq</code>, you've missed one</li>
+</ul>
 </div>
 <hr>
 <h2 id="part-1-the-baseline">Part 1: The Baseline</h2>
@@ -827,7 +1036,7 @@
 </code></pre></div>
 <p>Then test it:</p>
 <div class="highlight"><pre><span></span><code><span class="k">SELECT</span>
-<span class="w">  </span><span class="n">poduct_name</span><span class="p">,</span>
+<span class="w">  </span><span class="n">product_name</span><span class="p">,</span>
 <span class="w">  </span><span class="n">product_brand</span><span class="p">,</span>
 <span class="w">  </span><span class="n">sold_at</span><span class="p">,</span>
 <span class="w">  </span><span class="n">cost</span>
@@ -888,14 +1097,14 @@
 <p><strong>Require partition filter:</strong> Add <code>OPTIONS (require_partition_filter = TRUE)</code> to your table creation. What happens when you try to query without a date filter? Why would you enforce this in production?</p>
 </li>
 <li>
-<p><strong>Cost calculation:</strong> Using the bytes from your comparison table, calculate how much money you would save per month if you ran Query E vs Query F 10,000 times a day (at $5/TB).</p>
+<p><strong>Cost calculation:</strong> Using the bytes from your comparison table, calculate how much money you would save per month if you ran Query E vs Query F 10,000 times a day (at $6.25/TiB).</p>
 </li>
 <li>
 <p><strong>Window functions:</strong> On <code>order_items_clustered</code>, calculate a 7-day rolling average of <code>sale_price</code> per <code>product_id</code> using <code>AVG() OVER (PARTITION BY product_id ORDER BY DATE(created_at) ROWS BETWEEN 6 PRECEDING AND CURRENT ROW)</code>.</p>
 </li>
 </ol>
 <hr>
-<p><em>Next up - Lab 3: Views &amp; Materialized Views (after lunch)</em></p><div id="quiz-progress-sidebar" aria-label="Quiz Progress" style="display: none;">
+<p><em>Next up - Lab 3: A Reporting Layer on Your Warehouse</em></p><div id="quiz-progress-sidebar" aria-label="Quiz Progress" style="display: none;">
   <!-- mkdocs-quiz progress sidebar (desktop) -->
   <label class="md-nav__title">
     <span class="md-nav__icon md-icon"></span>
