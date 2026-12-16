@@ -540,9 +540,33 @@
 </div>
 <p>Used together, partitioning and clustering can reduce query costs by <strong>90% or more</strong> on the right workloads.</p>
 <hr>
-<h2 id="setup">Setup</h2>
-<p>You will work in your personal dataset (<code>yourname_bq</code>) created in Lab 1.</p>
-<p>All tables you create today will be built from <code>bigquery-public-data.thelook_ecommerce</code></p>
+<h2 id="setup-create-your-personal-dataset">Setup: Create Your Personal Dataset</h2>
+<p>Today you create tables of your own, built from <code>bigquery-public-data.thelook_ecommerce</code>. You can't write to Google's public data, so first create a dataset to hold them. Keep <code>yourname_dw</code> for your warehouse.</p>
+<ol>
+<li>
+<p>Open the <a href="https://console.cloud.google.com/bigquery?project=ingwane-da4m5">BigQuery Console</a></p>
+</li>
+<li>
+<p>In the left panel, find the project <code>ingwane-da4m5</code> and click the three dots (<strong>⋮</strong>) next to it</p>
+</li>
+<li>
+<p>Click <strong>Create dataset</strong></p>
+</li>
+<li>
+<p>Fill in the following:</p>
+<ul>
+<li><strong>Dataset ID:</strong> <code>yourname_bq</code> (e.g. <code>sarah_bq</code>) - use lowercase, no spaces</li>
+<li><strong>Location type:</strong> <code>US (multiple regions in the United States)</code></li>
+<li>Leave <strong>External dataset</strong> unticked, and everything else as default</li>
+</ul>
+</li>
+<li>
+<p>Click <strong>Create dataset</strong></p>
+</li>
+</ol>
+<div class="admonition note">
+<p class="admonition-title">Your dataset opens on the page. To see it in the left panel too, click <strong>Refresh</strong> at the top of the panel. This is your workspace for Labs 2 and 4.</p>
+</div>
 <hr>
 <h2 id="part-1-the-baseline">Part 1: The Baseline</h2>
 <p><em>An Unpartitioned Table</em></p>

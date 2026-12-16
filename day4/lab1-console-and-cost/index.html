@@ -530,10 +530,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#setup-create-your-personal-dataset" class="md-nav__link">
+  <a href="#setup-open-the-bigquery-console" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Setup: Create Your Personal Dataset
+        Setup: Open the BigQuery Console
       
     </span>
   </a>
@@ -699,33 +699,8 @@
 </ul>
 </div>
 <hr>
-<h2 id="setup-create-your-personal-dataset">Setup: Create Your Personal Dataset</h2>
-<p>Everyone is working in the same GCP project. To avoid conflicts, you will each create your own dataset.</p>
-<ol>
-<li>
-<p>Open the <a href="https://console.cloud.google.com/bigquery">BigQuery Console</a></p>
-</li>
-<li>
-<p>In the left panel, find your project name and click the three dots (<strong>⋮</strong>) next to it</p>
-</li>
-<li>
-<p>Click <strong>Create dataset</strong></p>
-</li>
-<li>
-<p>Fill in the following:</p>
-<ul>
-<li><strong>Dataset ID:</strong> <code>yourname_bq</code> (e.g. <code>sarah_bq</code>) - use lowercase, no spaces</li>
-<li><strong>Location type:</strong> <code>US (multiple regions in the United States)</code></li>
-<li>Leave everything else as default</li>
-</ul>
-</li>
-<li>
-<p>Click <strong>Create dataset</strong></p>
-</li>
-</ol>
-<div class="admonition note">
-<p class="admonition-title">You should now see your dataset in the left panel. This is your personal workspace for the BigQuery labs.</p>
-</div>
+<h2 id="setup-open-the-bigquery-console">Setup: Open the BigQuery Console</h2>
+<p>Open the <a href="https://console.cloud.google.com/bigquery?project=ingwane-da4m5">BigQuery Console</a>. In the left panel you should see the project <code>ingwane-da4m5</code>, with your warehouse <code>yourname_dw</code> inside it.</p>
 <hr>
 <h2 id="part-1-exploring-the-public-dataset">Part 1: Exploring the Public Dataset</h2>
 <p>BigQuery hosts hundreds of public datasets.</p>
@@ -913,14 +888,15 @@
 <hr>
 <h2 id="part-4-querying-your-metadata">Part 4: Querying Your Metadata</h2>
 <p>Just like <code>sys.tables</code> in SQL Server, BigQuery has <code>INFORMATION_SCHEMA</code> - a set of views that describe your datasets, tables, and columns.</p>
-<h3 id="list-all-tables-in-your-dataset">List all tables in your dataset</h3>
+<h3 id="list-all-tables-in-your-warehouse">List all tables in your warehouse</h3>
+<p>Change <code>yourname</code> to your name:</p>
 <div class="highlight"><pre><span></span><code><span class="k">SELECT</span>
 <span class="w">  </span><span class="k">table_name</span><span class="p">,</span>
 <span class="w">  </span><span class="n">creation_time</span>
-<span class="k">FROM</span><span class="w"> </span><span class="o">`</span><span class="n">yourname_bq</span><span class="p">.</span><span class="n">INFORMATION_SCHEMA</span><span class="p">.</span><span class="n">TABLES</span><span class="o">`</span><span class="p">;</span>
+<span class="k">FROM</span><span class="w"> </span><span class="o">`</span><span class="n">yourname_dw</span><span class="p">.</span><span class="n">INFORMATION_SCHEMA</span><span class="p">.</span><span class="n">TABLES</span><span class="o">`</span><span class="p">;</span>
 </code></pre></div>
 <div class="admonition note">
-<p class="admonition-title">It will be empty for now - that changes in Lab 2!</p>
+<p class="admonition-title">You should see the seven tables you loaded from Notebook 3.</p>
 </div>
 <h3 id="list-all-columns-in-a-table-from-thelook_ecommerce">List all columns in a table from <code>thelook_ecommerce</code></h3>
 <div class="highlight"><pre><span></span><code><span class="k">SELECT</span>
@@ -982,8 +958,8 @@
 <td>Use it to explore metadata and query history</td>
 </tr>
 <tr>
-<td>Dataset naming</td>
-<td>Keep your dataset organised - you own <code>yourname_bq</code></td>
+<td>Your own dataset</td>
+<td><code>yourname_dw</code> is yours - nobody else writes to it</td>
 </tr>
 </tbody>
 </table>
@@ -1005,7 +981,7 @@
 </li>
 </ol>
 <hr>
-<p><em>Next up - Lab 2: Partitioning &amp; Clustering (after the break)</em></p><div id="quiz-progress-sidebar" aria-label="Quiz Progress" style="display: none;">
+<p><em>Next up - Lab 2: Partitioning &amp; Clustering (tomorrow)</em></p><div id="quiz-progress-sidebar" aria-label="Quiz Progress" style="display: none;">
   <!-- mkdocs-quiz progress sidebar (desktop) -->
   <label class="md-nav__title">
     <span class="md-nav__icon md-icon"></span>
