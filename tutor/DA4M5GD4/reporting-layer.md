@@ -1,0 +1,6 @@
+## A reporting layer - cubes on your warehouse
+
+- Slides: why build a warehouse; staging -> warehouse -> cubes -> tool; four words; SELECT A vs B; every cube gets checked; today's cubes
+- Open with "what is the warehouse for?" in the chat before the reveal
+- Don't give away the Cube1 trap (4,904 vs 4,983) - the 12:00 report-back uses it
+- Last slide: learners post their own dataset name in the chat, not "yes". Anyone missing the seven tables re-runs Notebook 3 during the Cube0 demo
