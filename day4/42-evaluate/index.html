@@ -5,13 +5,13 @@
       
       
       
-        <link rel="canonical" href="https://qaalabs.github.io/DA4M5G/day4/lab4-bigquery-ml/">
+        <link rel="canonical" href="https://qaalabs.github.io/DA4M5G/day4/42-evaluate/">
       
       
-        <link rel="prev" href="../lab3-views-and-materialized-views/">
+        <link rel="prev" href="../41-training/">
       
       
-        <link rel="next" href="../../resources/">
+        <link rel="next" href="../43-predictions/">
       
       
         
@@ -22,7 +22,7 @@
     
     
       
-        <title>Lab 4 - Parts 1-3: prepare the data and train the model - Module 5 - Data Warehouses with Google Cloud</title>
+        <title>Lab 4 - Part 4: accuracy, precision or recall? - Module 5 - Data Warehouses with Google Cloud</title>
       
     
     
@@ -73,7 +73,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#lab-4-bigquery-ml-predicting-order-returns" class="md-skip">
+        <a href="#lab-42-evaluate-the-model" class="md-skip">
           Skip to content
         </a>
       
@@ -109,7 +109,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Lab 4 - Parts 1-3: prepare the data and train the model
+              Lab 4 - Part 4: accuracy, precision or recall?
             
           </span>
         </div>
@@ -420,7 +420,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../lab2-partitioning-and-clustering/" class="md-nav__link">
+      <a href="../21-partitioning/" class="md-nav__link">
         
   
   
@@ -448,7 +448,63 @@
   
   
     <li class="md-nav__item">
-      <a href="../lab3-views-and-materialized-views/" class="md-nav__link">
+      <a href="../22-clustering/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 2 - Parts 3-4: pruning and clustering
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../31-cube0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 3 - Part 1: DateSales, Cube0, SELECT A vs SELECT B
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../32-cube1/" class="md-nav__link">
         
   
   
@@ -456,6 +512,118 @@
     
   
     Lab 3 - Task 1: Cube1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../33-cube2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 3 - Task 2: Cube2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../34-cube3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 3 - Task 3: Cube3 from Cube2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../35-materialized-views/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 3 - Part 5: materialized views
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../41-training/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 4 - Parts 1-3: prepare the data and train the model
   
 
     
@@ -492,7 +660,7 @@
   <span class="md-ellipsis">
     
   
-    Lab 4 - Parts 1-3: prepare the data and train the model
+    Lab 4 - Part 4: accuracy, precision or recall?
   
 
     
@@ -510,7 +678,7 @@
   <span class="md-ellipsis">
     
   
-    Lab 4 - Parts 1-3: prepare the data and train the model
+    Lab 4 - Part 4: accuracy, precision or recall?
   
 
     
@@ -536,72 +704,6 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
       
         <li class="md-nav__item">
-  <a href="#learning-objectives" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Learning Objectives
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#background" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Background
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#the-business-problem" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        The Business Problem
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#part-1-target-variable" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Part 1: Target Variable
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#part-2-training-dataset" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Part 2: Training Dataset
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#part-3-train-the-model" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Part 3: Train the Model
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#part-4-evaluate-the-model" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -613,54 +715,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#part-5-what-the-model-learned" class="md-nav__link">
+  <a href="#stop-here" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Part 5: What the Model Learned
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#part-6-make-predictions" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Part 6: Make Predictions
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#part-7-save-predictions-as-a-table" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Part 7: Save Predictions as a Table
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#summary" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Summary
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#stretch-tasks" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Stretch Tasks
+        Stop here
       
     </span>
   </a>
@@ -671,6 +729,34 @@
   
 </nav>
       
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../43-predictions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 4 - Parts 5-6: weights and predictions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -727,186 +813,8 @@
 
 
 
-<h1 id="lab-4-bigquery-ml-predicting-order-returns">Lab 4: BigQuery ML - Predicting Order Returns</h1>
-<h2 id="learning-objectives">Learning Objectives</h2>
-<p>By the end of this lab you will be able to:</p>
-<ul>
-<li>Explain what BigQuery ML is and why it matters for data engineers</li>
-<li>Prepare a training dataset using SQL</li>
-<li>Train a classification model entirely inside BigQuery</li>
-<li>Evaluate model performance using standard metrics</li>
-<li>Run predictions against new data using SQL</li>
-</ul>
-<hr>
-<h2 id="background">Background</h2>
-<p>Traditionally, machine learning required:</p>
-<ol>
-<li>Exporting data from the warehouse</li>
-<li>A data scientist writing Python (pandas, scikit-learn)</li>
-<li>Training a model on a separate compute platform</li>
-<li>Importing predictions back into the warehouse</li>
-</ol>
-<p><strong>BigQuery ML removes all of that.</strong> You train, evaluate, and predict entirely in SQL - no data movement, no Python, no separate infrastructure. The model lives inside your dataset alongside your tables and views.</p>
-<p>For a data engineer, this is powerful because:</p>
-<ul>
-<li>You can build and deploy ML models using skills you already have (SQL)</li>
-<li>The data never leaves BigQuery - no pipelines, no security headaches</li>
-<li>Models are versioned and stored like any other object in your dataset</li>
-</ul>
-<hr>
-<h2 id="the-business-problem">The Business Problem</h2>
-<p>The thelook_ecommerce team wants to know: <strong>which order items are likely to be returned?</strong></p>
-<p>If they can predict returns early, the business can:</p>
-<ul>
-<li>Flag high-risk orders for review</li>
-<li>Adjust inventory planning</li>
-<li>Target customers with proactive support</li>
-</ul>
-<p>This is a <strong>classification problem</strong> - for each order item, predict whether it will be returned (yes/no).</p>
-<div class="admonition warning">
-<p class="admonition-title">Use your own dataset</p>
-<p>In every query below, replace <code>yourname_bq</code> with the dataset you created in Lab 2, e.g. <code>sarah_bq</code>. If you see <code>Not found: Dataset ingwane-da4m5:yourname_bq</code>, you've missed one.</p>
-</div>
-<hr>
-<h2 id="part-1-target-variable">Part 1: Target Variable</h2>
-<p><em>Explore the Target Variable</em></p>
-<p>First, understand what you are predicting. The <code>order_items</code> table has a <code>status</code> column.</p>
-<div class="highlight"><pre><span></span><code><span class="k">SELECT</span>
-<span class="w">  </span><span class="n">status</span><span class="p">,</span>
-<span class="w">  </span><span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">item_count</span><span class="p">,</span>
-<span class="w">  </span><span class="n">ROUND</span><span class="p">(</span><span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">100</span><span class="p">.</span><span class="mi">0</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="k">SUM</span><span class="p">(</span><span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">))</span><span class="w"> </span><span class="n">OVER</span><span class="w"> </span><span class="p">(),</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">pct</span>
-<span class="k">FROM</span><span class="w"> </span><span class="o">`</span><span class="n">bigquery</span><span class="o">-</span><span class="k">public</span><span class="o">-</span><span class="k">data</span><span class="p">.</span><span class="n">thelook_ecommerce</span><span class="p">.</span><span class="n">order_items</span><span class="o">`</span>
-<span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">status</span>
-<span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">item_count</span><span class="w"> </span><span class="k">DESC</span><span class="p">;</span>
-</code></pre></div>
-<details class="question">
-<summary>How many items have been returned? What percentage of all items is that?</summary>
-<ul>
-<li>18,420 items Returned</li>
-<li>That is 10.15%</li>
-</ul>
-</details>
-<p>We want to create a binary label:</p>
-<ul>
-<li><code>1</code> if the item was returned</li>
-<li><code>0</code> for everything else (Complete, Shipped, Processing, Cancelled).</li>
-</ul>
-<hr>
-<h2 id="part-2-training-dataset">Part 2: Training Dataset</h2>
-<p><em>Build the Training Dataset</em></p>
-<p>A good ML model needs good features - columns that are likely to help predict the outcome.</p>
-<p>Think about what might influence whether an item gets returned:</p>
-<ul>
-<li>The <strong>price</strong> (expensive items returned more?)</li>
-<li>The <strong>product category</strong> (clothing returned more than electronics?)</li>
-<li>The <strong>customer's age and gender</strong></li>
-<li>The <strong>time of year</strong> (post-Christmas returns spike?)</li>
-</ul>
-<p>Create a training table in your dataset:</p>
-<div class="highlight"><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="k">OR</span><span class="w"> </span><span class="k">REPLACE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="o">`</span><span class="n">yourname_bq</span><span class="p">.</span><span class="n">returns_training_data</span><span class="o">`</span><span class="w"> </span><span class="k">AS</span>
-<span class="k">SELECT</span>
-<span class="w">  </span><span class="c1">-- Label: what we are predicting</span>
-<span class="w">  </span><span class="k">IF</span><span class="p">(</span><span class="n">oi</span><span class="p">.</span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'Returned'</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w">              </span><span class="k">AS</span><span class="w"> </span><span class="n">is_returned</span><span class="p">,</span>
-
-<span class="w">  </span><span class="c1">-- Product features</span>
-<span class="w">  </span><span class="n">p</span><span class="p">.</span><span class="n">category</span><span class="p">,</span>
-<span class="w">  </span><span class="n">p</span><span class="p">.</span><span class="n">department</span><span class="p">,</span>
-<span class="w">  </span><span class="n">p</span><span class="p">.</span><span class="n">brand</span><span class="p">,</span>
-<span class="w">  </span><span class="n">ROUND</span><span class="p">(</span><span class="n">oi</span><span class="p">.</span><span class="n">sale_price</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w">                        </span><span class="k">AS</span><span class="w"> </span><span class="n">sale_price</span><span class="p">,</span>
-<span class="w">  </span><span class="n">ROUND</span><span class="p">(</span><span class="n">p</span><span class="p">.</span><span class="n">cost</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w">                               </span><span class="k">AS</span><span class="w"> </span><span class="n">product_cost</span><span class="p">,</span>
-<span class="w">  </span><span class="n">ROUND</span><span class="p">(</span><span class="n">oi</span><span class="p">.</span><span class="n">sale_price</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">cost</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w">               </span><span class="k">AS</span><span class="w"> </span><span class="n">profit</span><span class="p">,</span>
-<span class="w">  </span><span class="n">ROUND</span><span class="p">(</span><span class="n">oi</span><span class="p">.</span><span class="n">sale_price</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="k">NULLIF</span><span class="p">(</span><span class="n">p</span><span class="p">.</span><span class="n">retail_price</span><span class="p">,</span><span class="mi">0</span><span class="p">),</span><span class="w"> </span><span class="mi">4</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">discount_ratio</span><span class="p">,</span>
-
-<span class="w">  </span><span class="c1">-- Customer features</span>
-<span class="w">  </span><span class="n">u</span><span class="p">.</span><span class="n">age</span><span class="p">,</span>
-<span class="w">  </span><span class="n">u</span><span class="p">.</span><span class="n">gender</span><span class="p">,</span>
-<span class="w">  </span><span class="n">u</span><span class="p">.</span><span class="n">country</span><span class="p">,</span>
-
-<span class="w">  </span><span class="c1">-- Time features</span>
-<span class="w">  </span><span class="k">EXTRACT</span><span class="p">(</span><span class="k">MONTH</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">oi</span><span class="p">.</span><span class="n">created_at</span><span class="p">)</span><span class="w">              </span><span class="k">AS</span><span class="w"> </span><span class="n">order_month</span><span class="p">,</span>
-<span class="w">  </span><span class="k">EXTRACT</span><span class="p">(</span><span class="n">DAYOFWEEK</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">oi</span><span class="p">.</span><span class="n">created_at</span><span class="p">)</span><span class="w">          </span><span class="k">AS</span><span class="w"> </span><span class="n">order_day_of_week</span>
-
-<span class="k">FROM</span><span class="w"> </span><span class="o">`</span><span class="n">bigquery</span><span class="o">-</span><span class="k">public</span><span class="o">-</span><span class="k">data</span><span class="p">.</span><span class="n">thelook_ecommerce</span><span class="p">.</span><span class="n">order_items</span><span class="o">`</span><span class="w"> </span><span class="n">oi</span>
-<span class="k">JOIN</span><span class="w"> </span><span class="o">`</span><span class="n">bigquery</span><span class="o">-</span><span class="k">public</span><span class="o">-</span><span class="k">data</span><span class="p">.</span><span class="n">thelook_ecommerce</span><span class="p">.</span><span class="n">products</span><span class="o">`</span><span class="w"> </span><span class="n">p</span>
-<span class="w">  </span><span class="k">ON</span><span class="w"> </span><span class="n">oi</span><span class="p">.</span><span class="n">product_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">id</span>
-<span class="k">JOIN</span><span class="w"> </span><span class="o">`</span><span class="n">bigquery</span><span class="o">-</span><span class="k">public</span><span class="o">-</span><span class="k">data</span><span class="p">.</span><span class="n">thelook_ecommerce</span><span class="p">.</span><span class="n">users</span><span class="o">`</span><span class="w"> </span><span class="n">u</span>
-<span class="w">  </span><span class="k">ON</span><span class="w"> </span><span class="n">oi</span><span class="p">.</span><span class="n">user_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">u</span><span class="p">.</span><span class="n">id</span>
-<span class="c1">-- Exclude items still in progress - outcome is not yet known</span>
-<span class="k">WHERE</span><span class="w"> </span><span class="n">oi</span><span class="p">.</span><span class="n">status</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">IN</span><span class="w"> </span><span class="p">(</span><span class="s1">'Processing'</span><span class="p">,</span><span class="w"> </span><span class="s1">'Shipped'</span><span class="p">);</span>
-</code></pre></div>
-<p>Once created, check the balance:</p>
-<div class="highlight"><pre><span></span><code><span class="k">SELECT</span>
-<span class="w">  </span><span class="n">is_returned</span><span class="p">,</span>
-<span class="w">  </span><span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="k">count</span><span class="p">,</span>
-<span class="w">  </span><span class="n">ROUND</span><span class="p">(</span><span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">100</span><span class="p">.</span><span class="mi">0</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="k">SUM</span><span class="p">(</span><span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">))</span><span class="w"> </span><span class="n">OVER</span><span class="w"> </span><span class="p">(),</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">pct</span>
-<span class="k">FROM</span><span class="w"> </span><span class="o">`</span><span class="n">yourname_bq</span><span class="p">.</span><span class="n">returns_training_data</span><span class="o">`</span>
-<span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">is_returned</span><span class="p">;</span>
-</code></pre></div>
-<div class="admonition note">
-<p class="admonition-title">Note the ratio ~ 80 vs 20</p>
-<ul>
-<li>If 90% of items are NOT returned, a model that always predicts "not returned" would be 90% accurate but completely useless.</li>
-<li>This is why accuracy alone is not enough to evaluate a model.</li>
-</ul>
-</div>
-<hr>
-<h2 id="part-3-train-the-model">Part 3: Train the Model</h2>
-<p>Now train a <strong>logistic regression</strong> model - the standard starting point for binary classification problems.</p>
-<div class="highlight"><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="k">OR</span><span class="w"> </span><span class="k">REPLACE</span><span class="w"> </span><span class="n">MODEL</span><span class="w"> </span><span class="o">`</span><span class="n">yourname_bq</span><span class="p">.</span><span class="n">model_returns</span><span class="o">`</span>
-<span class="k">OPTIONS</span><span class="w"> </span><span class="p">(</span>
-<span class="w">  </span><span class="n">model_type</span><span class="w">           </span><span class="o">=</span><span class="w"> </span><span class="s1">'logistic_reg'</span><span class="p">,</span>
-<span class="w">  </span><span class="n">input_label_cols</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s1">'is_returned'</span><span class="p">],</span>
-<span class="w">  </span><span class="n">data_split_method</span><span class="w">    </span><span class="o">=</span><span class="w"> </span><span class="s1">'AUTO_SPLIT'</span><span class="p">,</span>
-<span class="w">  </span><span class="n">max_iterations</span><span class="w">       </span><span class="o">=</span><span class="w"> </span><span class="mi">20</span><span class="p">,</span>
-<span class="w">  </span><span class="n">l2_reg</span><span class="w">               </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">.</span><span class="mi">1</span>
-<span class="p">)</span><span class="w"> </span><span class="k">AS</span>
-<span class="k">SELECT</span><span class="w"> </span><span class="o">*</span>
-<span class="k">FROM</span><span class="w"> </span><span class="o">`</span><span class="n">yourname_bq</span><span class="p">.</span><span class="n">returns_training_data</span><span class="o">`</span><span class="p">;</span>
-</code></pre></div>
-<p><strong>What these options mean:</strong></p>
-<table>
-<thead>
-<tr>
-<th>Option</th>
-<th>Value</th>
-<th>Meaning</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>model_type</td>
-<td><code>logistic_reg</code></td>
-<td>Binary classification model</td>
-</tr>
-<tr>
-<td>input_label_cols</td>
-<td><code>is_returned</code></td>
-<td>The column we are predicting</td>
-</tr>
-<tr>
-<td>data_split_method</td>
-<td><code>AUTO_SPLIT</code></td>
-<td>BigQuery automatically holds back 20% for testing</td>
-</tr>
-<tr>
-<td>max_iterations</td>
-<td><code>20</code></td>
-<td>How many training rounds to run</td>
-</tr>
-<tr>
-<td>l2_reg</td>
-<td><code>0.1</code></td>
-<td>Regularisation - prevents the model overfitting to training data</td>
-</tr>
-</tbody>
-</table>
-<div class="admonition note">
-<p class="admonition-title">Training takes 2–4 minutes.</p>
-<ul>
-<li>While you wait, read Part 4 so you are ready to interpret the results.</li>
-</ul>
-</div>
-<p>You will see the model appear in your dataset in the left panel with a different icon - it is stored alongside your tables and views.</p>
+<h1 id="lab-42-evaluate-the-model">Lab 4.2: Evaluate the Model</h1>
+<p>You need <code>model_returns</code> from <strong>Lab 4.1</strong> - training must have finished. In every query, replace <code>yourname_bq</code> with your own dataset name.</p>
 <hr>
 <h2 id="part-4-evaluate-the-model">Part 4: Evaluate the Model</h2>
 <p>Once training completes, evaluate how well the model performs on the held-back test data:</p>
@@ -966,189 +874,8 @@
 <p class="admonition-title">Watch how the loss decreases over iterations - this is the model learning.</p>
 </div>
 <hr>
-<h2 id="part-5-what-the-model-learned">Part 5: What the Model Learned</h2>
-<p><em>Understand What the Model Learned</em></p>
-<p>Which features had the most influence on predictions?</p>
-<div class="highlight"><pre><span></span><code><span class="k">SELECT</span>
-<span class="w">  </span><span class="n">processed_input</span><span class="p">,</span>
-<span class="w">  </span><span class="n">weight</span>
-<span class="k">FROM</span><span class="w"> </span><span class="n">ML</span><span class="p">.</span><span class="n">WEIGHTS</span><span class="p">(</span><span class="n">MODEL</span><span class="w"> </span><span class="o">`</span><span class="n">yourname_bq</span><span class="p">.</span><span class="n">model_returns</span><span class="o">`</span><span class="p">)</span>
-<span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="k">ABS</span><span class="p">(</span><span class="n">weight</span><span class="p">)</span><span class="w"> </span><span class="k">DESC</span>
-<span class="k">LIMIT</span><span class="w"> </span><span class="mi">20</span><span class="p">;</span>
-</code></pre></div>
-<div class="admonition info">
-<p class="admonition-title">Explanation of the weights:</p>
-<ul>
-<li>Positive weights push the model towards predicting a return.</li>
-<li>Negative weights push away from it.</li>
-</ul>
-</div>
-<div class="admonition question">
-<p class="admonition-title">Which features matter most? Does this make business sense?</p>
-</div>
-<hr>
-<h2 id="part-6-make-predictions">Part 6: Make Predictions</h2>
-<p>Now use the model to score new orders. Use recently shipped items - items where the outcome is not yet known:</p>
-<div class="highlight"><pre><span></span><code><span class="k">SELECT</span>
-<span class="w">  </span><span class="n">oi</span><span class="p">.</span><span class="n">id</span><span class="w">                                         </span><span class="k">AS</span><span class="w"> </span><span class="n">order_item_id</span><span class="p">,</span>
-<span class="w">  </span><span class="n">oi</span><span class="p">.</span><span class="n">order_id</span><span class="p">,</span>
-<span class="w">  </span><span class="n">p</span><span class="p">.</span><span class="n">name</span><span class="w">                                        </span><span class="k">AS</span><span class="w"> </span><span class="n">product_name</span><span class="p">,</span>
-<span class="w">  </span><span class="n">p</span><span class="p">.</span><span class="n">category</span><span class="p">,</span>
-<span class="w">  </span><span class="n">oi</span><span class="p">.</span><span class="n">sale_price</span><span class="p">,</span>
-<span class="w">  </span><span class="n">u</span><span class="p">.</span><span class="n">country</span><span class="p">,</span>
-<span class="w">  </span><span class="n">pred</span><span class="p">.</span><span class="n">predicted_is_returned</span><span class="p">,</span>
-<span class="w">  </span><span class="n">ROUND</span><span class="p">(</span><span class="n">pred</span><span class="p">.</span><span class="n">predicted_is_returned_probs</span><span class="p">[</span><span class="k">OFFSET</span><span class="p">(</span><span class="mi">1</span><span class="p">)].</span><span class="n">prob</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">return_probability</span>
-<span class="k">FROM</span>
-<span class="w">  </span><span class="n">ML</span><span class="p">.</span><span class="n">PREDICT</span><span class="p">(</span>
-<span class="w">    </span><span class="n">MODEL</span><span class="w"> </span><span class="o">`</span><span class="n">yourname_bq</span><span class="p">.</span><span class="n">model_returns</span><span class="o">`</span><span class="p">,</span>
-<span class="w">    </span><span class="p">(</span>
-<span class="w">      </span><span class="k">SELECT</span>
-<span class="w">        </span><span class="n">oi</span><span class="p">.</span><span class="n">id</span><span class="p">,</span>
-<span class="w">        </span><span class="n">oi</span><span class="p">.</span><span class="n">order_id</span><span class="p">,</span>
-<span class="w">        </span><span class="n">p</span><span class="p">.</span><span class="n">category</span><span class="p">,</span>
-<span class="w">        </span><span class="n">p</span><span class="p">.</span><span class="n">department</span><span class="p">,</span>
-<span class="w">        </span><span class="n">p</span><span class="p">.</span><span class="n">brand</span><span class="p">,</span>
-<span class="w">        </span><span class="n">ROUND</span><span class="p">(</span><span class="n">oi</span><span class="p">.</span><span class="n">sale_price</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w">                        </span><span class="k">AS</span><span class="w"> </span><span class="n">sale_price</span><span class="p">,</span>
-<span class="w">        </span><span class="n">ROUND</span><span class="p">(</span><span class="n">p</span><span class="p">.</span><span class="n">cost</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w">                               </span><span class="k">AS</span><span class="w"> </span><span class="n">product_cost</span><span class="p">,</span>
-<span class="w">        </span><span class="n">ROUND</span><span class="p">(</span><span class="n">oi</span><span class="p">.</span><span class="n">sale_price</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">cost</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w">               </span><span class="k">AS</span><span class="w"> </span><span class="n">profit</span><span class="p">,</span>
-<span class="w">        </span><span class="n">ROUND</span><span class="p">(</span><span class="n">oi</span><span class="p">.</span><span class="n">sale_price</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="k">NULLIF</span><span class="p">(</span><span class="n">p</span><span class="p">.</span><span class="n">retail_price</span><span class="p">,</span><span class="mi">0</span><span class="p">),</span><span class="w"> </span><span class="mi">4</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">discount_ratio</span><span class="p">,</span>
-<span class="w">        </span><span class="n">u</span><span class="p">.</span><span class="n">age</span><span class="p">,</span>
-<span class="w">        </span><span class="n">u</span><span class="p">.</span><span class="n">gender</span><span class="p">,</span>
-<span class="w">        </span><span class="n">u</span><span class="p">.</span><span class="n">country</span><span class="p">,</span>
-<span class="w">        </span><span class="k">EXTRACT</span><span class="p">(</span><span class="k">MONTH</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">oi</span><span class="p">.</span><span class="n">created_at</span><span class="p">)</span><span class="w">              </span><span class="k">AS</span><span class="w"> </span><span class="n">order_month</span><span class="p">,</span>
-<span class="w">        </span><span class="k">EXTRACT</span><span class="p">(</span><span class="n">DAYOFWEEK</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">oi</span><span class="p">.</span><span class="n">created_at</span><span class="p">)</span><span class="w">          </span><span class="k">AS</span><span class="w"> </span><span class="n">order_day_of_week</span>
-<span class="w">      </span><span class="k">FROM</span><span class="w"> </span><span class="o">`</span><span class="n">bigquery</span><span class="o">-</span><span class="k">public</span><span class="o">-</span><span class="k">data</span><span class="p">.</span><span class="n">thelook_ecommerce</span><span class="p">.</span><span class="n">order_items</span><span class="o">`</span><span class="w"> </span><span class="n">oi</span>
-<span class="w">      </span><span class="k">JOIN</span><span class="w"> </span><span class="o">`</span><span class="n">bigquery</span><span class="o">-</span><span class="k">public</span><span class="o">-</span><span class="k">data</span><span class="p">.</span><span class="n">thelook_ecommerce</span><span class="p">.</span><span class="n">products</span><span class="o">`</span><span class="w"> </span><span class="n">p</span>
-<span class="w">        </span><span class="k">ON</span><span class="w"> </span><span class="n">oi</span><span class="p">.</span><span class="n">product_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">id</span>
-<span class="w">      </span><span class="k">JOIN</span><span class="w"> </span><span class="o">`</span><span class="n">bigquery</span><span class="o">-</span><span class="k">public</span><span class="o">-</span><span class="k">data</span><span class="p">.</span><span class="n">thelook_ecommerce</span><span class="p">.</span><span class="n">users</span><span class="o">`</span><span class="w"> </span><span class="n">u</span>
-<span class="w">        </span><span class="k">ON</span><span class="w"> </span><span class="n">oi</span><span class="p">.</span><span class="n">user_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">u</span><span class="p">.</span><span class="n">id</span>
-<span class="w">      </span><span class="k">WHERE</span><span class="w"> </span><span class="n">oi</span><span class="p">.</span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'Shipped'</span>
-<span class="w">    </span><span class="p">)</span>
-<span class="w">  </span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">pred</span>
-<span class="k">JOIN</span><span class="w"> </span><span class="o">`</span><span class="n">bigquery</span><span class="o">-</span><span class="k">public</span><span class="o">-</span><span class="k">data</span><span class="p">.</span><span class="n">thelook_ecommerce</span><span class="p">.</span><span class="n">order_items</span><span class="o">`</span><span class="w"> </span><span class="n">oi</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">pred</span><span class="p">.</span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">oi</span><span class="p">.</span><span class="n">id</span>
-<span class="k">JOIN</span><span class="w"> </span><span class="o">`</span><span class="n">bigquery</span><span class="o">-</span><span class="k">public</span><span class="o">-</span><span class="k">data</span><span class="p">.</span><span class="n">thelook_ecommerce</span><span class="p">.</span><span class="n">products</span><span class="o">`</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">oi</span><span class="p">.</span><span class="n">product_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">id</span>
-<span class="k">JOIN</span><span class="w"> </span><span class="o">`</span><span class="n">bigquery</span><span class="o">-</span><span class="k">public</span><span class="o">-</span><span class="k">data</span><span class="p">.</span><span class="n">thelook_ecommerce</span><span class="p">.</span><span class="n">users</span><span class="o">`</span><span class="w"> </span><span class="n">u</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">oi</span><span class="p">.</span><span class="n">user_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">u</span><span class="p">.</span><span class="n">id</span>
-<span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">return_probability</span><span class="w"> </span><span class="k">DESC</span>
-<span class="k">LIMIT</span><span class="w"> </span><span class="mi">50</span><span class="p">;</span>
-</code></pre></div>
-<div class="admonition note">
-<p class="admonition-title">Notice: <code>ORDER BY return_probability DESC</code></p>
-<ul>
-<li>The top 50 rows are the shipped orders most likely to be returned.</li>
-<li>A business might use this list to proactively contact customers </li>
-<li>Or to flag orders for warehouse teams</li>
-</ul>
-</div>
-<hr>
-<h2 id="part-7-save-predictions-as-a-table">Part 7: Save Predictions as a Table</h2>
-<p>In a real pipeline, you would save predictions back into the warehouse for dashboards and downstream use:</p>
-<div class="highlight"><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="k">OR</span><span class="w"> </span><span class="k">REPLACE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="o">`</span><span class="n">yourname_bq</span><span class="p">.</span><span class="n">returns_predictions</span><span class="o">`</span><span class="w"> </span><span class="k">AS</span>
-<span class="k">SELECT</span>
-<span class="w">  </span><span class="n">pred</span><span class="p">.</span><span class="n">id</span><span class="w">                                       </span><span class="k">AS</span><span class="w"> </span><span class="n">order_item_id</span><span class="p">,</span>
-<span class="w">  </span><span class="n">pred</span><span class="p">.</span><span class="n">predicted_is_returned</span><span class="p">,</span>
-<span class="w">  </span><span class="n">ROUND</span><span class="p">(</span><span class="n">pred</span><span class="p">.</span><span class="n">predicted_is_returned_probs</span><span class="p">[</span><span class="k">OFFSET</span><span class="p">(</span><span class="mi">1</span><span class="p">)].</span><span class="n">prob</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">return_probability</span><span class="p">,</span>
-<span class="w">  </span><span class="k">CASE</span>
-<span class="w">    </span><span class="k">WHEN</span><span class="w"> </span><span class="n">pred</span><span class="p">.</span><span class="n">predicted_is_returned_probs</span><span class="p">[</span><span class="k">OFFSET</span><span class="p">(</span><span class="mi">1</span><span class="p">)].</span><span class="n">prob</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">0</span><span class="p">.</span><span class="mi">7</span><span class="w"> </span><span class="k">THEN</span><span class="w"> </span><span class="s1">'High Risk'</span>
-<span class="w">    </span><span class="k">WHEN</span><span class="w"> </span><span class="n">pred</span><span class="p">.</span><span class="n">predicted_is_returned_probs</span><span class="p">[</span><span class="k">OFFSET</span><span class="p">(</span><span class="mi">1</span><span class="p">)].</span><span class="n">prob</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">0</span><span class="p">.</span><span class="mi">4</span><span class="w"> </span><span class="k">THEN</span><span class="w"> </span><span class="s1">'Medium Risk'</span>
-<span class="w">    </span><span class="k">ELSE</span><span class="w"> </span><span class="s1">'Low Risk'</span>
-<span class="w">  </span><span class="k">END</span><span class="w">                                           </span><span class="k">AS</span><span class="w"> </span><span class="n">risk_tier</span>
-<span class="k">FROM</span>
-<span class="w">  </span><span class="n">ML</span><span class="p">.</span><span class="n">PREDICT</span><span class="p">(</span>
-<span class="w">    </span><span class="n">MODEL</span><span class="w"> </span><span class="o">`</span><span class="n">yourname_bq</span><span class="p">.</span><span class="n">model_returns</span><span class="o">`</span><span class="p">,</span>
-<span class="w">    </span><span class="p">(</span>
-<span class="w">      </span><span class="k">SELECT</span>
-<span class="w">        </span><span class="n">oi</span><span class="p">.</span><span class="n">id</span><span class="p">,</span>
-<span class="w">        </span><span class="n">p</span><span class="p">.</span><span class="n">category</span><span class="p">,</span>
-<span class="w">        </span><span class="n">p</span><span class="p">.</span><span class="n">department</span><span class="p">,</span>
-<span class="w">        </span><span class="n">p</span><span class="p">.</span><span class="n">brand</span><span class="p">,</span>
-<span class="w">        </span><span class="n">ROUND</span><span class="p">(</span><span class="n">oi</span><span class="p">.</span><span class="n">sale_price</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w">                        </span><span class="k">AS</span><span class="w"> </span><span class="n">sale_price</span><span class="p">,</span>
-<span class="w">        </span><span class="n">ROUND</span><span class="p">(</span><span class="n">p</span><span class="p">.</span><span class="n">cost</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w">                               </span><span class="k">AS</span><span class="w"> </span><span class="n">product_cost</span><span class="p">,</span>
-<span class="w">        </span><span class="n">ROUND</span><span class="p">(</span><span class="n">oi</span><span class="p">.</span><span class="n">sale_price</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">cost</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w">               </span><span class="k">AS</span><span class="w"> </span><span class="n">profit</span><span class="p">,</span>
-<span class="w">        </span><span class="n">ROUND</span><span class="p">(</span><span class="n">oi</span><span class="p">.</span><span class="n">sale_price</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="k">NULLIF</span><span class="p">(</span><span class="n">p</span><span class="p">.</span><span class="n">retail_price</span><span class="p">,</span><span class="mi">0</span><span class="p">),</span><span class="w"> </span><span class="mi">4</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">discount_ratio</span><span class="p">,</span>
-<span class="w">        </span><span class="n">u</span><span class="p">.</span><span class="n">age</span><span class="p">,</span>
-<span class="w">        </span><span class="n">u</span><span class="p">.</span><span class="n">gender</span><span class="p">,</span>
-<span class="w">        </span><span class="n">u</span><span class="p">.</span><span class="n">country</span><span class="p">,</span>
-<span class="w">        </span><span class="k">EXTRACT</span><span class="p">(</span><span class="k">MONTH</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">oi</span><span class="p">.</span><span class="n">created_at</span><span class="p">)</span><span class="w">              </span><span class="k">AS</span><span class="w"> </span><span class="n">order_month</span><span class="p">,</span>
-<span class="w">        </span><span class="k">EXTRACT</span><span class="p">(</span><span class="n">DAYOFWEEK</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">oi</span><span class="p">.</span><span class="n">created_at</span><span class="p">)</span><span class="w">          </span><span class="k">AS</span><span class="w"> </span><span class="n">order_day_of_week</span>
-<span class="w">      </span><span class="k">FROM</span><span class="w"> </span><span class="o">`</span><span class="n">bigquery</span><span class="o">-</span><span class="k">public</span><span class="o">-</span><span class="k">data</span><span class="p">.</span><span class="n">thelook_ecommerce</span><span class="p">.</span><span class="n">order_items</span><span class="o">`</span><span class="w"> </span><span class="n">oi</span>
-<span class="w">      </span><span class="k">JOIN</span><span class="w"> </span><span class="o">`</span><span class="n">bigquery</span><span class="o">-</span><span class="k">public</span><span class="o">-</span><span class="k">data</span><span class="p">.</span><span class="n">thelook_ecommerce</span><span class="p">.</span><span class="n">products</span><span class="o">`</span><span class="w"> </span><span class="n">p</span>
-<span class="w">        </span><span class="k">ON</span><span class="w"> </span><span class="n">oi</span><span class="p">.</span><span class="n">product_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">id</span>
-<span class="w">      </span><span class="k">JOIN</span><span class="w"> </span><span class="o">`</span><span class="n">bigquery</span><span class="o">-</span><span class="k">public</span><span class="o">-</span><span class="k">data</span><span class="p">.</span><span class="n">thelook_ecommerce</span><span class="p">.</span><span class="n">users</span><span class="o">`</span><span class="w"> </span><span class="n">u</span>
-<span class="w">        </span><span class="k">ON</span><span class="w"> </span><span class="n">oi</span><span class="p">.</span><span class="n">user_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">u</span><span class="p">.</span><span class="n">id</span>
-<span class="w">      </span><span class="k">WHERE</span><span class="w"> </span><span class="n">oi</span><span class="p">.</span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'Shipped'</span>
-<span class="w">    </span><span class="p">)</span>
-<span class="w">  </span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">pred</span><span class="p">;</span>
-</code></pre></div>
-<p>Check the risk distribution:</p>
-<div class="highlight"><pre><span></span><code><span class="k">SELECT</span>
-<span class="w">  </span><span class="n">risk_tier</span><span class="p">,</span>
-<span class="w">  </span><span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">order_count</span><span class="p">,</span>
-<span class="w">  </span><span class="n">ROUND</span><span class="p">(</span><span class="k">AVG</span><span class="p">(</span><span class="n">return_probability</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">100</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">avg_return_prob_pct</span>
-<span class="k">FROM</span><span class="w"> </span><span class="o">`</span><span class="n">yourname_bq</span><span class="p">.</span><span class="n">returns_predictions</span><span class="o">`</span>
-<span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">risk_tier</span>
-<span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">avg_return_prob_pct</span><span class="w"> </span><span class="k">DESC</span><span class="p">;</span>
-</code></pre></div>
-<hr>
-<h2 id="summary">Summary</h2>
-<table>
-<thead>
-<tr>
-<th>Concept</th>
-<th>Key Point</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>BigQuery ML</td>
-<td>Train and predict in SQL - no data movement, no Python required</td>
-</tr>
-<tr>
-<td>Training data</td>
-<td>Label + features - quality of features matters more than model complexity</td>
-</tr>
-<tr>
-<td>AUTO_SPLIT</td>
-<td>BigQuery automatically splits data into training and test sets</td>
-</tr>
-<tr>
-<td>Evaluation metrics</td>
-<td>Accuracy alone is misleading - use precision, recall, F1, and AUC</td>
-</tr>
-<tr>
-<td>Predictions</td>
-<td><code>ML.PREDICT</code> returns a probability score - you choose the threshold for action</td>
-</tr>
-<tr>
-<td>Production pattern</td>
-<td>Save predictions as a table - feed downstream dashboards and pipelines</td>
-</tr>
-</tbody>
-</table>
-<hr>
-<h2 id="stretch-tasks">Stretch Tasks</h2>
-<ol>
-<li>
-<p><strong>Improve the model:</strong> Add <code>p.retail_price</code> and <code>o.num_of_item</code> as features. Does the AUC improve? Retrain with <code>CREATE OR REPLACE MODEL</code> to overwrite.</p>
-</li>
-<li>
-<p><strong>Try a different model type:</strong> Change <code>model_type</code> to <code>'boosted_tree_classifier'</code> - a more powerful algorithm. Compare its AUC and F1 score to logistic regression. Note that it will take longer to train.</p>
-</li>
-<li>
-<p><strong>Threshold tuning:</strong> The default prediction threshold is 0.5. Query <code>returns_predictions</code> to see how many orders are flagged at thresholds of 0.3, 0.5, and 0.7. What is the trade-off?</p>
-</li>
-<li>
-<p><strong>Explainability:</strong> Use <code>ML.EXPLAIN_PREDICT</code> instead of <code>ML.PREDICT</code> to see which features drove the prediction for each individual order item:</p>
-</li>
-</ol>
-<div class="highlight"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span>
-<span class="k">FROM</span><span class="w"> </span><span class="n">ML</span><span class="p">.</span><span class="n">EXPLAIN_PREDICT</span><span class="p">(</span>
-<span class="w">  </span><span class="n">MODEL</span><span class="w"> </span><span class="o">`</span><span class="n">yourname_bq</span><span class="p">.</span><span class="n">model_returns</span><span class="o">`</span><span class="p">,</span>
-<span class="w">  </span><span class="p">(</span><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="o">`</span><span class="n">yourname_bq</span><span class="p">.</span><span class="n">returns_training_data</span><span class="o">`</span><span class="w"> </span><span class="k">LIMIT</span><span class="w"> </span><span class="mi">10</span><span class="p">),</span>
-<span class="w">  </span><span class="n">STRUCT</span><span class="p">(</span><span class="mi">5</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">top_k_features</span><span class="p">)</span>
-<span class="p">);</span>
-</code></pre></div>
-<hr>
-<p><em>End of Day 4</em></p><div id="quiz-progress-sidebar" aria-label="Quiz Progress" style="display: none;">
+<h2 id="stop-here">Stop here</h2>
+<p>Post your <strong>recall</strong> in the chat. Next: <strong>Lab 4.3: Weights and Predictions</strong>.</p><div id="quiz-progress-sidebar" aria-label="Quiz Progress" style="display: none;">
   <!-- mkdocs-quiz progress sidebar (desktop) -->
   <label class="md-nav__title">
     <span class="md-nav__icon md-icon"></span>

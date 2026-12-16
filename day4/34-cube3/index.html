@@ -5,13 +5,13 @@
       
       
       
-        <link rel="canonical" href="https://qaalabs.github.io/DA4M5G/day4/lab2-partitioning-and-clustering/">
+        <link rel="canonical" href="https://qaalabs.github.io/DA4M5G/day4/34-cube3/">
       
       
-        <link rel="prev" href="../../agenda/day4/">
+        <link rel="prev" href="../33-cube2/">
       
       
-        <link rel="next" href="../lab3-views-and-materialized-views/">
+        <link rel="next" href="../35-materialized-views/">
       
       
         
@@ -22,7 +22,7 @@
     
     
       
-        <title>Lab 2 - Setup and Parts 1-2: baseline vs partitioned - Module 5 - Data Warehouses with Google Cloud</title>
+        <title>Lab 3 - Task 3: Cube3 from Cube2 - Module 5 - Data Warehouses with Google Cloud</title>
       
     
     
@@ -73,7 +73,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#lab-2-partitioning-clustering" class="md-skip">
+        <a href="#lab-34-cube3" class="md-skip">
           Skip to content
         </a>
       
@@ -109,7 +109,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Lab 2 - Setup and Parts 1-2: baseline vs partitioned
+              Lab 3 - Task 3: Cube3 from Cube2
             
           </span>
         </div>
@@ -417,37 +417,10 @@
                 
   
   
-    
   
   
-  
-    <li class="md-nav__item md-nav__item--active">
-      
-      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
-      
-      
-        
-      
-      
-        <label class="md-nav__link md-nav__link--active" for="__toc">
-          
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Lab 2 - Setup and Parts 1-2: baseline vs partitioned
-  
-
-    
-  </span>
-  
-  
-
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
-      <a href="./" class="md-nav__link md-nav__link--active">
+    <li class="md-nav__item">
+      <a href="../21-partitioning/" class="md-nav__link">
         
   
   
@@ -463,147 +436,6 @@
   
 
       </a>
-      
-        
-
-<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
-  
-  
-  
-    
-  
-  
-    <label class="md-nav__title" for="__toc">
-      <span class="md-nav__icon md-icon"></span>
-      Table of contents
-    </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
-      
-        <li class="md-nav__item">
-  <a href="#learning-objectives" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Learning Objectives
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#background" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Background
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#setup-create-your-personal-dataset" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Setup: Create Your Personal Dataset
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#part-1-the-baseline" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Part 1: The Baseline
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#part-2-partitioned-table" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Part 2: Partitioned Table
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#part-3-partition-pruning" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Part 3: Partition Pruning
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#part-4-adding-clustering" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Part 4: Adding Clustering
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#part-5-partition-or-cluster" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Part 5: Partition or Cluster
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#part-6-partitioning-different-table" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Part 6: Partitioning Different Table
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#summary" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Summary
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#stretch-tasks" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Stretch Tasks
-      
-    </span>
-  </a>
-  
-</li>
-      
-    </ul>
-  
-</nav>
-      
     </li>
   
 
@@ -616,7 +448,63 @@
   
   
     <li class="md-nav__item">
-      <a href="../lab3-views-and-materialized-views/" class="md-nav__link">
+      <a href="../22-clustering/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 2 - Parts 3-4: pruning and clustering
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../31-cube0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 3 - Part 1: DateSales, Cube0, SELECT A vs SELECT B
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../32-cube1/" class="md-nav__link">
         
   
   
@@ -644,7 +532,160 @@
   
   
     <li class="md-nav__item">
-      <a href="../lab4-bigquery-ml/" class="md-nav__link">
+      <a href="../33-cube2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 3 - Task 2: Cube2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 3 - Task 3: Cube3 from Cube2
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 3 - Task 3: Cube3 from Cube2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#part-4-cube3-built-from-another-cube" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Part 4: Cube3 - Built From Another Cube
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stop-here" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stop here
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../35-materialized-views/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 3 - Part 5: materialized views
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../41-training/" class="md-nav__link">
         
   
   
@@ -652,6 +693,62 @@
     
   
     Lab 4 - Parts 1-3: prepare the data and train the model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../42-evaluate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 4 - Part 4: accuracy, precision or recall?
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../43-predictions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 4 - Parts 5-6: weights and predictions
   
 
     
@@ -716,395 +813,56 @@
 
 
 
-<h1 id="lab-2-partitioning-clustering">Lab 2: Partitioning &amp; Clustering</h1>
-<h2 id="learning-objectives">Learning Objectives</h2>
-<p>By the end of this lab you will be able to:</p>
-<ul>
-<li>Explain what partitioning and clustering are and why they matter</li>
-<li>Create a partitioned table using a date column</li>
-<li>Create a clustered table on top of a partitioned table</li>
-<li>Use partition filters in queries to reduce bytes scanned</li>
-<li>Compare query cost and performance before and after optimisation</li>
-</ul>
+<h1 id="lab-34-cube3">Lab 3.4: Cube3</h1>
+<p>You need Cube2 from <strong>Lab 3.3</strong> - Cube3 is built from it.</p>
+<p>In every query, replace <code>yourname_dw</code> with your own dataset name.</p>
 <hr>
-<h2 id="background">Background</h2>
-<p>In Lab 1 you saw that BigQuery charges by bytes scanned. With millions or billions of rows, this adds up fast.</p>
-<p>Two of BigQuery's most powerful cost-saving features are:</p>
-<p><strong>Partitioning</strong> - splits a table into segments based on a column value (usually a date). When you filter on that column, BigQuery only scans the relevant partitions rather than the whole table.</p>
-<p><strong>Clustering</strong> - within each partition, sorts the data by one or more columns. Queries filtering on clustered columns skip large blocks of data automatically.</p>
-<div class="admonition success">
-<p class="admonition-title">Think of it like this:</p>
-<ul>
-<li>A library (partitioning) is split into floors by genre.</li>
-<li>Within each floor (clustering), books are sorted alphabetically by author.</li>
-<li>Finding a specific book is much faster than searching every shelf in the building.</li>
-</ul>
+<h2 id="part-4-cube3-built-from-another-cube">Part 4: Cube3 - Built From Another Cube</h2>
+<div class="admonition tip">
+<p class="admonition-title">TASK 3</p>
+<p>Write a query that returns total quantity and total sales, summarised by <strong>product category and year</strong>. You should get <strong>12</strong> rows (3 categories x 4 years).</p>
+<p>a) From the <strong>warehouse</strong></p>
+<p>b) From <code>SuperstoreStaging</code> <strong>only</strong></p>
+<p>c) From <strong>an existing cube</strong> only - which cube already has both year and product category? Save this one as <code>Cube3</code></p>
+<p>All three must give the same numbers.</p>
 </div>
-<p>Used together, partitioning and clustering can reduce query costs by <strong>90% or more</strong> on the right workloads.</p>
-<hr>
-<h2 id="setup-create-your-personal-dataset">Setup: Create Your Personal Dataset</h2>
-<p>Today you create tables of your own, built from <code>bigquery-public-data.thelook_ecommerce</code>. You can't write to Google's public data, so first create a dataset to hold them. Keep <code>yourname_dw</code> for your warehouse.</p>
-<ol>
-<li>
-<p>Open the <a href="https://console.cloud.google.com/bigquery?project=ingwane-da4m5">BigQuery Console</a></p>
-</li>
-<li>
-<p>In the left panel, find the project <code>ingwane-da4m5</code> and click the three dots (<strong>⋮</strong>) next to it</p>
-</li>
-<li>
-<p>Click <strong>Create dataset</strong></p>
-</li>
-<li>
-<p>Fill in the following:</p>
-<ul>
-<li><strong>Dataset ID:</strong> <code>yourname_bq</code> (e.g. <code>sarah_bq</code>) - use lowercase, no spaces</li>
-<li><strong>Location type:</strong> <code>US (multiple regions in the United States)</code></li>
-<li>Leave <strong>External dataset</strong> unticked, and everything else as default</li>
-</ul>
-</li>
-<li>
-<p>Click <strong>Create dataset</strong></p>
-</li>
-</ol>
-<div class="admonition note">
-<p class="admonition-title">Your dataset opens on the page. To see it in the left panel too, click <strong>Refresh</strong> at the top of the panel. This is your workspace for Labs 2 and 4.</p>
-</div>
-<div class="admonition warning">
-<p class="admonition-title">Use your own name, everywhere</p>
-<ul>
-<li>Your dataset is your first name plus <code>_bq</code>, e.g. <code>sarah_bq</code> - never the word <code>yourname_bq</code></li>
-<li>In every query below, replace <code>yourname_bq</code> with your dataset name. If you see <code>Not found: Dataset ingwane-da4m5:yourname_bq</code>, you've missed one</li>
-</ul>
-</div>
-<hr>
-<h2 id="part-1-the-baseline">Part 1: The Baseline</h2>
-<p><em>An Unpartitioned Table</em></p>
-<p>First, create a plain copy of <code>order_items</code> in your dataset. This is your baseline to compare against.</p>
-<div class="highlight"><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="k">OR</span><span class="w"> </span><span class="k">REPLACE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="o">`</span><span class="n">yourname_bq</span><span class="p">.</span><span class="n">order_items_baseline</span><span class="o">`</span><span class="w"> </span><span class="k">AS</span>
-<span class="k">SELECT</span><span class="w"> </span><span class="o">*</span>
-<span class="k">FROM</span><span class="w"> </span><span class="o">`</span><span class="n">bigquery</span><span class="o">-</span><span class="k">public</span><span class="o">-</span><span class="k">data</span><span class="p">.</span><span class="n">thelook_ecommerce</span><span class="p">.</span><span class="n">order_items</span><span class="o">`</span><span class="p">;</span>
+<details class="success">
+<summary>Solution</summary>
+<div class="highlight"><pre><span></span><code><span class="c1">-- 3a: from the warehouse</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">ProductCategory</span><span class="p">,</span><span class="w"> </span><span class="n">d</span><span class="p">.</span><span class="k">Year</span><span class="p">,</span>
+<span class="w">       </span><span class="k">SUM</span><span class="p">(</span><span class="n">f</span><span class="p">.</span><span class="n">Qty</span><span class="p">)</span><span class="w">   </span><span class="k">AS</span><span class="w"> </span><span class="n">Total_Qty</span><span class="p">,</span>
+<span class="w">       </span><span class="k">SUM</span><span class="p">(</span><span class="n">f</span><span class="p">.</span><span class="n">Sales</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">Total_Sales</span>
+<span class="k">FROM</span><span class="w"> </span><span class="o">`</span><span class="n">yourname_dw</span><span class="p">.</span><span class="n">FACTOrderItem</span><span class="o">`</span><span class="w"> </span><span class="n">f</span>
+<span class="k">JOIN</span><span class="w"> </span><span class="o">`</span><span class="n">yourname_dw</span><span class="p">.</span><span class="n">dimProduct</span><span class="o">`</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">f</span><span class="p">.</span><span class="n">Product_SK</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">Product_SK</span>
+<span class="k">JOIN</span><span class="w"> </span><span class="o">`</span><span class="n">yourname_dw</span><span class="p">.</span><span class="n">dimDate</span><span class="o">`</span><span class="w">    </span><span class="n">d</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">f</span><span class="p">.</span><span class="n">OrderDate_SK</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">d</span><span class="p">.</span><span class="n">Date_SK</span>
+<span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">ProductCategory</span><span class="p">,</span><span class="w"> </span><span class="n">d</span><span class="p">.</span><span class="k">Year</span>
+<span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">ProductCategory</span><span class="p">,</span><span class="w"> </span><span class="n">d</span><span class="p">.</span><span class="k">Year</span><span class="p">;</span>
+
+<span class="c1">-- 3b: from staging</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="n">Category</span><span class="p">,</span><span class="w"> </span><span class="k">EXTRACT</span><span class="p">(</span><span class="k">YEAR</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">Order_Date</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="k">Year</span><span class="p">,</span>
+<span class="w">       </span><span class="k">SUM</span><span class="p">(</span><span class="n">Quantity</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">Total_Qty</span><span class="p">,</span>
+<span class="w">       </span><span class="k">SUM</span><span class="p">(</span><span class="n">Sales</span><span class="p">)</span><span class="w">    </span><span class="k">AS</span><span class="w"> </span><span class="n">Total_Sales</span>
+<span class="k">FROM</span><span class="w"> </span><span class="o">`</span><span class="n">yourname_dw</span><span class="p">.</span><span class="n">SuperstoreStaging</span><span class="o">`</span>
+<span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">Category</span><span class="p">,</span><span class="w"> </span><span class="k">Year</span>
+<span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">Category</span><span class="p">,</span><span class="w"> </span><span class="k">Year</span><span class="p">;</span>
+
+<span class="c1">-- 3c: from Cube2, saved as Cube3</span>
+<span class="k">CREATE</span><span class="w"> </span><span class="k">OR</span><span class="w"> </span><span class="k">REPLACE</span><span class="w"> </span><span class="k">VIEW</span><span class="w"> </span><span class="o">`</span><span class="n">yourname_dw</span><span class="p">.</span><span class="n">Cube3</span><span class="o">`</span><span class="w"> </span><span class="k">AS</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="n">ProductCategory</span><span class="p">,</span><span class="w"> </span><span class="k">Year</span><span class="p">,</span>
+<span class="w">       </span><span class="k">SUM</span><span class="p">(</span><span class="n">Total_Qty</span><span class="p">)</span><span class="w">   </span><span class="k">AS</span><span class="w"> </span><span class="n">Total_Qty</span><span class="p">,</span>
+<span class="w">       </span><span class="k">SUM</span><span class="p">(</span><span class="n">Total_Sales</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">Total_Sales</span>
+<span class="k">FROM</span><span class="w"> </span><span class="o">`</span><span class="n">yourname_dw</span><span class="p">.</span><span class="n">Cube2</span><span class="o">`</span>
+<span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">ProductCategory</span><span class="p">,</span><span class="w"> </span><span class="k">Year</span><span class="p">;</span>
 </code></pre></div>
-<p>Once created, click the table in the left panel and check the <strong>Details</strong> tab:</p>
-<ul>
-<li>How many rows?</li>
-<li>How many MB/GB?</li>
-</ul>
-<p>Now run this query and note the bytes scanned:</p>
-<div class="highlight"><pre><span></span><code><span class="c1">-- Query A: Unpartitioned - filter by date</span>
-<span class="k">SELECT</span>
-<span class="w">  </span><span class="n">order_id</span><span class="p">,</span>
-<span class="w">  </span><span class="n">product_id</span><span class="p">,</span>
-<span class="w">  </span><span class="n">sale_price</span><span class="p">,</span>
-<span class="w">  </span><span class="n">status</span><span class="p">,</span>
-<span class="w">  </span><span class="n">created_at</span>
-<span class="k">FROM</span><span class="w"> </span><span class="o">`</span><span class="n">yourname_bq</span><span class="p">.</span><span class="n">order_items_baseline</span><span class="o">`</span>
-<span class="k">WHERE</span><span class="w"> </span><span class="nb">DATE</span><span class="p">(</span><span class="n">created_at</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'2023-01-01'</span><span class="p">;</span>
-</code></pre></div>
-<div class="admonition note">
-<p class="admonition-title">Note the bytes scanned. BigQuery had to read the <strong>entire table</strong> to find rows from one day.</p>
-<ul>
-<li>Comment out the WHERE clause line to confirm this</li>
-</ul>
-</div>
-<hr>
-<h2 id="part-2-partitioned-table">Part 2: Partitioned Table</h2>
-<p>Now create the same table, but partitioned by the date of <code>created_at</code>.</p>
-<div class="highlight"><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="k">OR</span><span class="w"> </span><span class="k">REPLACE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="o">`</span><span class="n">yourname_bq</span><span class="p">.</span><span class="n">order_items_partitioned</span><span class="o">`</span>
-<span class="n">PARTITION</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="nb">DATE</span><span class="p">(</span><span class="n">created_at</span><span class="p">)</span>
-<span class="k">AS</span>
-<span class="k">SELECT</span><span class="w"> </span><span class="o">*</span>
-<span class="k">FROM</span><span class="w"> </span><span class="o">`</span><span class="n">bigquery</span><span class="o">-</span><span class="k">public</span><span class="o">-</span><span class="k">data</span><span class="p">.</span><span class="n">thelook_ecommerce</span><span class="p">.</span><span class="n">order_items</span><span class="o">`</span><span class="p">;</span>
-</code></pre></div>
-<div class="admonition warning">
-<p class="admonition-title">This query will take long to run!</p>
-<ul>
-<li>Take a note of the <strong>Elapsed time</strong></li>
-<li>Take a note of the <strong>Slot time consumed</strong></li>
-</ul>
-</div>
-<p>Click the new table in the left panel → <strong>Details</strong> tab. You will see a new field: <strong>Partitioning</strong>.</p>
-<p>Also click <strong>Partitions</strong> (if available) to see the individual date partitions.</p>
-<p>Now run the same query as before:</p>
-<div class="highlight"><pre><span></span><code><span class="c1">-- Query B: Partitioned - filter by date</span>
-<span class="k">SELECT</span>
-<span class="w">  </span><span class="n">order_id</span><span class="p">,</span>
-<span class="w">  </span><span class="n">product_id</span><span class="p">,</span>
-<span class="w">  </span><span class="n">sale_price</span><span class="p">,</span>
-<span class="w">  </span><span class="n">status</span><span class="p">,</span>
-<span class="w">  </span><span class="n">created_at</span>
-<span class="k">FROM</span><span class="w"> </span><span class="o">`</span><span class="n">yourname_bq</span><span class="p">.</span><span class="n">order_items_partitioned</span><span class="o">`</span>
-<span class="k">WHERE</span><span class="w"> </span><span class="nb">DATE</span><span class="p">(</span><span class="n">created_at</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'2023-01-01'</span><span class="p">;</span>
-</code></pre></div>
-<div class="admonition note">
-<p class="admonition-title">Compare bytes scanned between Query A and Query B.</p>
-<ul>
-<li>The partitioned table should scan a tiny fraction of the data.</li>
-<li>Around 7MB vs. 2KB</li>
-</ul>
-</div>
-<h3 id="fill-in-the-comparison-table">Fill in the comparison table:</h3>
-<table>
-<thead>
-<tr>
-<th>Query</th>
-<th>Table</th>
-<th>Bytes Scanned</th>
-<th>Rows Returned</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Query A</td>
-<td><code>order_items_baseline</code> (unpartitioned)</td>
-<td></td>
-<td></td>
-</tr>
-<tr>
-<td>Query B</td>
-<td><code>order_items_partitioned</code></td>
-<td></td>
-<td></td>
-</tr>
-</tbody>
-</table>
-<hr>
-<h2 id="part-3-partition-pruning">Part 3: Partition Pruning</h2>
-<p><em>The Rule That Must Not Be Broken</em></p>
-<p>Partition pruning only works when BigQuery can determine <strong>at query planning time</strong> which partitions to read. This means the filter must directly reference the partition column.</p>
-<p>Try these two queries and compare:</p>
-<div class="highlight"><pre><span></span><code><span class="c1">-- Query C: Direct filter - pruning works</span>
-<span class="k">SELECT</span><span class="w"> </span><span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span>
-<span class="k">FROM</span><span class="w"> </span><span class="o">`</span><span class="n">yourname_bq</span><span class="p">.</span><span class="n">order_items_partitioned</span><span class="o">`</span>
-<span class="k">WHERE</span><span class="w"> </span><span class="nb">DATE</span><span class="p">(</span><span class="n">created_at</span><span class="p">)</span><span class="w"> </span><span class="k">BETWEEN</span><span class="w"> </span><span class="s1">'2023-01-01'</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="s1">'2023-03-31'</span><span class="p">;</span>
-</code></pre></div>
-<div class="highlight"><pre><span></span><code><span class="c1">-- Query D: Wrapping the column in a function - pruning breaks</span>
-<span class="k">SELECT</span><span class="w"> </span><span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span>
-<span class="k">FROM</span><span class="w"> </span><span class="o">`</span><span class="n">yourname_bq</span><span class="p">.</span><span class="n">order_items_partitioned</span><span class="o">`</span>
-<span class="k">WHERE</span><span class="w"> </span><span class="n">TIMESTAMP_TRUNC</span><span class="p">(</span><span class="n">created_at</span><span class="p">,</span><span class="w"> </span><span class="k">MONTH</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">TIMESTAMP</span><span class="p">(</span><span class="s1">'2023-01-01'</span><span class="p">);</span>
-</code></pre></div>
-<div class="admonition note">
-<ul>
-<li>Query D will scan the whole table even though it looks similar.</li>
-<li>Whenever you wrap the partition column in a function, BigQuery cannot prune.</li>
-<li>Always filter directly on the column.</li>
-</ul>
-</div>
-<div class="admonition info">
-<p class="admonition-title">Partition pruning depends on how many partitions must be scanned, not just the SQL syntax.</p>
-</div>
-<hr>
-<h2 id="part-4-adding-clustering">Part 4: Adding Clustering</h2>
-<p>Partitioning divides the table by date. But what if you also frequently filter by <code>status</code> or <code>product_id</code>? That is where clustering helps.</p>
-<p>Create a table that is both partitioned <strong>and</strong> clustered:</p>
-<div class="highlight"><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="k">OR</span><span class="w"> </span><span class="k">REPLACE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="o">`</span><span class="n">yourname_bq</span><span class="p">.</span><span class="n">order_items_clustered</span><span class="o">`</span>
-<span class="n">PARTITION</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="nb">DATE</span><span class="p">(</span><span class="n">created_at</span><span class="p">)</span>
-<span class="k">CLUSTER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">status</span><span class="p">,</span><span class="w"> </span><span class="n">product_id</span>
-<span class="k">AS</span>
-<span class="k">SELECT</span><span class="w"> </span><span class="o">*</span>
-<span class="k">FROM</span><span class="w"> </span><span class="o">`</span><span class="n">bigquery</span><span class="o">-</span><span class="k">public</span><span class="o">-</span><span class="k">data</span><span class="p">.</span><span class="n">thelook_ecommerce</span><span class="p">.</span><span class="n">order_items</span><span class="o">`</span><span class="p">;</span>
-</code></pre></div>
-<div class="admonition note">
-<p class="admonition-title">Note: clustering columns are sorted within each partition.</p>
-<ul>
-<li>You can cluster on up to <strong>4 columns</strong></li>
-<li>order them from lowest to highest cardinality (fewest unique values first).</li>
-</ul>
-</div>
-<p>Now compare these queries:</p>
-<div class="highlight"><pre><span></span><code><span class="c1">-- Query E: Partitioned only</span>
-<span class="k">SELECT</span>
-<span class="w">  </span><span class="n">order_id</span><span class="p">,</span>
-<span class="w">  </span><span class="n">sale_price</span>
-<span class="k">FROM</span><span class="w"> </span><span class="o">`</span><span class="n">yourname_bq</span><span class="p">.</span><span class="n">order_items_partitioned</span><span class="o">`</span>
-<span class="k">WHERE</span><span class="w"> </span><span class="nb">DATE</span><span class="p">(</span><span class="n">created_at</span><span class="p">)</span><span class="w"> </span><span class="k">BETWEEN</span><span class="w"> </span><span class="s1">'2023-01-01'</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="s1">'2023-06-30'</span>
-<span class="w">  </span><span class="k">AND</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'Complete'</span><span class="p">;</span>
-</code></pre></div>
-<div class="highlight"><pre><span></span><code><span class="c1">-- Query F: Partitioned + clustered</span>
-<span class="k">SELECT</span>
-<span class="w">  </span><span class="n">order_id</span><span class="p">,</span>
-<span class="w">  </span><span class="n">sale_price</span>
-<span class="k">FROM</span><span class="w"> </span><span class="o">`</span><span class="n">yourname_bq</span><span class="p">.</span><span class="n">order_items_clustered</span><span class="o">`</span>
-<span class="k">WHERE</span><span class="w"> </span><span class="nb">DATE</span><span class="p">(</span><span class="n">created_at</span><span class="p">)</span><span class="w"> </span><span class="k">BETWEEN</span><span class="w"> </span><span class="s1">'2023-01-01'</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="s1">'2023-06-30'</span>
-<span class="w">  </span><span class="k">AND</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'Complete'</span><span class="p">;</span>
-</code></pre></div>
-<div class="admonition note">
-<ul>
-<li>The clustered table (Query F) should scan noticeably less data</li>
-<li>This is because BigQuery skips blocks where <code>status</code> is not <code>'Complete'</code></li>
-</ul>
-</div>
-<h3 id="extended-comparison-table">Extended comparison table:</h3>
-<table>
-<thead>
-<tr>
-<th>Query</th>
-<th>Table</th>
-<th>Filter</th>
-<th>Bytes Scanned</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Query A</td>
-<td>Baseline</td>
-<td>Date only</td>
-<td></td>
-</tr>
-<tr>
-<td>Query B</td>
-<td>Partitioned</td>
-<td>Date only</td>
-<td></td>
-</tr>
-<tr>
-<td>Query E</td>
-<td>Partitioned</td>
-<td>Date + status</td>
-<td></td>
-</tr>
-<tr>
-<td>Query F</td>
-<td>Partitioned + Clustered</td>
-<td>Date + status</td>
-<td></td>
-</tr>
-</tbody>
-</table>
-<hr>
-<h2 id="part-5-partition-or-cluster">Part 5: Partition or Cluster</h2>
-<p><em>When to Partition, When to Cluster</em></p>
-<table>
-<thead>
-<tr>
-<th></th>
-<th>Partitioning</th>
-<th>Clustering</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>Best column type</strong></td>
-<td>Date / Timestamp / Integer range</td>
-<td>Any column you frequently filter or group by</td>
-</tr>
-<tr>
-<td><strong>Cost savings</strong></td>
-<td>Exact - unused partitions are never read</td>
-<td>Approximate - BigQuery estimates which blocks to skip</td>
-</tr>
-<tr>
-<td><strong>Limit</strong></td>
-<td>1 partition column per table</td>
-<td>Up to 4 clustering columns</td>
-</tr>
-<tr>
-<td><strong>Required in WHERE clause?</strong></td>
-<td>Yes, for pruning to work</td>
-<td>No, but filtering on cluster columns gives best savings</td>
-</tr>
-<tr>
-<td><strong>Use together?</strong></td>
-<td>Yes - partition first, then cluster within partitions</td>
-<td></td>
-</tr>
-</tbody>
-</table>
-<details class="question">
-<summary><strong>When would you use integer range partitioning?</strong></summary>
-<ul>
-<li>If you had a table without a date column but with a numeric ID, you can partition by ranges</li>
-</ul>
+<p>Cube3 is a summary of a summary: Cube2 has already done the joins and most of the adding up. A reporting layer is often built this way - cubes on top of cubes.</p>
 </details>
-<div class="highlight"><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="o">`</span><span class="n">yourname_bq</span><span class="p">.</span><span class="n">example_int_partition</span><span class="o">`</span>
-<span class="p">(</span>
-<span class="w">  </span><span class="n">id</span><span class="w"> </span><span class="n">INT64</span><span class="p">,</span>
-<span class="w">  </span><span class="n">value</span><span class="w"> </span><span class="n">STRING</span>
-<span class="p">)</span>
-<span class="n">PARTITION</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">RANGE_BUCKET</span><span class="p">(</span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">GENERATE_ARRAY</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">1000000</span><span class="p">,</span><span class="w"> </span><span class="mi">10000</span><span class="p">));</span>
-</code></pre></div>
-<p>You won't build this today - just be aware it exists.</p>
-<hr>
-<h2 id="part-6-partitioning-different-table">Part 6: Partitioning Different Table</h2>
-<p>Apply what you have learned to a different table - the <strong>inventory_items</strong> table.</p>
-<p>Create a partitioned version of the <code>inventory_items</code> table, partitioned by <code>created_at</code> and clustered by <code>product_category</code> and <code>product_brand</code>.</p>
-<div class="highlight"><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="k">OR</span><span class="w"> </span><span class="k">REPLACE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="o">`</span><span class="n">yourname_bq</span><span class="p">.</span><span class="n">inventory_optimised</span><span class="o">`</span>
-<span class="n">PARTITION</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="nb">DATE</span><span class="p">(</span><span class="n">created_at</span><span class="p">)</span>
-<span class="k">CLUSTER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">product_category</span><span class="p">,</span><span class="w"> </span><span class="n">product_brand</span>
-<span class="k">AS</span>
-<span class="k">SELECT</span><span class="w"> </span><span class="o">*</span>
-<span class="k">FROM</span><span class="w"> </span><span class="o">`</span><span class="n">bigquery</span><span class="o">-</span><span class="k">public</span><span class="o">-</span><span class="k">data</span><span class="p">.</span><span class="n">thelook_ecommerce</span><span class="p">.</span><span class="n">inventory_items</span><span class="o">`</span><span class="p">;</span>
-</code></pre></div>
-<p>Then test it:</p>
-<div class="highlight"><pre><span></span><code><span class="k">SELECT</span>
-<span class="w">  </span><span class="n">product_name</span><span class="p">,</span>
-<span class="w">  </span><span class="n">product_brand</span><span class="p">,</span>
-<span class="w">  </span><span class="n">sold_at</span><span class="p">,</span>
-<span class="w">  </span><span class="n">cost</span>
-<span class="k">FROM</span><span class="w"> </span><span class="o">`</span><span class="n">yourname_bq</span><span class="p">.</span><span class="n">inventory_optimised</span><span class="o">`</span>
-<span class="k">WHERE</span><span class="w"> </span><span class="nb">DATE</span><span class="p">(</span><span class="n">created_at</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="s1">'2023-01-01'</span>
-<span class="w">  </span><span class="k">AND</span><span class="w"> </span><span class="n">product_category</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'Outerwear &amp; Coats'</span>
-<span class="w">  </span><span class="k">AND</span><span class="w"> </span><span class="n">product_brand</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'Columbia'</span><span class="p">;</span>
-</code></pre></div>
-<p>Check the bytes scanned. Then run the same query against the original public table and compare.</p>
-<div class="highlight"><pre><span></span><code><span class="k">SELECT</span>
-<span class="w">  </span><span class="n">product_name</span><span class="p">,</span>
-<span class="w">  </span><span class="n">product_brand</span><span class="p">,</span>
-<span class="w">  </span><span class="n">sold_at</span><span class="p">,</span>
-<span class="w">  </span><span class="n">cost</span>
-<span class="k">FROM</span><span class="w"> </span><span class="o">`</span><span class="n">bigquery</span><span class="o">-</span><span class="k">public</span><span class="o">-</span><span class="k">data</span><span class="p">.</span><span class="n">thelook_ecommerce</span><span class="p">.</span><span class="n">inventory_items</span><span class="o">`</span>
-<span class="k">WHERE</span><span class="w"> </span><span class="nb">DATE</span><span class="p">(</span><span class="n">created_at</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="s1">'2023-01-01'</span>
-<span class="w">  </span><span class="k">AND</span><span class="w"> </span><span class="n">product_category</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'Outerwear &amp; Coats'</span>
-<span class="w">  </span><span class="k">AND</span><span class="w"> </span><span class="n">product_brand</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'Columbia'</span><span class="p">;</span>
-</code></pre></div>
-<div class="admonition question">
-<p class="admonition-title">Are the bytes returned different? Higher or lower?</p>
+<div class="admonition warning">
+<p class="admonition-title">Keep your cubes</p>
+<p><code>Cube1</code>, <code>Cube2</code> and <code>Cube3</code> are used again on Friday, when you test your warehouse and build reports on it. Don't delete them.</p>
 </div>
 <hr>
-<h2 id="summary">Summary</h2>
-<table>
-<thead>
-<tr>
-<th>Concept</th>
-<th>Key Point</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Partitioning</td>
-<td>Splits the table - BigQuery skips whole partitions when you filter on the partition column</td>
-</tr>
-<tr>
-<td>Clustering</td>
-<td>Sorts blocks within partitions - BigQuery skips blocks that don't match your filter</td>
-</tr>
-<tr>
-<td>Partition pruning</td>
-<td>Only works with direct column filters - avoid wrapping the column in a function</td>
-</tr>
-<tr>
-<td>Best practice</td>
-<td>Almost always partition on a date column in a data warehouse - it mirrors how you query time-series data</td>
-</tr>
-</tbody>
-</table>
-<hr>
-<h2 id="stretch-tasks">Stretch Tasks</h2>
-<ol>
-<li>
-<p><strong>Expiry:</strong> Partitioned tables can automatically delete old partitions. Research <code>partition_expiration_days</code> and add a 365-day expiry to a new version of <code>order_items_partitioned</code>. What use case would this be good for?</p>
-</li>
-<li>
-<p><strong>Require partition filter:</strong> Add <code>OPTIONS (require_partition_filter = TRUE)</code> to your table creation. What happens when you try to query without a date filter? Why would you enforce this in production?</p>
-</li>
-<li>
-<p><strong>Cost calculation:</strong> Using the bytes from your comparison table, calculate how much money you would save per month if you ran Query E vs Query F 10,000 times a day (at $6.25/TiB).</p>
-</li>
-<li>
-<p><strong>Window functions:</strong> On <code>order_items_clustered</code>, calculate a 7-day rolling average of <code>sale_price</code> per <code>product_id</code> using <code>AVG() OVER (PARTITION BY product_id ORDER BY DATE(created_at) ROWS BETWEEN 6 PRECEDING AND CURRENT ROW)</code>.</p>
-</li>
-</ol>
-<hr>
-<p><em>Next up - Lab 3: A Reporting Layer on Your Warehouse</em></p><div id="quiz-progress-sidebar" aria-label="Quiz Progress" style="display: none;">
+<h2 id="stop-here">Stop here</h2>
+<p>Check your Explorer: <code>Cube1</code>, <code>Cube2</code> and <code>Cube3</code> are all in <code>yourname_dw</code>. Post a tick or a cross in the chat.</p><div id="quiz-progress-sidebar" aria-label="Quiz Progress" style="display: none;">
   <!-- mkdocs-quiz progress sidebar (desktop) -->
   <label class="md-nav__title">
     <span class="md-nav__icon md-icon"></span>

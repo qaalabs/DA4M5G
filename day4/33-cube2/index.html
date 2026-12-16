@@ -5,13 +5,13 @@
       
       
       
-        <link rel="canonical" href="https://qaalabs.github.io/DA4M5G/day4/lab3-views-and-materialized-views/">
+        <link rel="canonical" href="https://qaalabs.github.io/DA4M5G/day4/33-cube2/">
       
       
-        <link rel="prev" href="../lab2-partitioning-and-clustering/">
+        <link rel="prev" href="../32-cube1/">
       
       
-        <link rel="next" href="../lab4-bigquery-ml/">
+        <link rel="next" href="../34-cube3/">
       
       
         
@@ -22,7 +22,7 @@
     
     
       
-        <title>Lab 3 - Task 1: Cube1 - Module 5 - Data Warehouses with Google Cloud</title>
+        <title>Lab 3 - Task 2: Cube2 - Module 5 - Data Warehouses with Google Cloud</title>
       
     
     
@@ -73,7 +73,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#lab-3-a-reporting-layer-on-your-warehouse" class="md-skip">
+        <a href="#lab-33-cube2" class="md-skip">
           Skip to content
         </a>
       
@@ -109,7 +109,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Lab 3 - Task 1: Cube1
+              Lab 3 - Task 2: Cube2
             
           </span>
         </div>
@@ -420,7 +420,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../lab2-partitioning-and-clustering/" class="md-nav__link">
+      <a href="../21-partitioning/" class="md-nav__link">
         
   
   
@@ -428,6 +428,90 @@
     
   
     Lab 2 - Setup and Parts 1-2: baseline vs partitioned
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../22-clustering/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 2 - Parts 3-4: pruning and clustering
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../31-cube0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 3 - Part 1: DateSales, Cube0, SELECT A vs SELECT B
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../32-cube1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 3 - Task 1: Cube1
   
 
     
@@ -464,7 +548,7 @@
   <span class="md-ellipsis">
     
   
-    Lab 3 - Task 1: Cube1
+    Lab 3 - Task 2: Cube2
   
 
     
@@ -482,7 +566,7 @@
   <span class="md-ellipsis">
     
   
-    Lab 3 - Task 1: Cube1
+    Lab 3 - Task 2: Cube2
   
 
     
@@ -508,61 +592,6 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
       
         <li class="md-nav__item">
-  <a href="#learning-objectives" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Learning Objectives
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#background" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Background
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#setup" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Setup
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#part-1-cube0-daily-sales" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Part 1: Cube0 - Daily Sales
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#part-2-cube1-customers-locations-and-quarters" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Part 2: Cube1 - Customers, Locations and Quarters
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#part-3-cube2-weeks-categories-segments-and-regions" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -574,43 +603,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#part-4-cube3-built-from-another-cube" class="md-nav__link">
+  <a href="#stop-here" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Part 4: Cube3 - Built From Another Cube
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#part-5-materialized-views" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Part 5: Materialized Views
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#summary" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Summary
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#stretch-tasks" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Stretch Tasks
+        Stop here
       
     </span>
   </a>
@@ -633,7 +629,63 @@
   
   
     <li class="md-nav__item">
-      <a href="../lab4-bigquery-ml/" class="md-nav__link">
+      <a href="../34-cube3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 3 - Task 3: Cube3 from Cube2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../35-materialized-views/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 3 - Part 5: materialized views
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../41-training/" class="md-nav__link">
         
   
   
@@ -641,6 +693,62 @@
     
   
     Lab 4 - Parts 1-3: prepare the data and train the model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../42-evaluate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 4 - Part 4: accuracy, precision or recall?
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../43-predictions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 4 - Parts 5-6: weights and predictions
   
 
     
@@ -705,183 +813,9 @@
 
 
 
-<h1 id="lab-3-a-reporting-layer-on-your-warehouse">Lab 3: A Reporting Layer on Your Warehouse</h1>
-<h2 id="learning-objectives">Learning Objectives</h2>
-<p>By the end of this lab you will be able to:</p>
-<ul>
-<li>Explain what a reporting layer is and where it sits in a data warehouse</li>
-<li>Create and query views in BigQuery</li>
-<li>Build "cubes" - summary views along several dimensions - on your own warehouse</li>
-<li>Check a cube against the staging table</li>
-<li>Explain the difference between a view and a materialized view</li>
-</ul>
-<hr>
-<h2 id="background">Background</h2>
-<p>You have built the Superstore warehouse twice: by hand in SQL Server on Tuesday, then in Colab on Wednesday. It now lives in your own BigQuery dataset, <code>yourname_dw</code>.</p>
-<p>But why build a warehouse at all? The answer is <strong>reporting</strong> - summarising large amounts of data.</p>
-<p>A reporting tool (Tableau, Looker Studio, Power BI) should not read the fact table row by row. Instead, the warehouse does the summarising, and the tool reads the summaries. The summaries are the <strong>reporting layer</strong>:</p>
-<div class="highlight"><pre><span></span><code>Staging              Warehouse                          Reporting layer         Reporting tool
--------------        -------------------------------    ---------------         --------------
-SuperstoreStaging -&gt; dimCustomer, dimProduct, dimGeog,  -&gt; Cube0, Cube1,     -&gt; Looker Studio
-                     dimShipMode, dimDate,                 Cube2, Cube3          (Friday)
-                     FACTOrderItem
-</code></pre></div>
-<p>Some definitions:</p>
-<table>
-<thead>
-<tr>
-<th>Term</th>
-<th>Meaning</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>Report</strong></td>
-<td>A summary that drops detail - usually a <code>GROUP BY</code></td>
-</tr>
-<tr>
-<td><strong>Dimension</strong></td>
-<td>Something the business wants to report by: date, region, product category, customer segment</td>
-</tr>
-<tr>
-<td><strong>Cube</strong></td>
-<td>A report along <strong>several</strong> dimensions at once. Just a fancy word for a multi-dimensional summary</td>
-</tr>
-<tr>
-<td><strong>View</strong></td>
-<td>A saved query that you can use like a table. Cubes are usually views</td>
-</tr>
-</tbody>
-</table>
-<p>The reporting layer is also the right place for business rules: define "sales" once, in a view, and every report that uses the view agrees.</p>
-<hr>
-<h2 id="setup">Setup</h2>
-<p>You will work in <strong>your own warehouse dataset</strong>, <code>yourname_dw</code>, created by Notebook 3 on Wednesday.</p>
-<ol>
-<li>Open the <a href="https://console.cloud.google.com/bigquery?project=ingwane-da4m5">BigQuery Console</a></li>
-<li>In the Explorer panel, expand the project and check <code>yourname_dw</code> has these seven tables: <code>SuperstoreStaging</code>, <code>dimShipMode</code>, <code>dimGeog</code>, <code>dimProduct</code>, <code>dimCustomer</code>, <code>dimDate</code>, <code>FACTOrderItem</code></li>
-</ol>
-<p>In every query below, replace <code>yourname_dw</code> with your own dataset name.</p>
-<div class="admonition warning">
-<p class="admonition-title">Missing tables?</p>
-<p>If your dataset is missing or empty, open Notebook 3 in Colab and run it from the top. It rebuilds and reloads everything.</p>
-</div>
-<hr>
-<h2 id="part-1-cube0-daily-sales">Part 1: Cube0 - Daily Sales</h2>
-<p><em>Your boss wants a daily sales report: total quantity and total sales for each day.</em></p>
-<p>Start with a simple <code>GROUP BY</code> on the fact table:</p>
-<div class="highlight"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="n">OrderDate_SK</span><span class="p">,</span>
-<span class="w">       </span><span class="k">SUM</span><span class="p">(</span><span class="n">Qty</span><span class="p">)</span><span class="w">   </span><span class="k">AS</span><span class="w"> </span><span class="n">Total_Qty</span><span class="p">,</span>
-<span class="w">       </span><span class="k">SUM</span><span class="p">(</span><span class="n">Sales</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">Total_Sales</span>
-<span class="k">FROM</span><span class="w"> </span><span class="o">`</span><span class="n">yourname_dw</span><span class="p">.</span><span class="n">FACTOrderItem</span><span class="o">`</span>
-<span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">OrderDate_SK</span>
-<span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">OrderDate_SK</span><span class="p">;</span>
-</code></pre></div>
-<p>The dates are surrogate keys, not real dates. Save the query as a view, so you can join it to <code>dimDate</code> without repeating it:</p>
-<div class="highlight"><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="k">OR</span><span class="w"> </span><span class="k">REPLACE</span><span class="w"> </span><span class="k">VIEW</span><span class="w"> </span><span class="o">`</span><span class="n">yourname_dw</span><span class="p">.</span><span class="n">DateSales</span><span class="o">`</span><span class="w"> </span><span class="k">AS</span>
-<span class="k">SELECT</span><span class="w"> </span><span class="n">OrderDate_SK</span><span class="p">,</span>
-<span class="w">       </span><span class="k">SUM</span><span class="p">(</span><span class="n">Qty</span><span class="p">)</span><span class="w">   </span><span class="k">AS</span><span class="w"> </span><span class="n">Total_Qty</span><span class="p">,</span>
-<span class="w">       </span><span class="k">SUM</span><span class="p">(</span><span class="n">Sales</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">Total_Sales</span>
-<span class="k">FROM</span><span class="w"> </span><span class="o">`</span><span class="n">yourname_dw</span><span class="p">.</span><span class="n">FACTOrderItem</span><span class="o">`</span>
-<span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">OrderDate_SK</span><span class="p">;</span>
-</code></pre></div>
-<div class="admonition info">
-<p class="admonition-title">Turning a query into a view</p>
-<ol>
-<li>Remove the <code>ORDER BY</code> - sort when you query the view instead</li>
-<li>Put <code>CREATE OR REPLACE VIEW name AS</code> in front of the <code>SELECT</code></li>
-</ol>
-</div>
-<p>Refresh the Explorer panel: <code>DateSales</code> appears with a different icon from the tables. It stores no data - only the query.</p>
-<p>Now join the view to <code>dimDate</code> and save <strong>that</strong> as a view too. This is <strong>Cube0</strong>:</p>
-<div class="highlight"><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="k">OR</span><span class="w"> </span><span class="k">REPLACE</span><span class="w"> </span><span class="k">VIEW</span><span class="w"> </span><span class="o">`</span><span class="n">yourname_dw</span><span class="p">.</span><span class="n">Cube0</span><span class="o">`</span><span class="w"> </span><span class="k">AS</span>
-<span class="k">SELECT</span><span class="w"> </span><span class="n">s</span><span class="p">.</span><span class="n">OrderDate_SK</span><span class="p">,</span>
-<span class="w">       </span><span class="n">d</span><span class="p">.</span><span class="n">DateValue</span><span class="p">,</span>
-<span class="w">       </span><span class="n">s</span><span class="p">.</span><span class="n">Total_Qty</span><span class="p">,</span>
-<span class="w">       </span><span class="n">s</span><span class="p">.</span><span class="n">Total_Sales</span><span class="p">,</span>
-<span class="w">       </span><span class="n">d</span><span class="p">.</span><span class="k">Day</span><span class="p">,</span><span class="w"> </span><span class="n">d</span><span class="p">.</span><span class="n">Week</span><span class="p">,</span><span class="w"> </span><span class="n">d</span><span class="p">.</span><span class="k">Month</span><span class="p">,</span><span class="w"> </span><span class="n">d</span><span class="p">.</span><span class="n">Quarter</span><span class="p">,</span><span class="w"> </span><span class="n">d</span><span class="p">.</span><span class="k">Year</span>
-<span class="k">FROM</span><span class="w"> </span><span class="o">`</span><span class="n">yourname_dw</span><span class="p">.</span><span class="n">DateSales</span><span class="o">`</span><span class="w"> </span><span class="n">s</span>
-<span class="k">JOIN</span><span class="w"> </span><span class="o">`</span><span class="n">yourname_dw</span><span class="p">.</span><span class="n">dimDate</span><span class="o">`</span><span class="w">   </span><span class="n">d</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">s</span><span class="p">.</span><span class="n">OrderDate_SK</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">d</span><span class="p">.</span><span class="n">Date_SK</span><span class="p">;</span>
-</code></pre></div>
-<div class="highlight"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span>
-<span class="k">FROM</span><span class="w"> </span><span class="o">`</span><span class="n">yourname_dw</span><span class="p">.</span><span class="n">Cube0</span><span class="o">`</span>
-<span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">DateValue</span><span class="p">;</span>
-</code></pre></div>
-<p>You should get <strong>1,237</strong> rows - one per day that had orders.</p>
-<h3 id="select-a-vs-select-b">SELECT A vs SELECT B</h3>
-<p>Cube0 can now answer a report along <strong>any</strong> date dimension. Yearly sales:</p>
-<div class="highlight"><pre><span></span><code><span class="c1">-- SELECT A: from the reporting layer</span>
-<span class="k">SELECT</span><span class="w"> </span><span class="k">Year</span><span class="p">,</span>
-<span class="w">       </span><span class="k">SUM</span><span class="p">(</span><span class="n">Total_Qty</span><span class="p">)</span><span class="w">             </span><span class="k">AS</span><span class="w"> </span><span class="n">Yearly_Total_Qty</span><span class="p">,</span>
-<span class="w">       </span><span class="n">ROUND</span><span class="p">(</span><span class="k">SUM</span><span class="p">(</span><span class="n">Total_Sales</span><span class="p">),</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">Yearly_Total_Sales</span>
-<span class="k">FROM</span><span class="w"> </span><span class="o">`</span><span class="n">yourname_dw</span><span class="p">.</span><span class="n">Cube0</span><span class="o">`</span>
-<span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="k">Year</span>
-<span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="k">Year</span><span class="p">;</span>
-</code></pre></div>
-<p>The same answer straight from the staging table:</p>
-<div class="highlight"><pre><span></span><code><span class="c1">-- SELECT B: from staging</span>
-<span class="k">SELECT</span><span class="w"> </span><span class="k">EXTRACT</span><span class="p">(</span><span class="k">YEAR</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">Order_Date</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="k">Year</span><span class="p">,</span>
-<span class="w">       </span><span class="k">SUM</span><span class="p">(</span><span class="n">Quantity</span><span class="p">)</span><span class="w">                 </span><span class="k">AS</span><span class="w"> </span><span class="n">Yearly_Total_Qty</span><span class="p">,</span>
-<span class="w">       </span><span class="n">ROUND</span><span class="p">(</span><span class="k">SUM</span><span class="p">(</span><span class="n">Sales</span><span class="p">),</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w">          </span><span class="k">AS</span><span class="w"> </span><span class="n">Yearly_Total_Sales</span>
-<span class="k">FROM</span><span class="w"> </span><span class="o">`</span><span class="n">yourname_dw</span><span class="p">.</span><span class="n">SuperstoreStaging</span><span class="o">`</span>
-<span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="k">Year</span>
-<span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="k">Year</span><span class="p">;</span>
-</code></pre></div>
-<p>The results must match.</p>
-<div class="admonition note">
-<p class="admonition-title">Which is simpler?</p>
-<p>SELECT B looks shorter. But SELECT A reads a summary that is already one row per day; SELECT B has to read every order line.</p>
-<p>With 9,994 rows you won't notice a difference. With 9,994 <strong>million</strong> rows, SELECT B is the query that costs money and takes minutes (remember Lab 1: BigQuery charges for bytes scanned). That is why reporting tools read cubes, not raw data.</p>
-</div>
-<hr>
-<h2 id="part-2-cube1-customers-locations-and-quarters">Part 2: Cube1 - Customers, Locations and Quarters</h2>
-<div class="admonition tip">
-<p class="admonition-title">TASK 1</p>
-<p>Write a query that returns total quantity and total sales, summarised by <strong>customer name, region, state, city and quarter</strong>.</p>
-<p>a) From the <strong>warehouse</strong> (the fact table joined to the dimensions you need). Save it as <code>Cube1</code></p>
-<p>b) From <code>SuperstoreStaging</code> <strong>only</strong></p>
-<p>Compare the two: same number of rows? Same totals?</p>
-</div>
-<p>Use Cube0 as your pattern: join <code>FACTOrderItem</code> to <code>dimCustomer</code>, <code>dimGeog</code> and <code>dimDate</code> on their <code>_SK</code> columns, then <code>GROUP BY</code> the dimension columns. In staging, <code>EXTRACT(QUARTER FROM Order_Date)</code> gives the quarter.</p>
-<details class="question">
-<summary>Hint: 4,904 rows or 4,983?</summary>
-<p>If you follow the spec word for word you get <strong>4,904</strong> rows. Two things are being merged that shouldn't be:</p>
-<ul>
-<li><strong>Quarter 1 of 2014 and quarter 1 of 2015</strong> are both just "quarter 1". Group by <code>Year</code> as well as <code>Quarter</code></li>
-<li><strong>Two different customers with the same name</strong> become one. Group by <code>Customer_SK</code> as well as <code>CustomerName</code> (in staging, by <code>Customer_ID</code>)</li>
-</ul>
-<p>With both fixes you get <strong>4,983</strong> rows from both the warehouse and staging.</p>
-</details>
-<details class="success">
-<summary>Solution</summary>
-<div class="highlight"><pre><span></span><code><span class="c1">-- 1a: from the warehouse, saved as Cube1</span>
-<span class="k">CREATE</span><span class="w"> </span><span class="k">OR</span><span class="w"> </span><span class="k">REPLACE</span><span class="w"> </span><span class="k">VIEW</span><span class="w"> </span><span class="o">`</span><span class="n">yourname_dw</span><span class="p">.</span><span class="n">Cube1</span><span class="o">`</span><span class="w"> </span><span class="k">AS</span>
-<span class="k">SELECT</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">Customer_SK</span><span class="p">,</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">CustomerName</span><span class="p">,</span>
-<span class="w">       </span><span class="k">g</span><span class="p">.</span><span class="n">Region</span><span class="p">,</span><span class="w"> </span><span class="k">g</span><span class="p">.</span><span class="k">State</span><span class="p">,</span><span class="w"> </span><span class="k">g</span><span class="p">.</span><span class="n">City</span><span class="p">,</span>
-<span class="w">       </span><span class="n">d</span><span class="p">.</span><span class="k">Year</span><span class="p">,</span><span class="w"> </span><span class="n">d</span><span class="p">.</span><span class="n">Quarter</span><span class="p">,</span>
-<span class="w">       </span><span class="k">SUM</span><span class="p">(</span><span class="n">f</span><span class="p">.</span><span class="n">Qty</span><span class="p">)</span><span class="w">   </span><span class="k">AS</span><span class="w"> </span><span class="n">Total_Qty</span><span class="p">,</span>
-<span class="w">       </span><span class="k">SUM</span><span class="p">(</span><span class="n">f</span><span class="p">.</span><span class="n">Sales</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">Total_Sales</span>
-<span class="k">FROM</span><span class="w"> </span><span class="o">`</span><span class="n">yourname_dw</span><span class="p">.</span><span class="n">FACTOrderItem</span><span class="o">`</span><span class="w"> </span><span class="n">f</span>
-<span class="k">JOIN</span><span class="w"> </span><span class="o">`</span><span class="n">yourname_dw</span><span class="p">.</span><span class="n">dimCustomer</span><span class="o">`</span><span class="w"> </span><span class="k">c</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">f</span><span class="p">.</span><span class="n">Customer_SK</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">Customer_SK</span>
-<span class="k">JOIN</span><span class="w"> </span><span class="o">`</span><span class="n">yourname_dw</span><span class="p">.</span><span class="n">dimGeog</span><span class="o">`</span><span class="w">     </span><span class="k">g</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">f</span><span class="p">.</span><span class="n">Geog_SK</span><span class="w">      </span><span class="o">=</span><span class="w"> </span><span class="k">g</span><span class="p">.</span><span class="n">Geog_SK</span>
-<span class="k">JOIN</span><span class="w"> </span><span class="o">`</span><span class="n">yourname_dw</span><span class="p">.</span><span class="n">dimDate</span><span class="o">`</span><span class="w">     </span><span class="n">d</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">f</span><span class="p">.</span><span class="n">OrderDate_SK</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">d</span><span class="p">.</span><span class="n">Date_SK</span>
-<span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">Customer_SK</span><span class="p">,</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">CustomerName</span><span class="p">,</span><span class="w"> </span><span class="k">g</span><span class="p">.</span><span class="n">Region</span><span class="p">,</span><span class="w"> </span><span class="k">g</span><span class="p">.</span><span class="k">State</span><span class="p">,</span><span class="w"> </span><span class="k">g</span><span class="p">.</span><span class="n">City</span><span class="p">,</span><span class="w"> </span><span class="n">d</span><span class="p">.</span><span class="k">Year</span><span class="p">,</span><span class="w"> </span><span class="n">d</span><span class="p">.</span><span class="n">Quarter</span><span class="p">;</span>
-
-<span class="c1">-- 1b: from staging only</span>
-<span class="k">SELECT</span><span class="w"> </span><span class="n">Customer_ID</span><span class="p">,</span><span class="w"> </span><span class="n">Customer_Name</span><span class="p">,</span>
-<span class="w">       </span><span class="n">Region</span><span class="p">,</span><span class="w"> </span><span class="k">State</span><span class="p">,</span><span class="w"> </span><span class="n">City</span><span class="p">,</span>
-<span class="w">       </span><span class="k">EXTRACT</span><span class="p">(</span><span class="k">YEAR</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">Order_Date</span><span class="p">)</span><span class="w">    </span><span class="k">AS</span><span class="w"> </span><span class="k">Year</span><span class="p">,</span>
-<span class="w">       </span><span class="k">EXTRACT</span><span class="p">(</span><span class="n">QUARTER</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">Order_Date</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">Quarter</span><span class="p">,</span>
-<span class="w">       </span><span class="k">SUM</span><span class="p">(</span><span class="n">Quantity</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">Total_Qty</span><span class="p">,</span>
-<span class="w">       </span><span class="k">SUM</span><span class="p">(</span><span class="n">Sales</span><span class="p">)</span><span class="w">    </span><span class="k">AS</span><span class="w"> </span><span class="n">Total_Sales</span>
-<span class="k">FROM</span><span class="w"> </span><span class="o">`</span><span class="n">yourname_dw</span><span class="p">.</span><span class="n">SuperstoreStaging</span><span class="o">`</span>
-<span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">Customer_ID</span><span class="p">,</span><span class="w"> </span><span class="n">Customer_Name</span><span class="p">,</span><span class="w"> </span><span class="n">Region</span><span class="p">,</span><span class="w"> </span><span class="k">State</span><span class="p">,</span><span class="w"> </span><span class="n">City</span><span class="p">,</span><span class="w"> </span><span class="k">Year</span><span class="p">,</span><span class="w"> </span><span class="n">Quarter</span><span class="p">;</span>
-
-<span class="c1">-- Compare the totals</span>
-<span class="k">SELECT</span><span class="w"> </span><span class="k">SUM</span><span class="p">(</span><span class="n">Total_Qty</span><span class="p">),</span><span class="w"> </span><span class="n">ROUND</span><span class="p">(</span><span class="k">SUM</span><span class="p">(</span><span class="n">Total_Sales</span><span class="p">),</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="o">`</span><span class="n">yourname_dw</span><span class="p">.</span><span class="n">Cube1</span><span class="o">`</span><span class="p">;</span>
-<span class="k">SELECT</span><span class="w"> </span><span class="k">SUM</span><span class="p">(</span><span class="n">Quantity</span><span class="p">),</span><span class="w">  </span><span class="n">ROUND</span><span class="p">(</span><span class="k">SUM</span><span class="p">(</span><span class="n">Sales</span><span class="p">),</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w">       </span><span class="k">FROM</span><span class="w"> </span><span class="o">`</span><span class="n">yourname_dw</span><span class="p">.</span><span class="n">SuperstoreStaging</span><span class="o">`</span><span class="p">;</span>
-</code></pre></div>
-</details>
+<h1 id="lab-33-cube2">Lab 3.3: Cube2</h1>
+<p>You need your warehouse in <code>yourname_dw</code> and Cube1 from <strong>Lab 3.2</strong>.</p>
+<p>In every query, replace <code>yourname_dw</code> with your own dataset name.</p>
 <hr>
 <h2 id="part-3-cube2-weeks-categories-segments-and-regions">Part 3: Cube2 - Weeks, Categories, Segments and Regions</h2>
 <div class="admonition tip">
@@ -932,174 +866,8 @@ SuperstoreStaging -&gt; dimCustomer, dimProduct, dimGeog,  -&gt; Cube0, Cube1,  
 </code></pre></div>
 </details>
 <hr>
-<h2 id="part-4-cube3-built-from-another-cube">Part 4: Cube3 - Built From Another Cube</h2>
-<div class="admonition tip">
-<p class="admonition-title">TASK 3</p>
-<p>Write a query that returns total quantity and total sales, summarised by <strong>product category and year</strong>. You should get <strong>12</strong> rows (3 categories x 4 years).</p>
-<p>a) From the <strong>warehouse</strong></p>
-<p>b) From <code>SuperstoreStaging</code> <strong>only</strong></p>
-<p>c) From <strong>an existing cube</strong> only - which cube already has both year and product category? Save this one as <code>Cube3</code></p>
-<p>All three must give the same numbers.</p>
-</div>
-<details class="success">
-<summary>Solution</summary>
-<div class="highlight"><pre><span></span><code><span class="c1">-- 3a: from the warehouse</span>
-<span class="k">SELECT</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">ProductCategory</span><span class="p">,</span><span class="w"> </span><span class="n">d</span><span class="p">.</span><span class="k">Year</span><span class="p">,</span>
-<span class="w">       </span><span class="k">SUM</span><span class="p">(</span><span class="n">f</span><span class="p">.</span><span class="n">Qty</span><span class="p">)</span><span class="w">   </span><span class="k">AS</span><span class="w"> </span><span class="n">Total_Qty</span><span class="p">,</span>
-<span class="w">       </span><span class="k">SUM</span><span class="p">(</span><span class="n">f</span><span class="p">.</span><span class="n">Sales</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">Total_Sales</span>
-<span class="k">FROM</span><span class="w"> </span><span class="o">`</span><span class="n">yourname_dw</span><span class="p">.</span><span class="n">FACTOrderItem</span><span class="o">`</span><span class="w"> </span><span class="n">f</span>
-<span class="k">JOIN</span><span class="w"> </span><span class="o">`</span><span class="n">yourname_dw</span><span class="p">.</span><span class="n">dimProduct</span><span class="o">`</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">f</span><span class="p">.</span><span class="n">Product_SK</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">Product_SK</span>
-<span class="k">JOIN</span><span class="w"> </span><span class="o">`</span><span class="n">yourname_dw</span><span class="p">.</span><span class="n">dimDate</span><span class="o">`</span><span class="w">    </span><span class="n">d</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">f</span><span class="p">.</span><span class="n">OrderDate_SK</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">d</span><span class="p">.</span><span class="n">Date_SK</span>
-<span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">ProductCategory</span><span class="p">,</span><span class="w"> </span><span class="n">d</span><span class="p">.</span><span class="k">Year</span>
-<span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">ProductCategory</span><span class="p">,</span><span class="w"> </span><span class="n">d</span><span class="p">.</span><span class="k">Year</span><span class="p">;</span>
-
-<span class="c1">-- 3b: from staging</span>
-<span class="k">SELECT</span><span class="w"> </span><span class="n">Category</span><span class="p">,</span><span class="w"> </span><span class="k">EXTRACT</span><span class="p">(</span><span class="k">YEAR</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">Order_Date</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="k">Year</span><span class="p">,</span>
-<span class="w">       </span><span class="k">SUM</span><span class="p">(</span><span class="n">Quantity</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">Total_Qty</span><span class="p">,</span>
-<span class="w">       </span><span class="k">SUM</span><span class="p">(</span><span class="n">Sales</span><span class="p">)</span><span class="w">    </span><span class="k">AS</span><span class="w"> </span><span class="n">Total_Sales</span>
-<span class="k">FROM</span><span class="w"> </span><span class="o">`</span><span class="n">yourname_dw</span><span class="p">.</span><span class="n">SuperstoreStaging</span><span class="o">`</span>
-<span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">Category</span><span class="p">,</span><span class="w"> </span><span class="k">Year</span>
-<span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">Category</span><span class="p">,</span><span class="w"> </span><span class="k">Year</span><span class="p">;</span>
-
-<span class="c1">-- 3c: from Cube2, saved as Cube3</span>
-<span class="k">CREATE</span><span class="w"> </span><span class="k">OR</span><span class="w"> </span><span class="k">REPLACE</span><span class="w"> </span><span class="k">VIEW</span><span class="w"> </span><span class="o">`</span><span class="n">yourname_dw</span><span class="p">.</span><span class="n">Cube3</span><span class="o">`</span><span class="w"> </span><span class="k">AS</span>
-<span class="k">SELECT</span><span class="w"> </span><span class="n">ProductCategory</span><span class="p">,</span><span class="w"> </span><span class="k">Year</span><span class="p">,</span>
-<span class="w">       </span><span class="k">SUM</span><span class="p">(</span><span class="n">Total_Qty</span><span class="p">)</span><span class="w">   </span><span class="k">AS</span><span class="w"> </span><span class="n">Total_Qty</span><span class="p">,</span>
-<span class="w">       </span><span class="k">SUM</span><span class="p">(</span><span class="n">Total_Sales</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">Total_Sales</span>
-<span class="k">FROM</span><span class="w"> </span><span class="o">`</span><span class="n">yourname_dw</span><span class="p">.</span><span class="n">Cube2</span><span class="o">`</span>
-<span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">ProductCategory</span><span class="p">,</span><span class="w"> </span><span class="k">Year</span><span class="p">;</span>
-</code></pre></div>
-<p>Cube3 is a summary of a summary: Cube2 has already done the joins and most of the adding up. A reporting layer is often built this way - cubes on top of cubes.</p>
-</details>
-<div class="admonition warning">
-<p class="admonition-title">Keep your cubes</p>
-<p><code>Cube1</code>, <code>Cube2</code> and <code>Cube3</code> are used again on Friday, when you test your warehouse and build reports on it. Don't delete them.</p>
-</div>
-<hr>
-<h2 id="part-5-materialized-views">Part 5: Materialized Views</h2>
-<p>A view stores no data: every time someone queries <code>Cube2</code>, BigQuery runs the joins and the <code>GROUP BY</code> again. On a small warehouse that doesn't matter. On a big one, a popular dashboard could run the same expensive query thousands of times a day.</p>
-<p>A <strong>materialized view</strong> stores the result. Queries read the stored summary, and BigQuery keeps it up to date as the underlying table changes.</p>
-<table>
-<thead>
-<tr>
-<th></th>
-<th>View</th>
-<th>Materialized view</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Stores data?</td>
-<td>No - runs the query each time</td>
-<td>Yes - stores the result</td>
-</tr>
-<tr>
-<td>Always up to date?</td>
-<td>Yes</td>
-<td>Refreshed automatically, so can lag slightly</td>
-</tr>
-<tr>
-<td>Cost when queried</td>
-<td>Scans the underlying tables</td>
-<td>Scans the stored result (much less)</td>
-</tr>
-<tr>
-<td>Supports all SQL?</td>
-<td>Yes</td>
-<td>No - only some joins and aggregate functions</td>
-</tr>
-</tbody>
-</table>
-<p>To see the difference you need a big table, so this part goes back to <code>order_items_baseline</code> from Lab 2, in your <code>yourname_bq</code> dataset.</p>
-<p>First, run the daily revenue query against the table and note the <strong>bytes processed</strong>:</p>
-<div class="highlight"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="nb">DATE</span><span class="p">(</span><span class="n">created_at</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">order_date</span><span class="p">,</span>
-<span class="w">       </span><span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w">         </span><span class="k">AS</span><span class="w"> </span><span class="n">item_count</span><span class="p">,</span>
-<span class="w">       </span><span class="k">SUM</span><span class="p">(</span><span class="n">sale_price</span><span class="p">)</span><span class="w">  </span><span class="k">AS</span><span class="w"> </span><span class="n">total_revenue</span>
-<span class="k">FROM</span><span class="w"> </span><span class="o">`</span><span class="n">yourname_bq</span><span class="p">.</span><span class="n">order_items_baseline</span><span class="o">`</span>
-<span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">order_date</span><span class="p">;</span>
-</code></pre></div>
-<p>Now store the same query as a materialized view:</p>
-<div class="highlight"><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="n">MATERIALIZED</span><span class="w"> </span><span class="k">VIEW</span><span class="w"> </span><span class="k">IF</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">EXISTS</span><span class="w"> </span><span class="o">`</span><span class="n">yourname_bq</span><span class="p">.</span><span class="n">mv_daily_revenue</span><span class="o">`</span>
-<span class="k">OPTIONS</span><span class="w"> </span><span class="p">(</span><span class="n">enable_refresh</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">true</span><span class="p">,</span><span class="w"> </span><span class="n">refresh_interval_minutes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">60</span><span class="p">)</span>
-<span class="k">AS</span>
-<span class="k">SELECT</span><span class="w"> </span><span class="nb">DATE</span><span class="p">(</span><span class="n">created_at</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">order_date</span><span class="p">,</span>
-<span class="w">       </span><span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w">         </span><span class="k">AS</span><span class="w"> </span><span class="n">item_count</span><span class="p">,</span>
-<span class="w">       </span><span class="k">SUM</span><span class="p">(</span><span class="n">sale_price</span><span class="p">)</span><span class="w">  </span><span class="k">AS</span><span class="w"> </span><span class="n">total_revenue</span>
-<span class="k">FROM</span><span class="w"> </span><span class="o">`</span><span class="n">yourname_bq</span><span class="p">.</span><span class="n">order_items_baseline</span><span class="o">`</span>
-<span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">order_date</span><span class="p">;</span>
-</code></pre></div>
-<div class="admonition note">
-<p class="admonition-title">The first build can take a minute or two. That is normal.</p>
-</div>
-<p>Query the materialized view and compare the bytes processed with the first query:</p>
-<div class="highlight"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="n">order_date</span><span class="p">,</span><span class="w"> </span><span class="n">item_count</span><span class="p">,</span><span class="w"> </span><span class="n">total_revenue</span>
-<span class="k">FROM</span><span class="w"> </span><span class="o">`</span><span class="n">yourname_bq</span><span class="p">.</span><span class="n">mv_daily_revenue</span><span class="o">`</span>
-<span class="k">WHERE</span><span class="w"> </span><span class="n">order_date</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="s1">'2023-01-01'</span>
-<span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">order_date</span><span class="w"> </span><span class="k">DESC</span><span class="p">;</span>
-</code></pre></div>
-<p>The materialized view holds one row per day instead of one row per order item, so it scans far less.</p>
-<p>Check when it was last refreshed:</p>
-<div class="highlight"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="k">table_name</span><span class="p">,</span><span class="w"> </span><span class="n">last_refresh_time</span>
-<span class="k">FROM</span><span class="w"> </span><span class="o">`</span><span class="n">yourname_bq</span><span class="o">`</span><span class="p">.</span><span class="n">INFORMATION_SCHEMA</span><span class="p">.</span><span class="n">MATERIALIZED_VIEWS</span><span class="p">;</span>
-</code></pre></div>
-<div class="admonition info">
-<p class="admonition-title">View or materialized view?</p>
-<ul>
-<li><strong>View:</strong> the data is small, the logic changes often, or it must always be exactly up to date</li>
-<li><strong>Materialized view:</strong> the data is big, the same summary is read again and again, and being a few minutes behind is acceptable</li>
-</ul>
-</div>
-<hr>
-<h2 id="summary">Summary</h2>
-<table>
-<thead>
-<tr>
-<th>Concept</th>
-<th>Key point</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Reporting layer</td>
-<td>Summaries between the warehouse and the reporting tool - the tool reads cubes, not the fact table</td>
-</tr>
-<tr>
-<td>Cube</td>
-<td>A view summarising measures along several dimensions</td>
-</tr>
-<tr>
-<td>Building cubes</td>
-<td>Fact table + dimension joins + <code>GROUP BY</code>; or a smaller cube from a bigger one</td>
-</tr>
-<tr>
-<td>Checking cubes</td>
-<td>The same report from staging must give the same totals</td>
-</tr>
-<tr>
-<td>dimDate</td>
-<td>Defines weeks, quarters and years once, so every report agrees</td>
-</tr>
-<tr>
-<td>Materialized view</td>
-<td>Stores a summary - cheaper to read, refreshed automatically, limited SQL</td>
-</tr>
-</tbody>
-</table>
-<hr>
-<h2 id="stretch-tasks">Stretch Tasks</h2>
-<ol>
-<li>
-<p><strong>Business rules in a view:</strong> create a view <code>CubeProfit</code> that adds a <code>Profit_Margin_Pct</code> column (<code>SUM(Profit) / SUM(Sales) * 100</code>) by product category and year. Which category has the lowest margin? Use <code>SAFE_DIVIDE</code> - why might that matter?</p>
-</li>
-<li>
-<p><strong>Automatic rewriting:</strong> run the daily revenue query against <code>order_items_baseline</code> again (not against the materialized view). Look at the <strong>Execution details</strong> tab. BigQuery can answer a query from a materialized view automatically, even when you didn't name it. Did it here?</p>
-</li>
-<li>
-<p><strong>A materialized cube:</strong> try creating <code>Cube2</code> as a materialized view in <code>yourname_dw</code>. Does BigQuery accept it? If not, read the error - what does it say isn't supported?</p>
-</li>
-</ol>
-<hr>
-<p><em>Next up - Lab 4: BigQuery ML</em></p><div id="quiz-progress-sidebar" aria-label="Quiz Progress" style="display: none;">
+<h2 id="stop-here">Stop here</h2>
+<p>Post the row count for your Cube2 in the chat. Leave the week hint closed until we've talked about it.</p><div id="quiz-progress-sidebar" aria-label="Quiz Progress" style="display: none;">
   <!-- mkdocs-quiz progress sidebar (desktop) -->
   <label class="md-nav__title">
     <span class="md-nav__icon md-icon"></span>
