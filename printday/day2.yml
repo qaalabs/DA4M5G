@@ -1,0 +1,73 @@
+# Site name
+site_name: Module 5 - Data Warehouses with Google Cloud
+use_directory_urls: false
+dev_addr: '0.0.0.0:8000'
+
+# This file lives in printday/, and mkdocs resolves paths relative to it
+docs_dir: ../docs
+
+# Navigation menu
+nav:
+  - "Day 2 ~ Building a Data Warehouse":
+    - "2.1.2 - Step 1: Load the staging table": day2/step1-load-staging.md
+    - "2.2.1 - Step 2: Create the dim tables": day2/step2-create-dims.md
+    - "2.3.1 - Step 3: Populate the dim tables": day2/step3-populate-dims.md
+    - "2.5.2 - Step 5: Populate the fact table": day2/step5-populate-fact.md
+    - "Query your star": day2/query-your-star.md
+    - "👥 Design a Data Warehouse": day2/design-a-dw.md
+
+# Theme
+theme:
+    name: material
+
+# Extensions
+markdown_extensions:
+  - admonition
+  - attr_list
+  - codehilite:
+      guess_lang: false
+  - def_list
+  - footnotes
+  - meta
+  - tables
+  - toc:
+      permalink: false
+      toc_depth: 2
+
+  - pymdownx.arithmatex
+  - pymdownx.betterem:
+      smart_enable: all
+  - pymdownx.caret
+  - pymdownx.critic
+  - pymdownx.details
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - pymdownx.inlinehilite
+  - pymdownx.keys
+  - pymdownx.magiclink:
+      repo_url_shorthand: true
+      user: squidfunk
+      repo: mkdocs-material
+  - pymdownx.mark
+  - pymdownx.smartsymbols
+  - pymdownx.snippets:
+      check_paths: true
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed
+  - pymdownx.tasklist:
+      custom_checkbox: true
+      clickable_checkbox: true
+  - pymdownx.tilde
+
+plugins:
+  - print-site:
+      enumerate_headings: false
+      add_table_of_contents: false
+      add_cover_page: true
+      cover_page_template: ../printday_cover.tpl
+
