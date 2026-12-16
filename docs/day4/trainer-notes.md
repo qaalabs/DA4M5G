@@ -15,7 +15,7 @@
 - They built a snowflake schema (Day 1) and the Superstore star schema (Day 2) in SQL Server, then rebuilt the same star schema in Colab and loaded it into their own BigQuery dataset `yourname_dw` (Day 3)
 - SQL confidence varies a lot - some will not be confident writing joins
 - They met the BigQuery console on Day 3: their own warehouse at the end of Notebook 3, then Lab 1 (console and cost)
-- They are all in the same GCP project. Labs 1, 2 and 4 use a sandbox dataset `yourname_bq` (created in Lab 1 on Day 3); Lab 3 uses their warehouse `yourname_dw`
+- They are all in the same GCP project. Labs 2 and 4 (and Lab 3's materialized view) use a sandbox dataset `yourname_bq`, created at the start of Lab 2; Lab 3 uses their warehouse `yourname_dw`
 
 ---
 
@@ -40,7 +40,7 @@
 - Recap Days 1-3: SSMS snowflake → Superstore star schema → the same warehouse in BigQuery via Colab (`yourname_dw`)
 - Today stays entirely in the **BigQuery console** - no Colab
 - Key theme for the day: **BigQuery charges by bytes scanned, not by rows returned** - this drives every decision in Labs 1 and 2
-- Remind them to create their dataset named `yourname_bq` at the start of Lab 1
+- Remind them to create their dataset named `yourname_bq` at the start of Lab 2
 
 ---
 

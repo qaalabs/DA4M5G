@@ -31,11 +31,25 @@ Used together, partitioning and clustering can reduce query costs by **90% or mo
 
 ---
 
-## Setup
+## Setup: Create Your Personal Dataset
 
-You will work in your personal dataset (`yourname_bq`) created in Lab 1.
+Today you create tables of your own, built from `bigquery-public-data.thelook_ecommerce`. You can't write to Google's public data, so first create a dataset to hold them. Keep `yourname_dw` for your warehouse.
 
-All tables you create today will be built from `bigquery-public-data.thelook_ecommerce`
+1. Open the [BigQuery Console](https://console.cloud.google.com/bigquery?project=ingwane-da4m5)
+
+2. In the left panel, find the project `ingwane-da4m5` and click the three dots (**⋮**) next to it
+
+3. Click **Create dataset**
+
+4. Fill in the following:
+
+    - **Dataset ID:** `yourname_bq` (e.g. `sarah_bq`) - use lowercase, no spaces
+    - **Location type:** `US (multiple regions in the United States)`
+    - Leave **External dataset** unticked, and everything else as default
+
+5. Click **Create dataset**
+
+!!! note "Your dataset opens on the page. To see it in the left panel too, click **Refresh** at the top of the panel. This is your workspace for Labs 2 and 4."
 
 ---
 

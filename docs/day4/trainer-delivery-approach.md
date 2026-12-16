@@ -71,7 +71,7 @@ Errors will happen - BigQuery error messages can be cryptic. A few common ones:
 
 | Error | Likely cause | Quick fix |
 |-------|-------------|-----------|
-| `Not found: Dataset` | Wrong dataset name / not created yet | Check spelling of `yourname_bq` (Labs 1, 2, 4) or `yourname_dw` (Lab 3) |
+| `Not found: Dataset` | Wrong dataset name / not created yet | Check spelling of `yourname_bq` (Labs 2, 4) or `yourname_dw` (Lab 3) |
 | `Access Denied` | Permissions issue | Check IAM roles are applied to the group |
 | `Unrecognized name` | Typo in column name | Use Preview tab to check exact column names |
 | `Syntax error` | Copy-paste formatting issue (smart quotes, line breaks) | Retype the affected line manually |

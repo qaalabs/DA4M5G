@@ -24,25 +24,9 @@ A key rule to remember:
 
 ---
 
-## Setup: Create Your Personal Dataset
+## Setup: Open the BigQuery Console
 
-Everyone is working in the same GCP project. To avoid conflicts, you will each create your own dataset.
-
-1. Open the [BigQuery Console](https://console.cloud.google.com/bigquery)
-
-2. In the left panel, find your project name and click the three dots (**⋮**) next to it
-
-3. Click **Create dataset**
-
-4. Fill in the following:
-
-    - **Dataset ID:** `yourname_bq` (e.g. `sarah_bq`) - use lowercase, no spaces
-    - **Location type:** `US (multiple regions in the United States)`
-    - Leave everything else as default
-
-5. Click **Create dataset**
-
-!!! note "You should now see your dataset in the left panel. This is your personal workspace for the BigQuery labs."
+Open the [BigQuery Console](https://console.cloud.google.com/bigquery?project=ingwane-da4m5). In the left panel you should see the project `ingwane-da4m5`, with your warehouse `yourname_dw` inside it.
 
 ---
 
@@ -217,16 +201,18 @@ Cost = (bytes scanned / 1,000,000,000,000) × $5
 
 Just like `sys.tables` in SQL Server, BigQuery has `INFORMATION_SCHEMA` - a set of views that describe your datasets, tables, and columns.
 
-### List all tables in your dataset
+### List all tables in your warehouse
+
+Change `yourname` to your name:
 
 ```sql
 SELECT
   table_name,
   creation_time
-FROM `yourname_bq.INFORMATION_SCHEMA.TABLES`;
+FROM `yourname_dw.INFORMATION_SCHEMA.TABLES`;
 ```
 
-!!! note "It will be empty for now - that changes in Lab 2!"
+!!! note "You should see the seven tables you loaded from Notebook 3."
 
 ### List all columns in a table from `thelook_ecommerce`
 
@@ -278,7 +264,7 @@ BigQuery lets you save queries for reuse - like stored procedures but simpler.
 | LIMIT              | Does not reduce bytes scanned                            |
 | Dry run            | Always check cost before running on large tables         |
 | INFORMATION_SCHEMA | Use it to explore metadata and query history             |
-| Dataset naming     | Keep your dataset organised - you own `yourname_bq`      |
+| Your own dataset   | `yourname_dw` is yours - nobody else writes to it        |
 
 ---
 
@@ -296,4 +282,4 @@ If you finish early, try these:
 
 ---
 
-*Next up - Lab 2: Partitioning & Clustering (after the break)*
+*Next up - Lab 2: Partitioning & Clustering (tomorrow)*
