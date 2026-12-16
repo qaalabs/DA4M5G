@@ -45,7 +45,7 @@ The reporting layer is also the right place for business rules: define "sales" o
 
 You will work in **your own warehouse dataset**, `yourname_dw`, created by Notebook 3 on Wednesday.
 
-1. Open the BigQuery console: https://console.cloud.google.com/bigquery
+1. Open the [BigQuery Console](https://console.cloud.google.com/bigquery?project=ingwane-da4m5)
 2. In the Explorer panel, expand the project and check `yourname_dw` has these seven tables: `SuperstoreStaging`, `dimShipMode`, `dimGeog`, `dimProduct`, `dimCustomer`, `dimDate`, `FACTOrderItem`
 
 In every query below, replace `yourname_dw` with your own dataset name.
@@ -389,4 +389,4 @@ FROM `yourname_bq`.INFORMATION_SCHEMA.MATERIALIZED_VIEWS;
 
 ---
 
-*Next up - Lab 4: BigQuery ML (after the break)*
+*Next up - Lab 4: BigQuery ML*

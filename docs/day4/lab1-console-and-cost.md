@@ -178,12 +178,12 @@ bq query --dry_run --use_legacy_sql=false \
 
 ### Calculating cost
 
-BigQuery's on-demand pricing is approximately **$5 per TB** scanned (the first 1 TB per month is free).
+BigQuery's on-demand pricing is about **$6.25 per TiB** scanned (the first 1 TiB per month is free). A TiB is 1,099,511,627,776 bytes.
 
 Use this formula:
 
 ```
-Cost = (bytes scanned / 1,000,000,000,000) × $5
+Cost = (bytes scanned / 1,099,511,627,776) × $6.25
 ```
 
 **Exercise:** Fill in this table for your queries above:

@@ -1,4 +1,4 @@
-## Lab 4 - Debrief
+## Lab 4 - Debrief: who would use the risk tiers?
 
-- Model weights (Part 5): "does this make sense as a business person? Any surprises?"
-- Risk tiers (Part 7): "who in the business would use this table, and what would they do with it?"
+- Model weights: "does this make sense as a business person? Any surprises?"
+- Risk tiers: "who in the business would use this table, and what would they do with it?"

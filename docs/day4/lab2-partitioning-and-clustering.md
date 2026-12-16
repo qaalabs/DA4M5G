@@ -270,7 +270,7 @@ Then test it:
 
 ```sql
 SELECT
-  poduct_name,
+  product_name,
   product_brand,
   sold_at,
   cost
@@ -315,10 +315,10 @@ WHERE DATE(created_at) >= '2023-01-01'
 
 2. **Require partition filter:** Add `OPTIONS (require_partition_filter = TRUE)` to your table creation. What happens when you try to query without a date filter? Why would you enforce this in production?
 
-3. **Cost calculation:** Using the bytes from your comparison table, calculate how much money you would save per month if you ran Query E vs Query F 10,000 times a day (at $5/TB).
+3. **Cost calculation:** Using the bytes from your comparison table, calculate how much money you would save per month if you ran Query E vs Query F 10,000 times a day (at $6.25/TiB).
 
 4. **Window functions:** On `order_items_clustered`, calculate a 7-day rolling average of `sale_price` per `product_id` using `AVG() OVER (PARTITION BY product_id ORDER BY DATE(created_at) ROWS BETWEEN 6 PRECEDING AND CURRENT ROW)`.
 
 ---
 
-*Next up - Lab 3: Views & Materialized Views (after lunch)*
+*Next up - Lab 3: A Reporting Layer on Your Warehouse*

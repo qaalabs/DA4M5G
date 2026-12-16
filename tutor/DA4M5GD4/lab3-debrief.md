@@ -1,4 +1,4 @@
-## Lab 3 - Debrief
+## Lab 3 - Debrief: why cubes?
 
 - "Your SELECT B from staging gave the same answer - so why build the warehouse and the cubes?" Scale, reuse, one definition of each dimension
 - "Who can tell me one situation where you'd use a materialized view rather than a view?"
