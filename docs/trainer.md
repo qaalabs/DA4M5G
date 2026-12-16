@@ -65,7 +65,7 @@
 
 ---
 
-## Day 3 ~ Build a DW in Google Colab
+## Day 3 ~ Build DW with Colab and BQ
 
 ### Session 1
 
@@ -95,7 +95,7 @@
 
 ### Session 4
 
-- `14:50` Lab 1 - Console and cost (10 mins)
+- `14:50` **Slides**: What BigQuery is and how it charges (10 mins)
 - `15:00` **Practice**: [Lab 1 - Parts 1-2: explore and run your first queries](day4/lab1-console-and-cost.md) (20 mins)
 - `15:20` **Report-Back**: Lab 1 - Bytes scanned: what did SELECT * cost? (10 mins)
 - `15:30` **Practice**: Lab 1 - Parts 3-5: estimate cost before you run (20 mins)
@@ -107,24 +107,35 @@
 ### Session 1
 
 - `09:30` **Slides**: [🌅 Welcome to Day 4 DA4 Module 5G](day4/trainer-delivery-approach.md) (10 mins)
+- `09:40` Lab 2 - Partitioning and clustering (10 mins)
+- `09:50` **Practice**: [Lab 2 - Setup and Parts 1-2: baseline vs partitioned](day4/lab2-partitioning-and-clustering.md) (20 mins)
+- `10:10` **Report-Back**: Lab 2 - Query A vs Query B: what did partitioning save? (10 mins)
+- `10:20` **Practice**: Lab 2 - Parts 3-4: pruning and clustering (20 mins)
 
 ### Session 2
 
-- `11:00` Lab 2 - Partitioning and clustering (10 mins)
-- `11:10` **Practice**: [Lab 2 - Partitioning analogy](day4/lab2-partitioning-and-clustering.md) (50 mins)
-- `12:00` **Discussion**: Lab 2 - Debrief (10 mins)
+- `11:00` **Discussion**: Lab 2 - Debrief: what would you partition at work? (10 mins)
+- `11:10` Lab 3 - A reporting layer on your warehouse (10 mins)
+- `11:20` **Demo**: Lab 3 - Part 1: DateSales, Cube0, SELECT A vs SELECT B (20 mins)
+- `11:40` **Practice**: [Lab 3 - Task 1: Cube1](day4/lab3-views-and-materialized-views.md) (20 mins)
+- `12:00` **Report-Back**: Lab 3 - 4,904 or 4,983? (10 mins)
+- `12:10` **Activity**: Lab 3 - Save Cube1 and check it against staging (10 mins)
 
 ### Session 3
 
-- `13:20` Lab 3 - A reporting layer on your warehouse (10 mins)
-- `13:30` **Practice**: [Lab 3 - Cubes on your warehouse](day4/lab3-views-and-materialized-views.md) (50 mins)
-- `14:20` **Discussion**: Lab 3 - Debrief (10 mins)
+- `13:20` **Practice**: Lab 3 - Task 2: Cube2 (20 mins)
+- `13:40` **Report-Back**: Lab 3 - Same count, same weeks? (10 mins)
+- `13:50` **Practice**: Lab 3 - Task 3: Cube3 from Cube2 (20 mins)
+- `14:10` **Demo**: Lab 3 - Part 5: materialized views (10 mins)
+- `14:20` **Discussion**: Lab 3 - Debrief: why cubes? (10 mins)
 
 ### Session 4
 
 - `14:50` Lab 4 - BigQuery ML (10 mins)
-- `15:00` **Practice**: [Lab 4 - BQML](day4/lab4-bigquery-ml.md) (40 mins)
-- `15:40` **Discussion**: Lab 4 - Debrief (10 mins)
+- `15:00` **Practice**: [Lab 4 - Parts 1-3: prepare the data and train the model](day4/lab4-bigquery-ml.md) (20 mins)
+- `15:20` **Report-Back**: Lab 4 - Part 4: accuracy, precision or recall? (10 mins)
+- `15:30` **Practice**: Lab 4 - Parts 5-6: weights and predictions (10 mins)
+- `15:40` **Discussion**: Lab 4 - Debrief: who would use the risk tiers? (10 mins)
 
 ---
 

@@ -1,4 +1,4 @@
-# Day 3 ~ Build a DW in Google Colab
+# Day 3 ~ Build DW with Colab and BQ
 
 ## Session 1
 
@@ -34,7 +34,7 @@
 
 ## Session 4
 
-- [ ] Lab 1 - Console and cost
+- [ ] **Slides**: What BigQuery is and how it charges
 - [ ] **Practice**: [Lab 1 - Parts 1-2: explore and run your first queries](../day4/lab1-console-and-cost.md)
 - [ ] **Report-Back**: Lab 1 - Bytes scanned: what did SELECT * cost?
 - [ ] **Practice**: Lab 1 - Parts 3-5: estimate cost before you run
