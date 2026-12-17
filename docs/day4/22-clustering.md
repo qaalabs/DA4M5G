@@ -10,6 +10,11 @@ By the end of this part of the lab you will be able to:
 - Create a clustered table on top of a partitioned table
 - Compare query cost before and after optimisation
 
+!!! info "Definition: Partition Pruning"
+    When you filter on the partition column, BigQuery skips ("prunes") the partitions that can't match and reads only the ones that can. Fewer partitions read means fewer bytes scanned, and a cheaper query.
+
+    You've already seen it: in Lab 2.1, Query B read one day's partition instead of the whole table.
+
 You need `order_items_partitioned` from **Lab 2.1: Partitioning**, in your own `_bq` dataset. Keep replacing `yourname_bq` with your dataset name.
 
 ---
