@@ -985,7 +985,7 @@
 </code></pre></div>
 <p>Once created, click the table in the left panel and check the <strong>Details</strong> tab:</p>
 <ul>
-<li>How many rows?</li>
+<li>How many rows? Look for <strong>Number of rows</strong> under <strong>Storage info</strong></li>
 <li>How many MB/GB?</li>
 </ul>
 <p>Now run this query and note the bytes scanned:</p>
@@ -1052,6 +1052,13 @@
 </ul>
 </div>
 <h3 id="fill-in-the-comparison-table">Fill in the comparison table:</h3>
+<div class="admonition tip">
+<p class="admonition-title">Where to find the numbers</p>
+<ul>
+<li><strong>Rows Returned:</strong> at the bottom right of the <strong>Results</strong> tab, e.g. <code>1 - 50 of 243</code>. These are rows, not pages: the last number is your row count</li>
+<li><strong>Bytes Scanned:</strong> in the <strong>Job information</strong> tab, as <strong>Bytes processed</strong></li>
+</ul>
+</div>
 <table>
 <thead>
 <tr>
