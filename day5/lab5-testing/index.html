@@ -8,6 +8,10 @@
         <link rel="canonical" href="https://qaalabs.github.io/DA4M5G/day5/lab5-testing/">
       
       
+        <link rel="prev" href="./">
+      
+      
+        <link rel="next" href="../lab5-looker-studio/">
       
       
         
@@ -18,7 +22,7 @@
     
     
       
-        <title>Lab 5: Test Your Warehouse - Module 5 - Data Warehouses with Google Cloud</title>
+        <title>5.2 - Your first test: staging vs fact - Module 5 - Data Warehouses with Google Cloud</title>
       
     
     
@@ -69,7 +73,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#lab-5-test-your-warehouse" class="md-skip">
+        <a href="#test-your-warehouse" class="md-skip">
           Skip to content
         </a>
       
@@ -105,7 +109,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Lab 5: Test Your Warehouse
+              5.2 - Your first test: staging vs fact
             
           </span>
         </div>
@@ -353,6 +357,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../agenda/day5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Day 5
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -421,7 +453,7 @@
   <span class="md-ellipsis">
     
   
-    Lab 2 - Setup and Parts 1-2: baseline vs partitioned
+    Partitioning - setup, baseline vs partitioned
   
 
     
@@ -449,7 +481,7 @@
   <span class="md-ellipsis">
     
   
-    Lab 2 - Parts 3-4: pruning and clustering
+    Pruning and clustering
   
 
     
@@ -477,7 +509,7 @@
   <span class="md-ellipsis">
     
   
-    A reporting layer - cubes on your warehouse
+    What is a cube? A reporting layer on your warehouse
   
 
     
@@ -505,7 +537,7 @@
   <span class="md-ellipsis">
     
   
-    Lab 3 - Part 1: DateSales, Cube0, SELECT A vs SELECT B
+    Cube0 - DateSales, Cube0, SELECT A vs SELECT B
   
 
     
@@ -533,7 +565,7 @@
   <span class="md-ellipsis">
     
   
-    Lab 3 - Task 1: Cube1
+    Cube1 - Part A: write the query
   
 
     
@@ -561,7 +593,7 @@
   <span class="md-ellipsis">
     
   
-    Lab 3 - Save Cube1 and check it against staging
+    Cube1 - Part B: save it and use it
   
 
     
@@ -589,7 +621,7 @@
   <span class="md-ellipsis">
     
   
-    Lab 3 - Task 2: Cube2
+    Cube2
   
 
     
@@ -617,7 +649,7 @@
   <span class="md-ellipsis">
     
   
-    Lab 3 - Task 3: Cube3 from Cube2
+    Cube3 - built from Cube2
   
 
     
@@ -645,7 +677,7 @@
   <span class="md-ellipsis">
     
   
-    Lab 3 - Part 5: materialized views
+    Materialized views
   
 
     
@@ -673,7 +705,7 @@
   <span class="md-ellipsis">
     
   
-    Lab 4 - Parts 1-3: prepare the data and train the model
+    BigQuery ML - Part A: prepare the data and train the model
   
 
     
@@ -701,7 +733,7 @@
   <span class="md-ellipsis">
     
   
-    Lab 4 - Part 4: accuracy, precision or recall?
+    BigQuery ML - Part B: accuracy, precision or recall?
   
 
     
@@ -729,7 +761,7 @@
   <span class="md-ellipsis">
     
   
-    Lab 4 - Parts 5-6: weights and predictions
+    BigQuery ML - Part C: weights and predictions
   
 
     
@@ -758,6 +790,444 @@
     
   
     🎁 Wrap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked="">
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Day 5 ~ Testing and Reporting
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Day 5 ~ Testing and Reporting
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5.2 - Your first test: staging vs fact
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5.2 - Your first test: staging vs fact
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#learning-objectives" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Learning Objectives
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#background" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Background
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#setup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Setup
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#part-1-your-first-tests-with-the-trainer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Part 1: Your First Tests (with the trainer)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#part-2-test-your-warehouse-in-pairs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Part 2: Test Your Warehouse (in pairs)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#part-3-raise-it-dont-fix-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Part 3: Raise It, Don't Fix It
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Summary
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stretch-tasks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stretch Tasks
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5.2 - Your first test: staging vs fact
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5.2 - Your first test: staging vs fact
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#learning-objectives" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Learning Objectives
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#background" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Background
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#setup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Setup
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#part-1-your-first-tests-with-the-trainer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Part 1: Your First Tests (with the trainer)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#part-2-test-your-warehouse-in-pairs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Part 2: Test Your Warehouse (in pairs)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#part-3-raise-it-dont-fix-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Part 3: Raise It, Don't Fix It
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Summary
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stretch-tasks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stretch Tasks
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lab5-looker-studio/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    From Tableau to Data Studio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lab5-looker-studio/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    From Tableau to Data Studio
   
 
     
@@ -822,7 +1292,7 @@
 
 
 
-<h1 id="lab-5-test-your-warehouse">Lab 5: Test Your Warehouse</h1>
+<h1 id="test-your-warehouse">Test Your Warehouse</h1>
 <h2 id="learning-objectives">Learning Objectives</h2>
 <p>By the end of this lab you will be able to:</p>
 <ul>
@@ -870,7 +1340,7 @@
 <p>Entity and column level are mostly paperwork. Record and value level can be written as SQL - which means they can be re-run every time the warehouse is loaded.</p>
 <hr>
 <h2 id="setup">Setup</h2>
-<p>You will test <strong>your own</strong> warehouse in <code>yourname_dw</code>: the seven tables from Wednesday and the cubes from Thursday's Lab 3.</p>
+<p>You will test <strong>your own</strong> warehouse in <code>yourname_dw</code>: the seven tables from Wednesday and Thursday's cubes.</p>
 <ol>
 <li>Open the BigQuery console: <a href="https://console.cloud.google.com/bigquery">https://console.cloud.google.com/bigquery</a></li>
 <li>Check <code>yourname_dw</code> contains the seven tables and the views <code>Cube1</code>, <code>Cube2</code> and <code>Cube3</code></li>
@@ -878,7 +1348,7 @@
 <p>In every query, replace <code>yourname_dw</code> with your own dataset name.</p>
 <div class="admonition warning">
 <p class="admonition-title">Missing cubes?</p>
-<p>If <code>Cube1</code>, <code>Cube2</code> or <code>Cube3</code> is missing, open Lab 3 and run its solutions for Parts 2-4.</p>
+<p>If <code>Cube1</code>, <code>Cube2</code> or <code>Cube3</code> is missing, open Thursday's Cube1, Cube2 and Cube3 pages and run the solutions.</p>
 </div>
 <hr>
 <h2 id="part-1-your-first-tests-with-the-trainer">Part 1: Your First Tests (with the trainer)</h2>
