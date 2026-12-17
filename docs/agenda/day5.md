@@ -20,8 +20,8 @@
 ## Session 3
 
 - [ ] **Demo**: 5.3 - Model solution: raise it, don't fix it
-- [ ] **Demo**: [From Tableau to Looker Studio](../day5/lab5-looker-studio.md)
-- [ ] **Practice**: [Looker Studio on your reporting layer](../day5/lab5-looker-studio.md)
+- [ ] **Demo**: [From Tableau to Data Studio](../day5/lab5-looker-studio.md)
+- [ ] **Practice**: [Data Studio on your reporting layer](../day5/lab5-looker-studio.md)
 
 ## ☕ Afternoon break
 

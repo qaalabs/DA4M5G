@@ -35,9 +35,9 @@
 ## Session 4
 
 - [ ] **Slides**: What BigQuery is and how it charges
-- [ ] **Practice**: [Lab 1 - Parts 1-2: explore and run your first queries](../day3/lab1-console-and-cost.md)
-- [ ] **Report-Back**: Lab 1 - Bytes scanned: what did SELECT * cost?
-- [ ] **Practice**: Lab 1 - Parts 3-5: estimate cost before you run
+- [ ] **Practice**: [BigQuery console - explore and run your first queries](../day3/lab1-console-and-cost.md)
+- [ ] **Report-Back**: Bytes scanned: what did SELECT * cost?
+- [ ] **Practice**: BigQuery console - estimate cost before you run
 
 ## 🎁 Wrap
 

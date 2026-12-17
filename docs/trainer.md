@@ -96,9 +96,9 @@
 ### Session 4
 
 - `14:50` **Slides**: What BigQuery is and how it charges (10 mins)
-- `15:00` **Practice**: [Lab 1 - Parts 1-2: explore and run your first queries](day3/lab1-console-and-cost.md) (20 mins)
-- `15:20` **Report-Back**: Lab 1 - Bytes scanned: what did SELECT * cost? (10 mins)
-- `15:30` **Practice**: Lab 1 - Parts 3-5: estimate cost before you run (20 mins)
+- `15:00` **Practice**: [BigQuery console - explore and run your first queries](day3/lab1-console-and-cost.md) (20 mins)
+- `15:20` **Report-Back**: Bytes scanned: what did SELECT * cost? (10 mins)
+- `15:30` **Practice**: BigQuery console - estimate cost before you run (20 mins)
 
 ---
 
@@ -108,34 +108,34 @@
 
 - `09:30` **Slides**: [🌅 Welcome to Day 4 DA4 Module 5G](day4/trainer-delivery-approach.md) (10 mins)
 - `09:40` **Slides**: Partitioning and clustering - skipping rows (10 mins)
-- `09:50` **Practice**: [Lab 2 - Setup and Parts 1-2: baseline vs partitioned](day4/21-partitioning.md) (20 mins)
-- `10:10` **Report-Back**: Lab 2 - Query A vs Query B: what did partitioning save? (10 mins)
-- `10:20` **Practice**: [Lab 2 - Parts 3-4: pruning and clustering](day4/22-clustering.md) (20 mins)
+- `09:50` **Practice**: [Partitioning - setup, baseline vs partitioned](day4/21-partitioning.md) (20 mins)
+- `10:10` **Report-Back**: Partitioning - Query A vs Query B: what did partitioning save? (10 mins)
+- `10:20` **Practice**: [Pruning and clustering](day4/22-clustering.md) (20 mins)
 
 ### Session 2
 
-- `11:00` **Discussion**: Lab 2 - Debrief: what would you partition at work? (10 mins)
-- `11:10` **Slides**: [A reporting layer - cubes on your warehouse](day4/what-is-a-cube.md) (10 mins)
-- `11:20` **Demo**: [Lab 3 - Part 1: DateSales, Cube0, SELECT A vs SELECT B](day4/31-cube0.md) (20 mins)
-- `11:40` **Practice**: [Lab 3 - Task 1: Cube1](day4/32-cube1.md) (20 mins)
-- `12:00` **Report-Back**: Lab 3 - 4,904 or 4,983? (10 mins)
-- `12:10` **Activity**: [Lab 3 - Save Cube1 and check it against staging](day4/32a-use-cube1.md) (10 mins)
+- `11:00` **Discussion**: Partitioning - Debrief: what would you partition at work? (10 mins)
+- `11:10` **Slides**: [What is a cube? A reporting layer on your warehouse](day4/what-is-a-cube.md) (10 mins)
+- `11:20` **Demo**: [Cube0 - DateSales, Cube0, SELECT A vs SELECT B](day4/31-cube0.md) (20 mins)
+- `11:40` **Practice**: [Cube1 - Part A: write the query](day4/32-cube1.md) (20 mins)
+- `12:00` **Report-Back**: Cube1 - 4,904 or 4,983? (10 mins)
+- `12:10` **Activity**: [Cube1 - Part B: save it and use it](day4/32a-use-cube1.md) (10 mins)
 
 ### Session 3
 
-- `13:20` **Practice**: [Lab 3 - Task 2: Cube2](day4/33-cube2.md) (20 mins)
-- `13:40` **Report-Back**: Lab 3 - Same count, same weeks? (10 mins)
-- `13:50` **Practice**: [Lab 3 - Task 3: Cube3 from Cube2](day4/34-cube3.md) (20 mins)
-- `14:10` **Demo**: [Lab 3 - Part 5: materialized views](day4/35-materialized-views.md) (10 mins)
-- `14:20` **Discussion**: Lab 3 - Debrief: why cubes? (10 mins)
+- `13:20` **Practice**: [Cube2](day4/33-cube2.md) (20 mins)
+- `13:40` **Report-Back**: Cube2 - Same count, same weeks? (10 mins)
+- `13:50` **Practice**: [Cube3 - built from Cube2](day4/34-cube3.md) (20 mins)
+- `14:10` **Demo**: [Materialized views](day4/35-materialized-views.md) (10 mins)
+- `14:20` **Discussion**: Cubes - Debrief: why cubes? (10 mins)
 
 ### Session 4
 
 - `14:50` **Slides**: BigQuery ML - predicting with SQL (10 mins)
-- `15:00` **Practice**: [Lab 4 - Parts 1-3: prepare the data and train the model](day4/41-training.md) (20 mins)
-- `15:20` **Report-Back**: [Lab 4 - Part 4: accuracy, precision or recall?](day4/42-evaluate.md) (10 mins)
-- `15:30` **Practice**: [Lab 4 - Parts 5-6: weights and predictions](day4/43-predictions.md) (10 mins)
-- `15:40` **Discussion**: Lab 4 - Debrief: who would use the risk tiers? (10 mins)
+- `15:00` **Practice**: [BigQuery ML - Part A: prepare the data and train the model](day4/41-training.md) (20 mins)
+- `15:20` **Report-Back**: [BigQuery ML - Part B: accuracy, precision or recall?](day4/42-evaluate.md) (10 mins)
+- `15:30` **Practice**: [BigQuery ML - Part C: weights and predictions](day4/43-predictions.md) (10 mins)
+- `15:40` **Discussion**: BigQuery ML - Debrief: who would use the risk tiers? (10 mins)
 
 ---
 
@@ -157,8 +157,8 @@
 ### Session 3
 
 - `13:20` **Demo**: [5.3 - Model solution: raise it, don't fix it](day5/testing-model-solution.md) (20 mins)
-- `13:40` **Demo**: [From Tableau to Looker Studio](day5/lab5-looker-studio.md) (20 mins)
-- `14:00` **Practice**: [Looker Studio on your reporting layer](day5/lab5-looker-studio.md) (30 mins)
+- `13:40` **Demo**: [From Tableau to Data Studio](day5/lab5-looker-studio.md) (20 mins)
+- `14:00` **Practice**: [Data Studio on your reporting layer](day5/lab5-looker-studio.md) (30 mins)
 
 ### Session 4
 
