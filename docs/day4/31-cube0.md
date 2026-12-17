@@ -39,6 +39,8 @@ Some definitions:
 | **Cube** | A report along **several** dimensions at once. Just a fancy word for a multi-dimensional summary |
 | **View** | A saved query that you can use like a table. Cubes are usually views |
 
+Not sure what a cube looks like? There is a picture in [What Is a Cube?](what-is-a-cube.md)
+
 The reporting layer is also the right place for business rules: define "sales" once, in a view, and every report that uses the view agrees.
 
 ---
