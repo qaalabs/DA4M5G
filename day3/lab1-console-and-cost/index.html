@@ -5,7 +5,7 @@
       
       
       
-        <link rel="canonical" href="https://qaalabs.github.io/DA4M5G/day4/trainer-timing-and-delivery/">
+        <link rel="canonical" href="https://qaalabs.github.io/DA4M5G/day3/lab1-console-and-cost/">
       
       
       
@@ -18,7 +18,7 @@
     
     
       
-        <title>Day 4: Proposed Timing &amp; Delivery Guide - Module 5 - Data Warehouses with Google Cloud</title>
+        <title>Lab 1: Exploring BigQuery &amp; Understanding Costs - Module 5 - Data Warehouses with Google Cloud</title>
       
     
     
@@ -69,7 +69,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#day-4-proposed-timing-delivery-guide" class="md-skip">
+        <a href="#lab-1-exploring-bigquery-understanding-costs" class="md-skip">
           Skip to content
         </a>
       
@@ -105,7 +105,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Day 4: Proposed Timing &amp; Delivery Guide
+              Lab 1: Exploring BigQuery &amp; Understanding Costs
             
           </span>
         </div>
@@ -414,7 +414,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../21-partitioning/" class="md-nav__link">
+      <a href="../../day4/21-partitioning/" class="md-nav__link">
         
   
   
@@ -442,7 +442,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../22-clustering/" class="md-nav__link">
+      <a href="../../day4/22-clustering/" class="md-nav__link">
         
   
   
@@ -470,7 +470,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../31-cube0/" class="md-nav__link">
+      <a href="../../day4/31-cube0/" class="md-nav__link">
         
   
   
@@ -498,7 +498,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../32-cube1/" class="md-nav__link">
+      <a href="../../day4/32-cube1/" class="md-nav__link">
         
   
   
@@ -526,7 +526,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../what-is-a-cube/" class="md-nav__link">
+      <a href="../../day4/what-is-a-cube/" class="md-nav__link">
         
   
   
@@ -554,7 +554,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../33-cube2/" class="md-nav__link">
+      <a href="../../day4/33-cube2/" class="md-nav__link">
         
   
   
@@ -582,7 +582,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../34-cube3/" class="md-nav__link">
+      <a href="../../day4/34-cube3/" class="md-nav__link">
         
   
   
@@ -610,7 +610,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../35-materialized-views/" class="md-nav__link">
+      <a href="../../day4/35-materialized-views/" class="md-nav__link">
         
   
   
@@ -638,7 +638,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../41-training/" class="md-nav__link">
+      <a href="../../day4/41-training/" class="md-nav__link">
         
   
   
@@ -666,7 +666,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../42-evaluate/" class="md-nav__link">
+      <a href="../../day4/42-evaluate/" class="md-nav__link">
         
   
   
@@ -694,7 +694,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../43-predictions/" class="md-nav__link">
+      <a href="../../day4/43-predictions/" class="md-nav__link">
         
   
   
@@ -722,7 +722,7 @@
   
   
     <li class="md-nav__item">
-      <a href="../day4-in-plain-english/" class="md-nav__link">
+      <a href="../../day4/day4-in-plain-english/" class="md-nav__link">
         
   
   
@@ -794,148 +794,311 @@
 
 
 
-<h1 id="day-4-proposed-timing-delivery-guide">Day 4: Proposed Timing &amp; Delivery Guide</h1>
+<h1 id="lab-1-exploring-bigquery-understanding-costs">Lab 1: Exploring BigQuery &amp; Understanding Costs</h1>
+<h2 id="learning-objectives">Learning Objectives</h2>
+<p>By the end of this lab you will be able to:</p>
+<ul>
+<li>Navigate the BigQuery console confidently</li>
+<li>Explore a public dataset and understand its schema</li>
+<li>Run queries and interpret the results pane</li>
+<li>Understand how BigQuery charges for queries (bytes processed)</li>
+<li>Use the dry run feature to estimate query cost before running</li>
+<li>Query metadata using <code>INFORMATION_SCHEMA</code></li>
+</ul>
 <hr>
-<h2 id="proposed-timing">Proposed Timing</h2>
+<h2 id="background">Background</h2>
+<p>BigQuery is a <strong>serverless, columnar data warehouse</strong>. Unlike SQL Server, you are not paying for a running server - you pay for the data you <strong>scan</strong>. This makes how you write queries very important.</p>
+<p>A key rule to remember:</p>
+<div class="admonition note">
+<p class="admonition-title">BigQuery charges per byte scanned, not per row returned.</p>
+<ul>
+<li>This lab will make that real.</li>
+</ul>
+</div>
+<hr>
+<h2 id="setup-open-the-bigquery-console">Setup: Open the BigQuery Console</h2>
+<p>Open the <a href="https://console.cloud.google.com/bigquery?project=ingwane-da4m5">BigQuery Console</a>. In the left panel you should see the project <code>ingwane-da4m5</code>, with your warehouse <code>yourname_dw</code> inside it.</p>
+<hr>
+<h2 id="part-1-exploring-the-public-dataset">Part 1: Exploring the Public Dataset</h2>
+<p>BigQuery hosts hundreds of public datasets.</p>
+<p>Today you will use <strong>thelook_ecommerce</strong> - a fictional e-commerce company with orders, products, users, and more.</p>
+<h3 id="step-1-find-the-dataset">Step 1: Find the dataset</h3>
+<ol>
+<li>In the left panel, click <strong>+ Add data</strong> → <strong>Public datasets</strong></li>
+<li>Search for <code>thelook ecommerce</code></li>
+<li>Click the dataset → <strong>View dataset</strong></li>
+<li>Star the dataset</li>
+</ol>
+<p>You should now see <code>bigquery-public-data.thelook_ecommerce</code> under <strong>Starred</strong> in your left panel.</p>
+<h3 id="step-2-explore-the-tables">Step 2: Explore the tables</h3>
+<p>Expand the dataset and click on each table to explore:</p>
 <table>
 <thead>
 <tr>
-<th>Time</th>
-<th>Duration</th>
-<th>Activity</th>
+<th>Table</th>
+<th>Description</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>9:30</td>
-<td>10 min</td>
-<td>Welcome - day overview, objectives, introduce thelook_ecommerce</td>
+<td>distribution_centers</td>
+<td>Warehouse locations</td>
 </tr>
 <tr>
-<td>9:40</td>
-<td>5 min</td>
-<td><strong>You introduce Lab 1</strong> - columnar storage concept, the "bytes not rows" rule</td>
+<td>events</td>
+<td>Events</td>
 </tr>
 <tr>
-<td>9:45</td>
-<td>45 min</td>
-<td>Learners work through Lab 1</td>
+<td>inventory_items</td>
+<td>Stock records</td>
 </tr>
 <tr>
-<td>10:30</td>
-<td>10 min</td>
-<td><strong>Quick debrief</strong> - share cost comparison table results, questions</td>
+<td>order_items</td>
+<td>One row per item in an order - product, price, status</td>
 </tr>
 <tr>
-<td>10:40</td>
-<td>20 min</td>
-<td>Break</td>
+<td>orders</td>
+<td>One row per order - customer, status, dates</td>
 </tr>
 <tr>
-<td>11:00</td>
-<td>5 min</td>
-<td><strong>You introduce Lab 2</strong> - partitioning analogy</td>
+<td>products</td>
+<td>Product catalogue - name, category, brand, cost, price</td>
 </tr>
 <tr>
-<td>11:05</td>
-<td>55 min</td>
-<td>Learners work through Lab 2</td>
-</tr>
-<tr>
-<td>12:00</td>
-<td>10 min</td>
-<td><strong>Debrief</strong> - compare bytes before/after, discuss production use</td>
-</tr>
-<tr>
-<td>12:10</td>
-<td>70 min</td>
-<td>Lunch</td>
-</tr>
-<tr>
-<td>13:20</td>
-<td>5 min</td>
-<td><strong>You introduce Lab 3</strong> - draw the reporting layer architecture</td>
-</tr>
-<tr>
-<td>13:25</td>
-<td>55 min</td>
-<td>Learners work through Lab 3</td>
-</tr>
-<tr>
-<td>14:20</td>
-<td>10 min</td>
-<td><strong>Debrief</strong> - views vs materialized views, staleness trade-off</td>
-</tr>
-<tr>
-<td>14:30</td>
-<td>20 min</td>
-<td>Break</td>
-</tr>
-<tr>
-<td>14:50</td>
-<td>5 min</td>
-<td><strong>You introduce Lab 4</strong> - what BQML is and why it matters</td>
-</tr>
-<tr>
-<td>14:55</td>
-<td>45 min</td>
-<td>Learners work through Lab 4</td>
-</tr>
-<tr>
-<td>15:40</td>
-<td>10 min</td>
-<td><strong>Debrief</strong> - risk tiers table, who uses this in the business</td>
-</tr>
-<tr>
-<td>15:50</td>
-<td>10 min</td>
-<td>Wrap-up - key messages, preview Day 5</td>
+<td>users</td>
+<td>Customer records - name, location, age, gender</td>
 </tr>
 </tbody>
 </table>
+<p><strong>Click on <code>order_items</code></strong> and explore the three tabs:</p>
+<ul>
+<li><strong>Schema</strong> - column names and data types</li>
+<li><strong>Details</strong> - table size, row count, creation date</li>
+<li><strong>Preview</strong> - sample rows without running a query (and without cost!)</li>
+</ul>
+<details class="question">
+<summary>Question: How many rows are in <code>order_items</code>? How many GB is it?</summary>
+<ul>
+<li>Number of rows: 181,926</li>
+<li>Total logical bytes: 13.02 MB ~ Raw size of the data</li>
+<li>Current physical bytes: 4.41 MB ~ Compressed storage BigQuery is currently using</li>
+<li>Total physical bytes: 35.27 MB ~ Includes historical snapshots</li>
+</ul>
+</details>
 <hr>
-<h2 id="do-you-need-slides">Do You Need Slides?</h2>
-<p>Honestly, <strong>not much</strong>. The labs are self-contained - learners have everything they need on the page. What you do need to deliver yourself:</p>
+<h2 id="part-2-running-your-first-queries">Part 2: Running Your First Queries</h2>
+<p>Open a new <strong>Query tab</strong> (click the <code>+</code> icon at the top).</p>
+<h3 id="query-1-basic-select">Query 1: Basic select</h3>
+<div class="highlight"><pre><span></span><code><span class="k">SELECT</span>
+<span class="w">  </span><span class="n">order_id</span><span class="p">,</span>
+<span class="w">  </span><span class="n">user_id</span><span class="p">,</span>
+<span class="w">  </span><span class="n">status</span><span class="p">,</span>
+<span class="w">  </span><span class="n">created_at</span>
+<span class="k">FROM</span><span class="w"> </span><span class="o">`</span><span class="n">bigquery</span><span class="o">-</span><span class="k">public</span><span class="o">-</span><span class="k">data</span><span class="p">.</span><span class="n">thelook_ecommerce</span><span class="p">.</span><span class="n">orders</span><span class="o">`</span>
+<span class="k">LIMIT</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span>
+</code></pre></div>
+<p>Run the query. Look at the bottom of the results pane:</p>
+<blockquote>
+<p><em>"This query will process X MB when run"</em></p>
+</blockquote>
+<p>Note down how many MB were scanned.</p>
+<div class="admonition note">
+<p class="admonition-title">Change the LIMIT? Does the number change?</p>
+</div>
+<hr>
+<h3 id="query-2-the-cost-of-select">Query 2: The cost of SELECT *</h3>
+<div class="highlight"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="o">*</span>
+<span class="k">FROM</span><span class="w"> </span><span class="o">`</span><span class="n">bigquery</span><span class="o">-</span><span class="k">public</span><span class="o">-</span><span class="k">data</span><span class="p">.</span><span class="n">thelook_ecommerce</span><span class="p">.</span><span class="n">orders</span><span class="o">`</span>
+<span class="k">LIMIT</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span>
+</code></pre></div>
+<p><strong>Before running</strong> - look at the bottom of the query editor. You will see a green tick and the estimated bytes. How does this compare to Query 1?</p>
+<p>Run it. Same rows - but how much more data did it scan?</p>
+<div class="admonition info">
+<p class="admonition-title">Key insight</p>
+<ul>
+<li><code>LIMIT</code> does <strong>not</strong> reduce the bytes scanned.</li>
+<li>BigQuery scans the whole column regardless of how many rows you return.</li>
+<li><code>SELECT *</code> scans every column - avoid it in production.</li>
+</ul>
+</div>
+<hr>
+<h3 id="query-3-aggregation-over-the-full-dataset">Query 3: Aggregation over the full dataset</h3>
+<div class="highlight"><pre><span></span><code><span class="k">SELECT</span>
+<span class="w">  </span><span class="n">status</span><span class="p">,</span>
+<span class="w">  </span><span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">order_count</span><span class="p">,</span>
+<span class="w">  </span><span class="n">ROUND</span><span class="p">(</span><span class="k">SUM</span><span class="p">(</span><span class="n">num_of_item</span><span class="p">),</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">total_items</span>
+<span class="k">FROM</span><span class="w"> </span><span class="o">`</span><span class="n">bigquery</span><span class="o">-</span><span class="k">public</span><span class="o">-</span><span class="k">data</span><span class="p">.</span><span class="n">thelook_ecommerce</span><span class="p">.</span><span class="n">orders</span><span class="o">`</span>
+<span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">status</span>
+<span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">order_count</span><span class="w"> </span><span class="k">DESC</span><span class="p">;</span>
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Note the bytes scanned. You're scanning the whole table - but only 3 columns.</p>
+</div>
+<hr>
+<h3 id="query-4-joining-two-tables">Query 4: Joining two tables</h3>
+<div class="highlight"><pre><span></span><code><span class="k">SELECT</span>
+<span class="w">  </span><span class="n">o</span><span class="p">.</span><span class="n">order_id</span><span class="p">,</span>
+<span class="w">  </span><span class="n">o</span><span class="p">.</span><span class="n">status</span><span class="p">,</span>
+<span class="w">  </span><span class="n">o</span><span class="p">.</span><span class="n">created_at</span><span class="p">,</span>
+<span class="w">  </span><span class="n">oi</span><span class="p">.</span><span class="n">product_id</span><span class="p">,</span>
+<span class="w">  </span><span class="n">oi</span><span class="p">.</span><span class="n">sale_price</span>
+<span class="k">FROM</span><span class="w"> </span><span class="o">`</span><span class="n">bigquery</span><span class="o">-</span><span class="k">public</span><span class="o">-</span><span class="k">data</span><span class="p">.</span><span class="n">thelook_ecommerce</span><span class="p">.</span><span class="n">orders</span><span class="o">`</span><span class="w"> </span><span class="n">o</span>
+<span class="k">JOIN</span><span class="w"> </span><span class="o">`</span><span class="n">bigquery</span><span class="o">-</span><span class="k">public</span><span class="o">-</span><span class="k">data</span><span class="p">.</span><span class="n">thelook_ecommerce</span><span class="p">.</span><span class="n">order_items</span><span class="o">`</span><span class="w"> </span><span class="n">oi</span>
+<span class="w">  </span><span class="k">ON</span><span class="w"> </span><span class="n">o</span><span class="p">.</span><span class="n">order_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">oi</span><span class="p">.</span><span class="n">order_id</span>
+<span class="k">WHERE</span><span class="w"> </span><span class="n">o</span><span class="p">.</span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'Complete'</span>
+<span class="k">LIMIT</span><span class="w"> </span><span class="mi">100</span><span class="p">;</span>
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Note the bytes scanned. You are now scanning columns from two tables.</p>
+</div>
+<hr>
+<h2 id="part-3-estimating-cost-before-you-run">Part 3: Estimating Cost Before You Run</h2>
+<p>A <strong>dry run</strong> tells BigQuery to estimate bytes without actually executing the query.</p>
+<p>This is essential before running expensive queries on large tables.</p>
+<h3 id="method-1-the-query-editor-validator">Method 1: The query editor validator</h3>
+<p>Every time you type a query, the editor automatically does a dry run. Look at the <strong>bottom</strong> of the editor - it shows the estimated bytes processed with a green tick (valid) or red cross (error).</p>
+<h3 id="method-2-using-the-command-line-bq-cli">Method 2: Using the command line (bq CLI)</h3>
+<p>You won't use this today, but it's useful to know:</p>
+<div class="highlight"><pre><span></span><code>bq<span class="w"> </span>query<span class="w"> </span>--dry_run<span class="w"> </span>--use_legacy_sql<span class="o">=</span><span class="nb">false</span><span class="w"> </span><span class="se">\</span>
+<span class="s1">'SELECT * FROM `bigquery-public-data.thelook_ecommerce.orders`'</span>
+</code></pre></div>
+<div class="admonition info">
+<p>Query successfully validated. Assuming the tables are not modified, running this query will process 6758464 bytes of data."</p>
+</div>
+<h3 id="calculating-cost">Calculating cost</h3>
+<p>BigQuery's on-demand pricing is about <strong>$6.25 per TiB</strong> scanned (the first 1 TiB per month is free). A TiB is 1,099,511,627,776 bytes.</p>
+<p>Use this formula:</p>
+<div class="highlight"><pre><span></span><code>Cost = (bytes scanned / 1,099,511,627,776) × $6.25
+</code></pre></div>
+<p><strong>Exercise:</strong> Fill in this table for your queries above:</p>
 <table>
 <thead>
 <tr>
-<th>What</th>
-<th>Format</th>
-<th>Notes</th>
+<th>Query</th>
+<th>Bytes Scanned</th>
+<th>Estimated Cost</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Day overview + objectives</td>
-<td>1 slide or whiteboard</td>
-<td>Can be simple</td>
+<td>Query 1 (SELECT 4 cols)</td>
+<td></td>
+<td></td>
 </tr>
 <tr>
-<td>Columnar storage concept</td>
-<td>Whiteboard diagram</td>
-<td>Rows vs columns, why SELECT * is expensive</td>
+<td>Query 2 (SELECT *)</td>
+<td></td>
+<td></td>
 </tr>
 <tr>
-<td>Partitioning analogy</td>
-<td>Whiteboard</td>
-<td>The library floors/bookshelves analogy from the trainer notes</td>
+<td>Query 3 (Aggregation)</td>
+<td></td>
+<td></td>
 </tr>
 <tr>
-<td>Reporting layer architecture</td>
-<td>Whiteboard</td>
-<td>The raw → warehouse → reporting diagram from Lab 3 Part 6</td>
-</tr>
-<tr>
-<td>BQML workflow</td>
-<td>1 slide or verbal</td>
-<td>Traditional ML pipeline vs BQML - before/after comparison</td>
+<td>Query 4 (JOIN)</td>
+<td></td>
+<td></td>
 </tr>
 </tbody>
 </table>
-<p><strong>So realistically: 1–2 slides maximum, rest is whiteboard + verbal intro.</strong></p>
 <hr>
-<h2 id="where-you-add-the-most-value">Where You Add the Most Value</h2>
-<p>The debriefs are where you add most of the value - the labs give learners the answers but you pull out the "why it matters in the real world" thread. See trainer-notes.md for talking points for each debrief.</p><div id="quiz-progress-sidebar" aria-label="Quiz Progress" style="display: none;">
+<h2 id="part-4-querying-your-metadata">Part 4: Querying Your Metadata</h2>
+<p>Just like <code>sys.tables</code> in SQL Server, BigQuery has <code>INFORMATION_SCHEMA</code> - a set of views that describe your datasets, tables, and columns.</p>
+<h3 id="list-all-tables-in-your-warehouse">List all tables in your warehouse</h3>
+<p>Change <code>yourname</code> to your name:</p>
+<div class="highlight"><pre><span></span><code><span class="k">SELECT</span>
+<span class="w">  </span><span class="k">table_name</span><span class="p">,</span>
+<span class="w">  </span><span class="n">creation_time</span>
+<span class="k">FROM</span><span class="w"> </span><span class="o">`</span><span class="n">yourname_dw</span><span class="p">.</span><span class="n">INFORMATION_SCHEMA</span><span class="p">.</span><span class="n">TABLES</span><span class="o">`</span><span class="p">;</span>
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">You should see the seven tables you loaded from Notebook 3.</p>
+</div>
+<h3 id="list-all-columns-in-a-table-from-thelook_ecommerce">List all columns in a table from <code>thelook_ecommerce</code></h3>
+<div class="highlight"><pre><span></span><code><span class="k">SELECT</span>
+<span class="w">  </span><span class="k">table_name</span><span class="p">,</span>
+<span class="w">  </span><span class="k">column_name</span><span class="p">,</span>
+<span class="w">  </span><span class="n">data_type</span><span class="p">,</span>
+<span class="w">  </span><span class="n">is_nullable</span>
+<span class="k">FROM</span><span class="w"> </span><span class="o">`</span><span class="n">bigquery</span><span class="o">-</span><span class="k">public</span><span class="o">-</span><span class="k">data</span><span class="p">.</span><span class="n">thelook_ecommerce</span><span class="o">`</span><span class="p">.</span><span class="n">INFORMATION_SCHEMA</span><span class="p">.</span><span class="n">COLUMNS</span>
+<span class="k">WHERE</span><span class="w"> </span><span class="k">table_name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'order_items'</span>
+<span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">ordinal_position</span><span class="p">;</span>
+</code></pre></div>
+<h3 id="see-recent-query-history">See recent query history</h3>
+<div class="highlight"><pre><span></span><code><span class="k">SELECT</span>
+<span class="w">  </span><span class="n">job_id</span><span class="p">,</span>
+<span class="w">  </span><span class="n">query</span><span class="p">,</span>
+<span class="w">  </span><span class="n">total_bytes_processed</span><span class="p">,</span>
+<span class="w">  </span><span class="n">total_slot_ms</span><span class="p">,</span>
+<span class="w">  </span><span class="n">creation_time</span>
+<span class="k">FROM</span><span class="w"> </span><span class="o">`</span><span class="n">region</span><span class="o">-</span><span class="n">us</span><span class="o">`</span><span class="p">.</span><span class="n">INFORMATION_SCHEMA</span><span class="p">.</span><span class="n">JOBS_BY_USER</span>
+<span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">creation_time</span><span class="w"> </span><span class="k">DESC</span>
+<span class="k">LIMIT</span><span class="w"> </span><span class="mi">20</span><span class="p">;</span>
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">This shows all queries you have run today, including bytes processed. Useful for auditing your own cost!</p>
+</div>
+<hr>
+<h2 id="part-5-saving-a-query">Part 5: Saving a Query</h2>
+<p>BigQuery lets you save queries for reuse - like stored procedures but simpler.</p>
+<ol>
+<li>Write any query you want to keep</li>
+<li>Click <strong>Save</strong> → <strong>Save query</strong></li>
+<li>Give it a name (e.g. <code>orders_by_status</code>)</li>
+<li>It will appear under <strong>My queries</strong> in the left panel</li>
+</ol>
+<hr>
+<h2 id="summary">Summary</h2>
+<table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>Key Point</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Columnar storage</td>
+<td>BigQuery scans columns, not rows - SELECT * is expensive</td>
+</tr>
+<tr>
+<td>LIMIT</td>
+<td>Does not reduce bytes scanned</td>
+</tr>
+<tr>
+<td>Dry run</td>
+<td>Always check cost before running on large tables</td>
+</tr>
+<tr>
+<td>INFORMATION_SCHEMA</td>
+<td>Use it to explore metadata and query history</td>
+</tr>
+<tr>
+<td>Your own dataset</td>
+<td><code>yourname_dw</code> is yours - nobody else writes to it</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="stretch-tasks">Stretch Tasks</h2>
+<p>If you finish early, try these:</p>
+<ol>
+<li>
+<p><strong>Find the most expensive category:</strong> Query <code>order_items</code> joined to <code>products</code> - what product category has the highest total <code>sale_price</code>?</p>
+</li>
+<li>
+<p><strong>Window function preview:</strong> Add a running total of <code>sale_price</code> per user using <code>SUM() OVER (PARTITION BY user_id ORDER BY created_at)</code>. How does the bytes scanned compare to a plain <code>SUM()</code>?</p>
+</li>
+<li>
+<p><strong>Explore another table:</strong> Look at the <code>users</code> table. What countries are represented? What is the age distribution?</p>
+</li>
+<li>
+<p><strong>Cost challenge:</strong> Can you rewrite Query 2 (<code>SELECT *</code>) to scan less than half the bytes, while still returning useful information about each order?</p>
+</li>
+</ol>
+<hr>
+<p><em>Next up - Lab 2: Partitioning &amp; Clustering (tomorrow)</em></p><div id="quiz-progress-sidebar" aria-label="Quiz Progress" style="display: none;">
   <!-- mkdocs-quiz progress sidebar (desktop) -->
   <label class="md-nav__title">
     <span class="md-nav__icon md-icon"></span>
