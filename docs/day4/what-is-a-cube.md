@@ -28,10 +28,31 @@ The 16 numbers in the middle are the cube. They came from 9,994 order lines. Fro
 
 You never have to go back to the order lines.
 
-!!! note "Why is it called a cube?"
-    Two dimensions make a flat table. Add a third, such as category, and you can picture a stack of these tables: a cube. With four or more you can't draw it, but the idea is the same.
+---
 
-In BigQuery a cube is nothing special: it's a `GROUP BY` query, saved as a view. Each row is one combination, such as "West, 2017".
+## Why Is It Called a Cube?
+
+Two dimensions make a flat table. Add a third, **category**, and the totals stack up into a cube:
+
+![The warehouse is summarised into a cube of 48 totals, which feeds three reports](what-is-a-cube.svg)
+
+- **Each block is one total.** The dark block is Technology sales in the West in 2017: 95,959
+- **The front face is West.** Its 12 blocks add up to 725,458, the West total in the table above. The other regions sit behind it
+- **To get a report, add up blocks.** Sales for 2017 is the whole bottom layer
+
+It's only a picture. In BigQuery a cube is a `GROUP BY` query, saved as a view, and **each block is one row**:
+
+```sql
+SELECT Region,
+       EXTRACT(YEAR FROM Order_Date) AS Year,
+       Category,
+       ROUND(SUM(Sales), 2) AS Total_Sales
+FROM `yourname_dw.SuperstoreStaging`
+GROUP BY Region, Year, Category
+ORDER BY Region, Year, Category;
+```
+
+This returns 48 rows: 4 regions x 4 years x 3 categories. With four or more dimensions you can't draw the cube, but the `GROUP BY` works the same way.
 
 ---
 

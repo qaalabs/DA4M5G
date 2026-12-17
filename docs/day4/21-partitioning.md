@@ -73,7 +73,7 @@ FROM `bigquery-public-data.thelook_ecommerce.order_items`;
 
 Once created, click the table in the left panel and check the **Details** tab:
 
-- How many rows?
+- How many rows? Look for **Number of rows** under **Storage info**
 - How many MB/GB?
 
 Now run this query and note the bytes scanned:
@@ -144,6 +144,10 @@ Now comment out the `WHERE` line in Query B and run it again:
     - A partitioned table works like any other table. You only save when you filter on the partition column
 
 ### Fill in the comparison table:
+
+!!! tip "Where to find the numbers"
+    - **Rows Returned:** at the bottom right of the **Results** tab, e.g. `1 - 50 of 243`. These are rows, not pages: the last number is your row count
+    - **Bytes Scanned:** in the **Job information** tab, as **Bytes processed**
 
 | Query   | Table                                  | Bytes Scanned | Rows Returned |
 |---------|----------------------------------------|---------------|---------------|

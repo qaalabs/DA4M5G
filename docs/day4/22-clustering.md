@@ -11,7 +11,9 @@ By the end of this part of the lab you will be able to:
 - Compare query cost before and after optimisation
 
 !!! info "Definition: Partition Pruning"
-    When you filter on the partition column, BigQuery skips ("prunes") the partitions that can't match and reads only the ones that can. Fewer partitions read means fewer bytes scanned, and a cheaper query.
+    When you filter on the partition column, BigQuery skips ("prunes") the partitions that can't match and reads only the ones that can.
+
+    - Fewer partitions read means fewer bytes scanned, and a cheaper query.
 
     You've already seen it: in Lab 2.1, Query B read one day's partition instead of the whole table.
 
@@ -92,9 +94,13 @@ WHERE DATE(created_at) BETWEEN '2023-01-01' AND '2023-06-30'
   AND status = 'Complete';
 ```
 
-!!! note ""
-    - The clustered table (Query F) should scan noticeably less data
-    - This is because BigQuery skips blocks where `status` is not `'Complete'`
+??? question "Did clustering make a difference?"
+    - Probably not: expect Query E and Query F to scan about the same
+    - BigQuery stores data in **blocks**, and clustering saves money by skipping whole blocks. Here each day's partition is only a few KB, so it fits in a single block and there is nothing to skip
+    - Clustering starts to pay off when a table or partition is bigger than about **64 MB**. On a table with millions of rows a day, Query F would skip the blocks that don't contain `'Complete'`
+
+!!! info "Check the bytes after you run, not before"
+    The estimate shown before you run doesn't include savings from clustering. Use **Bytes processed** in the **Job information** tab.
 
 ### Extended comparison table:
 
@@ -199,7 +205,7 @@ WHERE DATE(created_at) >= '2023-01-01'
 
 2. **Require partition filter:** Add `OPTIONS (require_partition_filter = TRUE)` to your table creation. What happens when you try to query without a date filter? Why would you enforce this in production?
 
-3. **Cost calculation:** Using the bytes from your comparison table, calculate how much money you would save per month if you ran Query E vs Query F 10,000 times a day (at $6.25/TiB).
+3. **Cost calculation:** Using the bytes from your comparison table, calculate how much money you would save per month if you ran Query B instead of Query A 10,000 times a day (at $6.25/TiB).
 
 4. **Window functions:** On `order_items_clustered`, calculate a 7-day rolling average of `sale_price` per `product_id` using `AVG(sale_price) OVER (PARTITION BY product_id ORDER BY UNIX_DATE(DATE(created_at)) RANGE BETWEEN 6 PRECEDING AND CURRENT ROW)`. Why `RANGE` and not `ROWS`? `ROWS` would average the last 7 sales, not the last 7 days.
 
