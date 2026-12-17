@@ -8,10 +8,10 @@
         <link rel="canonical" href="https://qaalabs.github.io/DA4M5G/day4/what-is-a-cube/">
       
       
-        <link rel="prev" href="../32-cube1/">
+        <link rel="prev" href="../22-clustering/">
       
       
-        <link rel="next" href="../33-cube2/">
+        <link rel="next" href="../31-cube0/">
       
       
         
@@ -22,7 +22,7 @@
     
     
       
-        <title>Lab 3 - Save Cube1 and check it against staging - Module 5 - Data Warehouses with Google Cloud</title>
+        <title>A reporting layer - cubes on your warehouse - Module 5 - Data Warehouses with Google Cloud</title>
       
     
     
@@ -109,7 +109,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Lab 3 - Save Cube1 and check it against staging
+              A reporting layer - cubes on your warehouse
             
           </span>
         </div>
@@ -473,6 +473,114 @@
                 
   
   
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    A reporting layer - cubes on your warehouse
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    A reporting layer - cubes on your warehouse
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#a-small-example" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A Small Example
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#why-is-it-called-a-cube" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why Is It Called a Cube?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#in-short" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        In Short
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
   
   
     <li class="md-nav__item">
@@ -529,37 +637,10 @@
                 
   
   
-    
   
   
-  
-    <li class="md-nav__item md-nav__item--active">
-      
-      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
-      
-      
-        
-      
-      
-        <label class="md-nav__link md-nav__link--active" for="__toc">
-          
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Lab 3 - Save Cube1 and check it against staging
-  
-
-    
-  </span>
-  
-  
-
-          <span class="md-nav__icon md-icon"></span>
-        </label>
-      
-      <a href="./" class="md-nav__link md-nav__link--active">
+    <li class="md-nav__item">
+      <a href="../32a-use-cube1/" class="md-nav__link">
         
   
   
@@ -575,70 +656,6 @@
   
 
       </a>
-      
-        
-
-<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
-  
-  
-  
-    
-  
-  
-    <label class="md-nav__title" for="__toc">
-      <span class="md-nav__icon md-icon"></span>
-      Table of contents
-    </label>
-    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
-      
-        <li class="md-nav__item">
-  <a href="#a-small-example" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        A Small Example
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#why-is-it-called-a-cube" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Why Is It Called a Cube?
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#try-it-on-cube1" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Try It on Cube1
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#in-short" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        In Short
-      
-    </span>
-  </a>
-  
-</li>
-      
-    </ul>
-  
-</nav>
-      
     </li>
   
 
@@ -978,29 +995,6 @@
 <span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">Region</span><span class="p">,</span><span class="w"> </span><span class="k">Year</span><span class="p">,</span><span class="w"> </span><span class="n">Category</span><span class="p">;</span>
 </code></pre></div>
 <p>This returns 48 rows: 4 regions x 4 years x 3 categories. With four or more dimensions you can't draw the cube, but the <code>GROUP BY</code> works the same way.</p>
-<hr>
-<h2 id="try-it-on-cube1">Try It on Cube1</h2>
-<p>Cube1 has more dimensions: customer, region, state, city, year and quarter. To get a simpler report, pick the dimension you want and add up the rest.</p>
-<p>Replace <code>yourname_dw</code> with your own dataset name.</p>
-<p><strong>Sales by year</strong> - 4 rows:</p>
-<div class="highlight"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="k">Year</span><span class="p">,</span>
-<span class="w">       </span><span class="n">ROUND</span><span class="p">(</span><span class="k">SUM</span><span class="p">(</span><span class="n">Total_Sales</span><span class="p">),</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">Total_Sales</span>
-<span class="k">FROM</span><span class="w"> </span><span class="o">`</span><span class="n">yourname_dw</span><span class="p">.</span><span class="n">Cube1</span><span class="o">`</span>
-<span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="k">Year</span>
-<span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="k">Year</span><span class="p">;</span>
-</code></pre></div>
-<p><strong>Sales by state</strong> - the same cube, a different question, 49 rows:</p>
-<div class="highlight"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="k">State</span><span class="p">,</span>
-<span class="w">       </span><span class="n">ROUND</span><span class="p">(</span><span class="k">SUM</span><span class="p">(</span><span class="n">Total_Sales</span><span class="p">),</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">Total_Sales</span>
-<span class="k">FROM</span><span class="w"> </span><span class="o">`</span><span class="n">yourname_dw</span><span class="p">.</span><span class="n">Cube1</span><span class="o">`</span>
-<span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="k">State</span>
-<span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">Total_Sales</span><span class="w"> </span><span class="k">DESC</span><span class="p">;</span>
-</code></pre></div>
-<p>No joins, and no fact table. The cube has already done that work.</p>
-<details class="question">
-<summary>Can Cube1 tell you sales by product category?</summary>
-<p>No. Category isn't one of its dimensions, so that detail has gone. You need a different cube that includes it, and that's what Cube2 is for.</p>
-</details>
 <hr>
 <h2 id="in-short">In Short</h2>
 <table>
