@@ -13,12 +13,14 @@ nav:
     - "Lab 2 - Parts 3-4: pruning and clustering": day4/22-clustering.md
     - "Lab 3 - Part 1: DateSales, Cube0, SELECT A vs SELECT B": day4/31-cube0.md
     - "Lab 3 - Task 1: Cube1": day4/32-cube1.md
+    - "Lab 3 - Save Cube1 and check it against staging": day4/what-is-a-cube.md
     - "Lab 3 - Task 2: Cube2": day4/33-cube2.md
     - "Lab 3 - Task 3: Cube3 from Cube2": day4/34-cube3.md
     - "Lab 3 - Part 5: materialized views": day4/35-materialized-views.md
     - "Lab 4 - Parts 1-3: prepare the data and train the model": day4/41-training.md
     - "Lab 4 - Part 4: accuracy, precision or recall?": day4/42-evaluate.md
     - "Lab 4 - Parts 5-6: weights and predictions": day4/43-predictions.md
+    - "🎁 Wrap": day4/day4-in-plain-english.md
 
 # Theme
 theme:

@@ -17,7 +17,7 @@
 - [ ] **Demo**: [Lab 3 - Part 1: DateSales, Cube0, SELECT A vs SELECT B](../day4/31-cube0.md)
 - [ ] **Practice**: [Lab 3 - Task 1: Cube1](../day4/32-cube1.md)
 - [ ] **Report-Back**: Lab 3 - 4,904 or 4,983?
-- [ ] **Activity**: Lab 3 - Save Cube1 and check it against staging
+- [ ] **Activity**: [Lab 3 - Save Cube1 and check it against staging](../day4/what-is-a-cube.md)
 
 ## 🥪🥤 Lunch break
 
@@ -33,7 +33,7 @@
 
 ## Session 4
 
-- [ ] Lab 4 - BigQuery ML
+- [ ] **Slides**: BigQuery ML - predicting with SQL
 - [ ] **Practice**: [Lab 4 - Parts 1-3: prepare the data and train the model](../day4/41-training.md)
 - [ ] **Report-Back**: [Lab 4 - Part 4: accuracy, precision or recall?](../day4/42-evaluate.md)
 - [ ] **Practice**: [Lab 4 - Parts 5-6: weights and predictions](../day4/43-predictions.md)

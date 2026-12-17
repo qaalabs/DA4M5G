@@ -119,7 +119,7 @@
 - `11:20` **Demo**: [Lab 3 - Part 1: DateSales, Cube0, SELECT A vs SELECT B](day4/31-cube0.md) (20 mins)
 - `11:40` **Practice**: [Lab 3 - Task 1: Cube1](day4/32-cube1.md) (20 mins)
 - `12:00` **Report-Back**: Lab 3 - 4,904 or 4,983? (10 mins)
-- `12:10` **Activity**: Lab 3 - Save Cube1 and check it against staging (10 mins)
+- `12:10` **Activity**: [Lab 3 - Save Cube1 and check it against staging](day4/what-is-a-cube.md) (10 mins)
 
 ### Session 3
 
@@ -131,7 +131,7 @@
 
 ### Session 4
 
-- `14:50` Lab 4 - BigQuery ML (10 mins)
+- `14:50` **Slides**: BigQuery ML - predicting with SQL (10 mins)
 - `15:00` **Practice**: [Lab 4 - Parts 1-3: prepare the data and train the model](day4/41-training.md) (20 mins)
 - `15:20` **Report-Back**: [Lab 4 - Part 4: accuracy, precision or recall?](day4/42-evaluate.md) (10 mins)
 - `15:30` **Practice**: [Lab 4 - Parts 5-6: weights and predictions](day4/43-predictions.md) (10 mins)
