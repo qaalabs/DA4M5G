@@ -1,14 +1,14 @@
-# Lab 3.4: Cube3
+# Cube3
 
-You need Cube2 from **Lab 3.3** - Cube3 is built from it.
+You need **Cube2** - Cube3 is built from it.
 
 In every query, replace `yourname_dw` with your own dataset name.
 
 ---
 
-## Part 4: Cube3 - Built From Another Cube
+## Built From Another Cube
 
-!!! tip "TASK 3"
+!!! tip "YOUR TASK"
     Write a query that returns total quantity and total sales, summarised by **product category and year**. You should get **12** rows (3 categories x 4 years).
 
     a) From the **warehouse**

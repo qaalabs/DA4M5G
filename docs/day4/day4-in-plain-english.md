@@ -12,7 +12,7 @@ Everything from today on one page. Keep it.
 
 ---
 
-## Lab 2: Read Less Data
+## Partitioning: Read Less Data
 
 **The idea:** a partitioned table is split up by date, like a filing cabinet with one drawer per day. Ask for one day and BigQuery opens one drawer.
 
@@ -36,7 +36,7 @@ Same answer, thousands of times less data.
 
 ---
 
-## Lab 3: Add Up Once, Reuse Many Times
+## Cubes: Add Up Once, Reuse Many Times
 
 **The idea:** a **cube** is a summary with the totals already worked out, such as sales by region and year. You save it once, and every report reads it.
 
@@ -56,22 +56,24 @@ The daily revenue report read **2.76 MB** from the table, but only **66.91 KB** 
 
 ---
 
-## Lab 4: Check Before You Trust
+## BigQuery ML: Predict Before It Happens
 
-**The idea:** a report tells you what **has** happened. A model predicts what **might** happen. You built one with SQL: which items will be returned?
+**The idea:** a report tells you what **has** happened. A model predicts what **might** happen. You built one with SQL, on your own warehouse: will this order line lose money?
 
-**What happened:** the model was no better than tossing a coin, because the practice data is made up and has no real pattern in it.
+**What happened:** the model learned from 2014 to 2016, then predicted 2017, a year it had never seen.
 
-| | Right overall | Returns found |
+| On 2017 orders | Right overall | Loss-making lines found |
 |---|---|---|
-| Always guess "not returned" | 80% | None |
-| Your model | 51% | About half |
+| Always guess "no loss" | 81% | None |
+| Your model | About 93% | More than 9 in 10 |
 
-**The lesson:** "80% accurate" sounds good, and it was useless. When someone shows you a model, ask:
+**What it learned:** big discounts lose money. You can ask it "what if we offered 20% off?" before you agree the sale.
+
+**When someone shows you a model, ask:**
 
 1. What would you get by always guessing the same answer?
 2. How many of the things we care about did it find?
-3. How many of its warnings were false alarms?
+3. Was it tested on data it had never seen?
 
 You don't need to build models to ask those questions.
 
@@ -79,6 +81,6 @@ You don't need to build models to ask those questions.
 
 ## Tomorrow
 
-You test your own warehouse and cubes, then build a report on them in Looker Studio.
+You test your own warehouse and cubes, then build a report on them in Data Studio.
 
 **Don't delete** `Cube1`, `Cube2`, `Cube3` or anything else in your `_dw` dataset.

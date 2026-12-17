@@ -5,6 +5,6 @@
   - Tuesday: the Superstore warehouse by hand in SQL Server - the one we keep all week
   - Wednesday: the same warehouse rebuilt in Google Colab with pandas, loaded into BigQuery
   - Thursday: BigQuery - cost, partitioning, a reporting layer on your warehouse, BigQuery ML
-  - Friday: test the warehouse against the source, then report on it in Looker Studio
+  - Friday: test the warehouse against the source, then report on it in Data Studio
 - Why start in SQL Server when this is the Google module: the design is the same on every platform. Learn it where every step is visible, then move it
 - The theory (lakes vs warehouses, Inmon/Kimball, star/snowflake, keys, testing types) is in the Discover stage. We use it here rather than re-teach it

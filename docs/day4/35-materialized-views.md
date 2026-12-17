@@ -1,10 +1,10 @@
-# Lab 3.5: Materialized Views
+# Materialized Views
 
-This part uses `order_items_baseline` from **Lab 2.1**, in your own `_bq` dataset. In every query, replace `yourname_bq` with your dataset name.
+This part uses `order_items_baseline` from **Partitioning**, in your own `_bq` dataset. In every query, replace `yourname_bq` with your dataset name.
 
 ---
 
-## Part 5: Materialized Views
+## View or Materialized View?
 
 A view stores no data: every time someone queries `Cube2`, BigQuery runs the joins and the `GROUP BY` again. On a small warehouse that doesn't matter. On a big one, a popular dashboard could run the same expensive query thousands of times a day.
 
@@ -17,7 +17,7 @@ A **materialized view** stores the result. Queries read the stored summary, and 
 | Cost when queried  | Scans the underlying tables   | Scans the stored result (much less)                 |
 | Supports all SQL?  | Yes                           | No - only some joins and aggregate functions        |
 
-To see the difference you need a big table, so this part goes back to `order_items_baseline` from Lab 2, in your `yourname_bq` dataset.
+To see the difference you need a big table, so this part goes back to `order_items_baseline` from this morning, in your `yourname_bq` dataset.
 
 First, **before you create the materialized view**, run the daily revenue query against the table. Note the **Bytes processed** on the **Job information** tab (not Bytes billed, which is at least 10 MB for any query that reads a table):
 
@@ -101,4 +101,4 @@ FROM `yourname_bq`.INFORMATION_SCHEMA.MATERIALIZED_VIEWS;
 
 ---
 
-*Next up - Lab 4: BigQuery ML*
+*Next up - BigQuery ML*

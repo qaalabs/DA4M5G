@@ -1,4 +1,4 @@
-## Lab 3 - Part 1: DateSales, Cube0, SELECT A vs SELECT B
+## Cube0 - DateSales, Cube0, SELECT A vs SELECT B
 
 - Demo each step, then learners run it straight after you: query, DateSales view, Cube0 (1,237 rows)
 - Point out the view icon in the Explorer: it stores the query, not the data

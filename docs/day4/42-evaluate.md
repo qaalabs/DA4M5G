@@ -1,87 +1,71 @@
-# Lab 4.2: Evaluate the Model
+# BigQuery ML - Part B: Evaluate the Model
 
 !!! abstract "S10: Apply statistical methodologies to data analysis tasks."
 
-You need `model_returns` from **Lab 4.1** - training must have finished. In every query, replace `yourname_bq` with your own dataset name.
+You need `model_loss` from **Part A** - training must have finished. In every query, replace `yourname_dw` with your own dataset name.
 
 ---
 
-## Part 4: Evaluate the Model
+## How Good Is It?
 
-Once training completes, evaluate how well the model performs on the held-back test data:
+The model learned from 2014 to 2016. Now test it on **2017**, which it has never seen:
 
 ```sql
 SELECT *
-FROM ML.EVALUATE(MODEL `yourname_bq.model_returns`);
+FROM ML.EVALUATE(
+  MODEL `yourname_dw.model_loss`,
+  (SELECT * FROM `yourname_dw.LossModelData` WHERE OrderYear = 2017)
+);
 ```
-
-You will see several metrics. Here is how to read them:
-
-| Metric        | What it means                                                  | Good value          |
-|---------------|----------------------------------------------------------------|---------------------|
-| **Precision** | Of all items predicted as returned, how many actually were?    | Higher is better    |
-| **Recall**    | Of all items that were returned, how many did the model catch? | Higher is better    |
-| **F1 Score**  | Balance between precision and recall                           | Closer to 1.0       |
-| **ROC AUC**   | Overall ability to distinguish returned vs not returned        | > 0.7 is reasonable |
-| **Log Loss**  | How confident the model is in its wrong predictions            | Lower is better     |
-
-!!! info "For a returns prediction model, **recall** matters more than precision."
-    - The business would rather flag a few extra orders for review (false positives) than miss actual returns (false negatives).
-    - This trade-off is a business decision, not a technical one.
 
 ### What you should see
 
 Your numbers should be close to these:
 
-| precision | recall | accuracy | f1_score | log_loss | roc_auc |
-|---|---|---|---|---|---|
-| 0.20 | 0.49 | 0.51 | 0.28 | 0.69 | 0.50 |
+| precision | recall | accuracy | f1_score | roc_auc |
+|---|---|---|---|---|
+| about 0.75 | over 0.90 | about 0.93 | about 0.83 | about 0.98 |
+
+### How to read them
+
+| Metric        | What it means                                                     |
+|---------------|-------------------------------------------------------------------|
+| **Precision** | Of the lines it flagged as a loss, how many really were?          |
+| **Recall**    | Of the lines that really lost money, how many did it find?        |
+| **Accuracy**  | How often was it right overall?                                   |
+| **F1 score**  | One score that balances precision and recall. 1.0 is perfect      |
+| **ROC AUC**   | How well it tells the two groups apart. 0.5 is guessing, 1.0 is perfect |
+
+`log_loss` is there too: lower is better, and it's mainly used to compare two models.
 
 ### What that means
 
-Imagine 100 items. 20 of them were returned.
+In 2017 there were 3,312 order lines, and 620 of them lost money.
 
-- The model flags about **49** items as "will be returned"
-- Only about **10** of those 49 really were: that is the **precision**, 0.20
-- It found 10 of the 20 returns and missed the other 10: that is the **recall**, 0.49
-- Counting both kinds of right answer, it got about 51 of the 100 right: that is the **accuracy**, 0.51
+- The model flags about **740** lines as "will lose money"
+- About **570** of those really did: that is the **precision**, about 3 in every 4
+- So it found about 570 of the 620 loss-making lines: that is the **recall**, more than 9 in every 10
 
-### Is it any good?
+### Is it better than guessing?
 
-**No. It is no better than tossing a coin.**
+Always compare a model with the simplest guess you could make:
 
-- 20% of all items are returned. If you flagged items at random, 20% of them would be returns too. The model does no better than that
-- A ROC AUC of 0.50 says the same thing: 0.5 is guessing, 1.0 is perfect
-
-**Why?** `thelook_ecommerce` is made-up data. Price, category and age don't really affect who returns what, so there is no pattern to find. You did nothing wrong.
-
-### Would always guessing "not returned" be better?
-
-| | Accuracy | Returns found |
+| On 2017 orders | Accuracy | Loss-making lines found |
 |---|---|---|
-| Always guess "not returned" | **80%** | **None** |
-| Your model | 51% | About half |
-
-The 80% looks better, but it never finds a single return, which was the whole job.
+| Always guess "no loss" | 81% | None |
+| Your model | **about 93%** | **More than 9 in 10** |
 
 !!! success "The point"
-    - **Never trust accuracy on its own.** Ask what you would get by always guessing the same answer
-    - **Finding out that a model isn't good enough is a useful result.** It stops the business acting on bad predictions
+    - The model learned from three years of orders, and the pattern still held in the fourth
+    - Don't judge a model on accuracy alone: 81% sounds good, but that guess never finds a single loss
 
-### Training progress
-
-You can also look at the training progress:
-
-```sql
-SELECT *
-FROM ML.TRAINING_INFO(MODEL `yourname_bq.model_returns`)
-ORDER BY iteration;
-```
-
-!!! note "Watch how the loss decreases over iterations - this is the model learning."
+!!! info "Precision or recall: which matters more?"
+    - A **false alarm** costs someone a minute to check a sale that was fine
+    - A **missed loss** costs real money
+    - So here recall matters more. That is a business decision, not a technical one
 
 ---
 
 ## Stop here
 
-Post your **recall** in the chat. Next: **Lab 4.3: Weights and Predictions**.
+Post your **recall** in the chat. Next: **Part C: Weights and Predictions**.

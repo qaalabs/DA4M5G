@@ -1,14 +1,14 @@
-# Lab 3.2: Cube1
+# Cube1 - Part A: Write the Query
 
-You need your warehouse in `yourname_dw` and Cube0 from **Lab 3.1**. Use Cube0 as your pattern.
+You need your warehouse in `yourname_dw` and **Cube0**. Use Cube0 as your pattern.
 
 In every query, replace `yourname_dw` with your own dataset name.
 
 ---
 
-## Part 2: Cube1 - Customers, Locations and Quarters
+## Customers, Locations and Quarters
 
-!!! tip "TASK 1"
+!!! tip "YOUR TASK"
     Write a query that returns total quantity and total sales, summarised by **customer name, region, state, city and quarter**.
 
     a) From the **warehouse** (the fact table joined to the dimensions you need). Save it as `Cube1`

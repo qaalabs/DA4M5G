@@ -1,4 +1,4 @@
-# Lab 5: Testing - Model Solution (trainer)
+# Testing - Model Solution (trainer)
 
 Based on DA4M5 Activity 5 Step 3, rewritten for BigQuery and for the warehouse built on Wednesday. Every expected result below was checked against the same build of `Superstore.csv`.
 

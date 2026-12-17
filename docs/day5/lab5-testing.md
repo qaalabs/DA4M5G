@@ -1,4 +1,4 @@
-# Lab 5: Test Your Warehouse
+# Test Your Warehouse
 
 ## Learning Objectives
 
@@ -32,7 +32,7 @@ Entity and column level are mostly paperwork. Record and value level can be writ
 
 ## Setup
 
-You will test **your own** warehouse in `yourname_dw`: the seven tables from Wednesday and the cubes from Thursday's Lab 3.
+You will test **your own** warehouse in `yourname_dw`: the seven tables from Wednesday and Thursday's cubes.
 
 1. Open the BigQuery console: https://console.cloud.google.com/bigquery
 2. Check `yourname_dw` contains the seven tables and the views `Cube1`, `Cube2` and `Cube3`
@@ -40,7 +40,7 @@ You will test **your own** warehouse in `yourname_dw`: the seven tables from Wed
 In every query, replace `yourname_dw` with your own dataset name.
 
 !!! warning "Missing cubes?"
-    If `Cube1`, `Cube2` or `Cube3` is missing, open Lab 3 and run its solutions for Parts 2-4.
+    If `Cube1`, `Cube2` or `Cube3` is missing, open Thursday's Cube1, Cube2 and Cube3 pages and run the solutions.
 
 ---
 

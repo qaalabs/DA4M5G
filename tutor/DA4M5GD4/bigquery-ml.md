@@ -1,6 +1,5 @@
 ## BigQuery ML - predicting with SQL
 
-- Slides: report vs prediction; the usual way; three words; three steps; is 80% any good; a model can be weak
-- A taster: train and use a model without leaving SQL
-- Same dataset as Lab 2: their own `yourname_bq`
-- Training takes 2-4 minutes - warn them now
+- Slides: report vs prediction; the usual way; three words; three steps; is 81% any good; what makes a good model
+- The question: will this order line lose money? They use their own warehouse, `yourname_dw`
+- Training can take a few minutes - warn them now

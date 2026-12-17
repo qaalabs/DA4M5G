@@ -27,7 +27,7 @@ Without being able to see screens, you need to create moments where learners rep
 - Anyone who hasn't responded after 30 seconds is likely stuck - address them by name
 
 **Checkpoint 2** (~30 mins in): A question that requires a real answer:
-- *"Who has finished Part 3? Use the reactions app to raise your hand"*
+- *"Who has finished Cube2? Use the reactions app to raise your hand"*
 - Or ask one person to share their screen and talk through what they got - others can compare
 
 **Use the ticks-crosses app** for quick pulse checks - e.g. "thumbs up if you've successfully created the partitioned table" - gives you a live read on the room without interrupting everyone.
@@ -38,7 +38,7 @@ Without being able to see screens, you need to create moments where learners rep
 
 ### Fast Finishers
 - Point them to stretch tasks explicitly: *"If you're done, scroll to the bottom of the lab - there are stretch tasks designed to push you further"*
-- Ask them to stay on and be available to help peers: *"X, you're ahead - if anyone gets stuck on Part 4 in the next 10 mins, can you be a first point of contact in the chat?"*
+- Ask them to stay on and be available to help peers: *"X, you're ahead - if anyone gets stuck on Cube3 in the next 10 mins, can you be a first point of contact in the chat?"*
 - Keeps them engaged and reduces pressure on you
 
 ### Slower Learners
@@ -49,7 +49,7 @@ Without being able to see screens, you need to create moments where learners rep
 
 ### The Middle Ground (Most Learners)
 - These learners are fine independently - the checkpoints and debrief are what they benefit from most
-- The comparison tables in Lab 2 (fill in your bytes scanned) give everyone a shared concrete goal
+- The comparison tables in Partitioning and Pruning & Clustering (fill in your bytes scanned) give everyone a shared concrete goal
 
 ---
 
@@ -71,7 +71,7 @@ Errors will happen - BigQuery error messages can be cryptic. A few common ones:
 
 | Error | Likely cause | Quick fix |
 |-------|-------------|-----------|
-| `Not found: Dataset` | Wrong dataset name / not created yet | Check spelling of `yourname_bq` (Labs 2, 4) or `yourname_dw` (Lab 3) |
+| `Not found: Dataset` | Wrong dataset name / not created yet | Check spelling of `yourname_bq` (partitioning) or `yourname_dw` (cubes, BigQuery ML) |
 | `Access Denied` | Permissions issue | Check IAM roles are applied to the group |
 | `Unrecognized name` | Typo in column name | Use Preview tab to check exact column names |
 | `Syntax error` | Copy-paste formatting issue (smart quotes, line breaks) | Retype the affected line manually |
@@ -92,10 +92,10 @@ Virtual fatigue is real - keep sessions interactive.
 
 | Session | Watch out for | Approach |
 |---------|--------------|----------|
-| Session 1 (Lab 2) | Awkward silence at the start | Open with yesterday's Lab 1 bytes in the chat, then the partitioning slides |
-| Session 2 (Lab 2 debrief, Lab 3 to Cube1) | Post-break re-engagement | Start with the debrief, then the reporting layer slides. Nobody goes to lunch without Cube1 |
-| Session 3 (Lab 3, Cube2 onwards) | Post-lunch energy dip | Straight into Cube2, then the week-number report-back |
-| Session 4 (Lab 4) | End-of-day fatigue | ML is novel enough to re-engage. Lean into the business story - "you can go from reporting what happened to predicting what might, in SQL" |
+| Session 1 (partitioning) | Awkward silence at the start | Open with yesterday's bytes in the chat, then the partitioning slides |
+| Session 2 (partitioning debrief, then cubes to Cube1) | Post-break re-engagement | Start with the debrief, then the reporting layer slides. Nobody goes to lunch without Cube1 |
+| Session 3 (Cube2 onwards) | Post-lunch energy dip | Straight into Cube2, then the week-number report-back |
+| Session 4 (BigQuery ML) | End-of-day fatigue | ML is novel enough to re-engage. Lean into the business story - "you can go from reporting what happened to predicting what might, in SQL" |
 
 ---
 
@@ -103,9 +103,9 @@ Virtual fatigue is real - keep sessions interactive.
 
 End each lab with 2-3 targeted questions. Name people rather than asking the room:
 
-- **Lab 2:** *"James - if you were designing a table at your employer, what would you partition on and why?"*
-- **Lab 3:** *"Who can tell me one situation where you'd use a materialized view rather than a standard view?"*
-- **Lab 4:** *"Who in the business would actually use the risk tiers table you just created - and what would they do with it?"*
+- **Partitioning:** *"James - if you were designing a table at your employer, what would you partition on and why?"*
+- **Cubes:** *"Who can tell me one situation where you'd use a materialized view rather than a standard view?"*
+- **BigQuery ML:** *"Who in the business would actually use the risk tiers table you just created - and what would they do with it?"*
 
 Get 2-3 people responding per question. Stronger learners will go deeper, others consolidate the basics. Both are valid.
 
@@ -117,8 +117,8 @@ Priority order if a session is running over:
 
 | Lab | Must complete | Can skip |
 |-----|--------------|----------|
-| Lab 2 | Parts 1-4 (partitioned + clustered comparison) | Parts 5-6 (partition or cluster, inventory table) |
-| Lab 3 | Parts 1-4 (Cube0-Cube3 on `yourname_dw` - needed on Friday) | Part 5 (materialized view - demo it instead) |
-| Lab 4 | Parts 1-4 (train + evaluate) | Parts 5-7 (weights, predictions, save table) |
+| Partitioning and clustering | Partitioned + clustered comparison | Partition or cluster, inventory table |
+| Cubes | Cube0-Cube3 on `yourname_dw` (needed on Friday) | Materialized view - demo it instead |
+| BigQuery ML | Parts A-B (train, evaluate) | Part C (weights, predictions, save table) |
 
 Never cut the debrief entirely - even 5 minutes of discussion is worth more than finishing the last stretch task.

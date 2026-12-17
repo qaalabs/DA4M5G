@@ -1,10 +1,10 @@
-# Lab 3.1: A Reporting Layer - Cube0
+# Cube0: Daily Sales
 
 !!! abstract "S14: Collate and interpret qualitative and quantitative data and convert into infographics, reports, tables, dashboards and graphs."
 
 ## Learning Objectives
 
-By the end of Lab 3 (pages 3.1 to 3.5) you will be able to:
+By the end of the cube pages (Cube0 to Cube3, then materialized views) you will be able to:
 
 - Explain what a reporting layer is and where it sits in a data warehouse
 - Create and query views in BigQuery
@@ -20,12 +20,12 @@ You have built the Superstore warehouse twice: by hand in SQL Server on Tuesday,
 
 But why build a warehouse at all? The answer is **reporting** - summarising large amounts of data.
 
-A reporting tool (Tableau, Looker Studio, Power BI) should not read the fact table row by row. Instead, the warehouse does the summarising, and the tool reads the summaries. The summaries are the **reporting layer**:
+A reporting tool (Tableau, Data Studio, Power BI) should not read the fact table row by row. Instead, the warehouse does the summarising, and the tool reads the summaries. The summaries are the **reporting layer**:
 
 ```
 Staging              Warehouse                          Reporting layer         Reporting tool
 -------------        -------------------------------    ---------------         --------------
-SuperstoreStaging -> dimCustomer, dimProduct, dimGeog,  -> Cube0, Cube1,     -> Looker Studio
+SuperstoreStaging -> dimCustomer, dimProduct, dimGeog,  -> Cube0, Cube1,     -> Data Studio
                      dimShipMode, dimDate,                 Cube2, Cube3          (Friday)
                      FACTOrderItem
 ```
@@ -59,7 +59,10 @@ In every query below, replace `yourname_dw` with your own dataset name.
 
 ---
 
-## Part 1: Cube0 - Daily Sales
+## Build Cube0
+
+!!! info "Why 0 and not 1?"
+    Cube0 is the practice cube: we build it together. Cube1, Cube2 and Cube3 are yours to build.
 
 *Your boss wants a daily sales report: total quantity and total sales for each day.*
 
@@ -143,10 +146,10 @@ The results must match.
 !!! note "Which is simpler?"
     SELECT B looks shorter. But SELECT A reads a summary that is already one row per day; SELECT B has to read every order line.
 
-    With 9,994 rows you won't notice a difference. With 9,994 **million** rows, SELECT B is the query that costs money and takes minutes (remember Lab 1: BigQuery charges for bytes scanned). That is why reporting tools read cubes, not raw data.
+    With 9,994 rows you won't notice a difference. With 9,994 **million** rows, SELECT B is the query that costs money and takes minutes (remember yesterday: BigQuery charges for bytes scanned). That is why reporting tools read cubes, not raw data.
 
 ---
 
 ## Stop here
 
-Post your row count for **Cube0** in the chat. Next: **Lab 3.2: Cube1**.
+Post your row count for **Cube0** in the chat. Next: **Cube1 - Part A**.

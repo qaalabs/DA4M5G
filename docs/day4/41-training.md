@@ -1,16 +1,16 @@
-# Lab 4.1: BigQuery ML - Prepare and Train
+# BigQuery ML - Part A: Prepare and Train
 
 !!! abstract "S11: Apply predictive analytics in the collation and use of data."
 
 ## Learning Objectives
 
-By the end of Lab 4 (pages 4.1 to 4.3) you will be able to:
+By the end of BigQuery ML (Parts A to C) you will be able to:
 
 - Explain what BigQuery ML is and why it matters for data analysts
-- Prepare a training dataset using SQL
+- Prepare a training dataset from your own warehouse using SQL
 - Train a classification model entirely inside BigQuery
-- Evaluate model performance using standard metrics
-- Run predictions against new data using SQL
+- Evaluate the model on a year of orders it has never seen
+- Use the model to make predictions and test "what if" questions
 
 ---
 
@@ -23,169 +23,145 @@ Traditionally, machine learning required:
 3. Training a model on a separate compute platform
 4. Importing predictions back into the warehouse
 
-**BigQuery ML removes all of that.** You train, evaluate, and predict entirely in SQL - no data movement, no Python, no separate infrastructure. The model lives inside your dataset alongside your tables and views.
+**BigQuery ML removes all of that.** You train, evaluate and predict entirely in SQL. The model lives in your dataset, next to your tables and cubes.
 
 For a data analyst, this matters because:
 
 - You can go from describing what **has** happened to predicting what **will** happen, with the skill you already have: SQL
-- You don't need to wait for a data scientist, or move the data anywhere - it stays in the warehouse
-- The model sits in your dataset next to your tables and views, and its predictions are just another table you can report on
+- You don't need to move the data anywhere - it stays in the warehouse
+- The predictions are just another table you can report on
 
 ---
 
 ## The Business Problem
 
-The thelook_ecommerce team wants to know: **which order items are likely to be returned?**
+Superstore made a profit of about $286,000 over four years. But some order lines **lost** money: about $156,000 in total.
 
-If they can predict returns early, the business can:
+The sales team wants to know: **will this order line lose money?** If they know before they agree the sale, they can do something about it.
 
-- Flag high-risk orders for review
-- Adjust inventory planning
-- Target customers with proactive support
-
-This is a **classification problem** - for each order item, predict whether it will be returned (yes/no).
+This is a **classification problem**: for each order line, predict yes or no.
 
 !!! warning "Use your own dataset"
-    In every query below, replace `yourname_bq` with the dataset you created in Lab 2, e.g. `sarah_bq`. If you see `Not found: Dataset ingwane-da4m5:yourname_bq`, you've missed one.
+    In every query below, replace `yourname_dw` with your own warehouse dataset, e.g. `sarah_dw`. It's the one you loaded on Wednesday and built your cubes on.
 
 ---
 
-## Part 1: Target Variable
+## Target Variable
 
-*Explore the Target Variable*
-
-First, understand what you are predicting. The `order_items` table has a `status` column.
+First, look at what you are predicting. An order line lost money if its `Profit` is below zero.
 
 ```sql
 SELECT
-  status,
-  COUNT(*) AS item_count,
-  ROUND(COUNT(*) * 100.0 / SUM(COUNT(*)) OVER (), 2) AS pct
-FROM `bigquery-public-data.thelook_ecommerce.order_items`
-GROUP BY status
-ORDER BY item_count DESC;
+  IF(Profit < 0, 1, 0)                                AS is_loss,
+  COUNT(*)                                            AS order_lines,
+  ROUND(COUNT(*) * 100.0 / SUM(COUNT(*)) OVER (), 1)  AS pct,
+  ROUND(SUM(Profit), 0)                               AS total_profit
+FROM `yourname_dw.FACTOrderItem`
+GROUP BY is_loss
+ORDER BY is_loss;
 ```
 
-??? question "How many items have been returned? What percentage of all items is that?"
-    - 18,420 items Returned
-    - That is 10.15%
+??? question "How many order lines lost money? What percentage is that?"
+    - 1,871 of the 9,994 order lines
+    - That is 18.7%, nearly 1 in 5
 
-We want to create a binary label:
-
-- `1` if the item was returned
-- `0` for everything else (Complete, Shipped, Processing, Cancelled).
+`is_loss` is the **label**: `1` if the line lost money, `0` if it didn't.
 
 ---
 
-## Part 2: Training Dataset
+## Training Dataset
 
-*Build the Training Dataset*
+The model also needs **features**: columns that might help it predict the label. Use things the sales team knows **before** they agree the sale:
 
-A good ML model needs good features - columns that are likely to help predict the outcome.
+- The **product** sub-category
+- The **customer's** segment and region
+- The **ship mode**
+- The **discount** and the **quantity**
 
-Think about what might influence whether an item gets returned:
-
-- The **price** (expensive items returned more?)
-- The **product category** (clothing returned more than electronics?)
-- The **customer's age and gender**
-- The **time of year** (post-Christmas returns spike?)
-
-Create a training table in your dataset:
+Your star schema has all of them. Join the fact table to its dimensions, as you did for the cubes:
 
 ```sql
-CREATE OR REPLACE TABLE `yourname_bq.returns_training_data` AS
+CREATE OR REPLACE TABLE `yourname_dw.LossModelData` AS
 SELECT
+  f.Fact_SK,
+  d.Year AS OrderYear,
+
   -- Label: what we are predicting
-  IF(oi.status = 'Returned', 1, 0)              AS is_returned,
+  IF(f.Profit < 0, 1, 0) AS is_loss,
 
-  -- Product features
-  p.category,
-  p.department,
-  p.brand,
-  ROUND(oi.sale_price, 2)                        AS sale_price,
-  ROUND(p.cost, 2)                               AS product_cost,
-  ROUND(oi.sale_price - p.cost, 2)               AS profit,
-  ROUND(oi.sale_price / NULLIF(p.retail_price,0), 4) AS discount_ratio,
-
-  -- Customer features
-  u.age,
-  u.gender,
-  u.country,
-
-  -- Time features
-  EXTRACT(MONTH FROM oi.created_at)              AS order_month,
-  EXTRACT(DAYOFWEEK FROM oi.created_at)          AS order_day_of_week
-
-FROM `bigquery-public-data.thelook_ecommerce.order_items` oi
-JOIN `bigquery-public-data.thelook_ecommerce.products` p
-  ON oi.product_id = p.id
-JOIN `bigquery-public-data.thelook_ecommerce.users` u
-  ON oi.user_id = u.id
--- Exclude items still in progress - outcome is not yet known
-WHERE oi.status NOT IN ('Processing', 'Shipped');
+  -- Features: what we know before the sale
+  p.ProductSubCategory,
+  c.CustomerSegment,
+  g.Region,
+  s.ShipMode,
+  f.Discount,
+  f.Qty
+FROM `yourname_dw.FACTOrderItem` f
+JOIN `yourname_dw.dimProduct`  p ON f.Product_SK   = p.Product_SK
+JOIN `yourname_dw.dimCustomer` c ON f.Customer_SK  = c.Customer_SK
+JOIN `yourname_dw.dimGeog`     g ON f.Geog_SK      = g.Geog_SK
+JOIN `yourname_dw.dimShipMode` s ON f.ShipMode_SK  = s.ShipMode_SK
+JOIN `yourname_dw.dimDate`     d ON f.OrderDate_SK = d.Date_SK;
 ```
 
-Once created, check the balance:
+!!! note "Why isn't `Profit` a feature?"
+    Because it **is** the answer. Nobody knows the profit before the sale, so a model that used it would look perfect and be no help to anyone.
+
+Check how many rows you have for each year:
 
 ```sql
 SELECT
-  is_returned,
-  COUNT(*) AS count,
-  ROUND(COUNT(*) * 100.0 / SUM(COUNT(*)) OVER (), 2) AS pct
-FROM `yourname_bq.returns_training_data`
-GROUP BY is_returned;
+  OrderYear,
+  COUNT(*)                     AS order_lines,
+  ROUND(AVG(is_loss) * 100, 1) AS pct_loss
+FROM `yourname_dw.LossModelData`
+GROUP BY OrderYear
+ORDER BY OrderYear;
 ```
 
-You should see something like this:
-
-| is_returned | pct |
-|---|---|
-| 0 (not returned) | about 80 |
-| 1 (returned) | about 20 |
-
-!!! note "Why this matters"
-    - 1 item in 5 was returned. Remember that **20%**: you need it to judge the model in Lab 4.2
-    - A model that always says "not returned" would be right 80% of the time, and completely useless: it never finds a return
-    - This is why accuracy alone is not enough to evaluate a model.
+We train on **2014 to 2016** (6,682 rows) and keep **2017** (3,312 rows) back. Then we can test the model on a year it has never seen.
 
 ---
 
-## Part 3: Train the Model
+## Train the Model
 
-Now train a **logistic regression** model - the standard starting point for binary classification problems.
+Now train a **logistic regression** model, the standard starting point for yes/no predictions.
 
 ```sql
-CREATE OR REPLACE MODEL `yourname_bq.model_returns`
+CREATE OR REPLACE MODEL `yourname_dw.model_loss`
 OPTIONS (
-  model_type           = 'logistic_reg',
-  input_label_cols     = ['is_returned'],
-  auto_class_weights   = TRUE,
-  data_split_method    = 'AUTO_SPLIT',
-  max_iterations       = 20,
-  l2_reg               = 0.1
+  model_type         = 'logistic_reg',
+  input_label_cols   = ['is_loss'],
+  auto_class_weights = TRUE,
+  data_split_method  = 'NO_SPLIT',
+  max_iterations     = 20,
+  early_stop         = FALSE
 ) AS
-SELECT *
-FROM `yourname_bq.returns_training_data`;
+SELECT
+  is_loss,
+  ProductSubCategory, CustomerSegment, Region, ShipMode, Discount, Qty
+FROM `yourname_dw.LossModelData`
+WHERE OrderYear < 2017;
 ```
 
 **What these options mean:**
 
-| Option             | Value          | Meaning                                                          |
-|--------------------|----------------|------------------------------------------------------------------|
-| model_type         | `logistic_reg` | Binary classification model                                      |
-| input_label_cols   | `is_returned`  | The column we are predicting                                     |
-| auto_class_weights | `TRUE`         | Gives the rarer returns as much weight as everything else        |
-| data_split_method  | `AUTO_SPLIT`   | BigQuery holds back some rows for testing (about 10,000 here)    |
-| max_iterations     | `20`           | How many training rounds to run                                  |
-| l2_reg             | `0.1`          | Regularisation - prevents the model overfitting to training data |
+| Option             | Value          | Meaning                                                           |
+|--------------------|----------------|-------------------------------------------------------------------|
+| model_type         | `logistic_reg` | A yes/no prediction model                                         |
+| input_label_cols   | `is_loss`      | The column we are predicting                                      |
+| auto_class_weights | `TRUE`         | Gives the rarer loss-making lines as much weight as the others    |
+| data_split_method  | `NO_SPLIT`     | Train on every row we give it - we have kept 2017 back ourselves  |
+| max_iterations     | `20`           | How many training rounds to run                                   |
+| early_stop         | `FALSE`        | Run all 20 rounds                                                 |
 
-!!! note "Training takes 2-4 minutes."
-    - While you wait, look back at the percentages from Part 2: what accuracy would a model get by always guessing "not returned"?
+!!! note "Training can take a few minutes."
+    While you wait: 81% of the 2017 lines did **not** lose money. How accurate would you be if you always guessed "no loss"?
 
-You will see the model appear in your dataset in the left panel with a different icon - it is stored alongside your tables and views.
+The model appears in your dataset in the left panel, next to your tables and cubes. Click **Refresh** if you can't see it.
 
 ---
 
 ## Stop here
 
-In the chat, post the **percentage of items that were returned** (the `pct` value where `is_returned` is 1, from the second query in Part 2). Then check your model has started training. We evaluate it together in **Lab 4.2**.
+In the chat, post the **percentage of order lines that lost money** (from **Target Variable**). Then check your model has started training. We evaluate it together in **Part B**.

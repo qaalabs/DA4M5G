@@ -1,4 +1,4 @@
-# Lab 1: Exploring BigQuery & Understanding Costs
+# Exploring BigQuery & Understanding Costs
 
 ## Learning Objectives
 
@@ -282,4 +282,4 @@ If you finish early, try these:
 
 ---
 
-*Next up - Lab 2: Partitioning & Clustering (tomorrow)*
+*Next up - Partitioning & Clustering (tomorrow)*

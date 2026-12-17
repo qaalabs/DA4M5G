@@ -1,4 +1,4 @@
-# Lab 2.1: Partitioning
+# Partitioning
 
 !!! abstract "K6: The fundamentals of data structures, database system design, implementation and maintenance."
 
@@ -10,13 +10,13 @@ By the end of this part of the lab you will be able to:
 - Create a partitioned table using a date column
 - Compare the bytes scanned before and after partitioning
 
-Clustering comes next, in **Lab 2.2: Pruning & Clustering**.
+Clustering comes next, in **Pruning & Clustering**.
 
 ---
 
 ## Background
 
-In Lab 1 you saw that BigQuery charges by bytes scanned. With millions or billions of rows, this adds up fast.
+Yesterday you saw that BigQuery charges by bytes scanned. With millions or billions of rows, this adds up fast.
 
 Two of BigQuery's most powerful cost-saving features are:
 
@@ -51,7 +51,7 @@ Today you create tables of your own, built from `bigquery-public-data.thelook_ec
 
 5. Click **Create dataset**
 
-!!! note "Your dataset opens on the page. To see it in the left panel too, click **Refresh** at the top of the panel. This is your workspace for Labs 2 and 4."
+!!! note "Your dataset opens on the page. To see it in the left panel too, click **Refresh** at the top of the panel. This is your workspace for partitioning."
 
 !!! warning "Use your own name, everywhere"
     - Your dataset is your first name plus `_bq`, e.g. `sarah_bq` - never the word `yourname_bq`
@@ -59,7 +59,7 @@ Today you create tables of your own, built from `bigquery-public-data.thelook_ec
 
 ---
 
-## Part 1: The Baseline 
+## The Baseline
 
 *An Unpartitioned Table*
 
@@ -95,7 +95,7 @@ WHERE DATE(created_at) = '2023-01-01';
 
 ---
 
-## Part 2: Partitioned Table
+## The Partitioned Table
 
 Now create the same table, but partitioned by the date of `created_at`.
 
@@ -159,6 +159,6 @@ Now comment out the `WHERE` line in Query B and run it again:
 
 ## Stop here
 
-Post your bytes scanned for **Query A** and **Query B** in the chat, then wait for the group. Parts 3 and 4 are in **Lab 2.2: Pruning & Clustering**.
+Post your bytes scanned for **Query A** and **Query B** in the chat, then wait for the group. Next: **Pruning & Clustering**.
 
 Finished early? Click your new tables and compare their **Details** tabs: what is different about `order_items_partitioned`?

@@ -1,6 +1,6 @@
-## Lab 4 - Part 4: accuracy, precision or recall?
+## BigQuery ML - Part B: accuracy, precision or recall?
 
-- Ask: "If about 80% of items are not returned, what accuracy would always guessing 'not returned' get?"
+- Ask: "If 81% of lines don't lose money, what accuracy would always guessing 'no loss' get?"
 - Run `ML.EVALUATE` on your screen, then collect recall from the chat
-- Scroll through "What that means" on the page: 100 items, 49 flagged, 10 right
-- Expect about: recall 0.49, precision 0.20, accuracy 0.51, ROC AUC 0.50. Ask: "Would you use it?" (No - it's a coin toss)
+- Expect about: accuracy 0.93, recall over 0.90, precision 0.75, ROC AUC 0.98
+- Ask: "Would you use it?" (Yes - it finds more than 9 in 10 losses, in a year it had never seen)

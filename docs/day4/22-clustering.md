@@ -1,4 +1,4 @@
-# Lab 2.2: Pruning & Clustering
+# Pruning & Clustering
 
 !!! abstract "S4: Analyse data sets taking account of different data structures and database designs."
 
@@ -15,13 +15,13 @@ By the end of this part of the lab you will be able to:
 
     - Fewer partitions read means fewer bytes scanned, and a cheaper query.
 
-    You've already seen it: in Lab 2.1, Query B read one day's partition instead of the whole table.
+    You've already seen it: in **Partitioning**, Query B read one day's partition instead of the whole table.
 
-You need `order_items_partitioned` from **Lab 2.1: Partitioning**, in your own `_bq` dataset. Keep replacing `yourname_bq` with your dataset name.
+You need `order_items_partitioned` from **Partitioning**, in your own `_bq` dataset. Keep replacing `yourname_bq` with your dataset name.
 
 ---
 
-## Part 3: Partition Pruning
+## Partition Pruning
 
 *The Rule That Must Not Be Broken*
 
@@ -53,7 +53,7 @@ WHERE FORMAT_TIMESTAMP('%Y-%m', created_at) BETWEEN '2023-01' AND '2023-03';
 
 ---
 
-## Part 4: Adding Clustering
+## Adding Clustering
 
 Partitioning divides the table by date. But what if you also frequently filter by `status` or `product_id`? That is where clustering helps.
 
@@ -113,7 +113,7 @@ WHERE DATE(created_at) BETWEEN '2023-01-01' AND '2023-06-30'
 
 ---
 
-## Part 5: Partition or Cluster
+## Partition or Cluster
 
 *When to Partition, When to Cluster*
 
@@ -141,7 +141,7 @@ You won't build this today - just be aware it exists.
 
 ---
 
-## Part 6: Partitioning Different Table
+## Partitioning a Different Table
 
 Apply what you have learned to a different table - the **inventory_items** table.
 
@@ -211,4 +211,4 @@ WHERE DATE(created_at) >= '2023-01-01'
 
 ---
 
-*Next up - Lab 3: A Reporting Layer on Your Warehouse*
+*Next up - A Reporting Layer on Your Warehouse*

@@ -1,14 +1,14 @@
-# Lab 3.3: Cube2
+# Cube2
 
-You need your warehouse in `yourname_dw` and Cube1 from **Lab 3.2**.
+You need your warehouse in `yourname_dw` and **Cube1**.
 
 In every query, replace `yourname_dw` with your own dataset name.
 
 ---
 
-## Part 3: Cube2 - Weeks, Categories, Segments and Regions
+## Weeks, Categories, Segments and Regions
 
-!!! tip "TASK 2"
+!!! tip "YOUR TASK"
     Write a query that returns total quantity and total sales, summarised by **week, product category, customer segment and region**.
 
     a) From the **warehouse**. Save it as `Cube2`

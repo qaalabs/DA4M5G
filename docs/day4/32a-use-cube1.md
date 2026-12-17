@@ -1,6 +1,6 @@
-# Lab 3.2 (continued): Save and Use Cube1
+# Cube1 - Part B: Save It and Use It
 
-You need your Cube1 query from **Lab 3.2**.
+You need your Cube1 query from **Cube1 - Part A**.
 
 In every query, replace `yourname_dw` with your own dataset name.
 
@@ -8,8 +8,8 @@ In every query, replace `yourname_dw` with your own dataset name.
 
 ## Save Cube1
 
-1. Check your warehouse query returns **4,983** rows. If not, open the hint in Lab 3.2
-2. Save it as a view called `Cube1`. The solution in Lab 3.2 has the full query if you need it
+1. Check your warehouse query returns **4,983** rows. If not, open the hint in Part A
+2. Save it as a view called `Cube1`. The solution in Part A has the full query if you need it
 
 ---
 
@@ -57,4 +57,4 @@ No joins, and no fact table. The cube has already done that work.
 
 ## Stop here
 
-Keep `Cube1` in your dataset: you test it on Friday. Next: **Lab 3.3: Cube2**.
+Keep `Cube1` in your dataset: you test it on Friday. Next: **Cube2**.

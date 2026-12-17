@@ -1,6 +1,6 @@
 # Day 3 GCP setup (trainer)
 
-Do these before the delivery week, not on the morning. Notebook 3 (13:40) and Lab 1 (14:50) fail without them.
+Do these before the delivery week, not on the morning. Notebook 3 (13:40) and the BigQuery console session (14:50) fail without them.
 
 ## Before the week
 
@@ -8,7 +8,7 @@ Do these before the delivery week, not on the morning. Notebook 3 (13:40) and La
 - GCP project `ingwane-da4m5`: billing linked, BigQuery API enabled
 - The learners' Google group has BigQuery User, Data Editor, Job User and Read Session User on the project, The learners are added to the group on Day 3: emails collected at the welcome, added in the morning break, checked at 11:00. Add them before the week if you already have them. BigQuery User is the one that lets them create their own dataset
 - Run Notebook 3 end to end with a learner-style account (not the project owner, who has every permission): sign-in, `yourname_dw` created, seven tables loaded
-- With the same account, a query on `bigquery-public-data.thelook_ecommerce` runs (Lab 1)
+- With the same account, a query on `bigquery-public-data.thelook_ecommerce` runs (the console and cost page)
 - Delete the test datasets afterwards, and any old `*_dw`/`*_bq` datasets from earlier cohorts
 
 ## After the week

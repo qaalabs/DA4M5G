@@ -1,4 +1,4 @@
-## Lab 3 - 4,904 or 4,983?
+## Cube1 - 4,904 or 4,983?
 
 - Row counts for Cube1 and the staging query in the chat
 - Most will have 4,904. Ask: what is being merged that shouldn't be? Quarters from different years, and customers who share a name

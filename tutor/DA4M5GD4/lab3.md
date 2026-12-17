@@ -1,4 +1,4 @@
-## Lab 3 - Task 1: Cube1
+## Cube1 - Part A: write the query
 
 - This replaces DA4M5 Activity 4 (Cube0, Tasks 1-3) on their own warehouse
 - Learners write 1a (warehouse, saved as Cube1) and 1b (staging). Cube0 is the pattern for the joins

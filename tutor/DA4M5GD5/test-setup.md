@@ -1,6 +1,6 @@
 ## Test your warehouse - brief
 
-- Pairs in WebEx breakout rooms (about 5 pairs). Give each pair one focus area from Lab 5 Part 2:
+- Pairs in WebEx breakout rooms (about 5 pairs). Give each pair one focus area from Part 2 of the testing page:
     - A: dimensions vs staging, key uniqueness
     - B: totals and cubes
     - C: ranges and business rules

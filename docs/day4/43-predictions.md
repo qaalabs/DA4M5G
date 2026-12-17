@@ -1,168 +1,142 @@
-# Lab 4.3: Weights and Predictions
+# BigQuery ML - Part C: Weights and Predictions
 
 !!! abstract "S13: Use a range of analytical techniques such as data mining, time series forecasting and modelling techniques to identify and predict trends and patterns in data."
 
-You need `model_returns` from **Lab 4.1**. In every query, replace `yourname_bq` with your own dataset name.
+You need `model_loss` from **Part A**. In every query, replace `yourname_dw` with your own dataset name.
 
 ---
 
-## Part 5: What the Model Learned
+## What the Model Learned
 
-*Understand What the Model Learned*
-
-Which features had the most influence on predictions?
+Which features push an order line towards a loss?
 
 ```sql
 SELECT
-  processed_input,
-  weight
-FROM ML.WEIGHTS(MODEL `yourname_bq.model_returns`)
-ORDER BY ABS(weight) DESC
-LIMIT 20;
+  w.processed_input                         AS feature,
+  cat.category,
+  ROUND(COALESCE(cat.weight, w.weight), 2)  AS feature_weight
+FROM ML.WEIGHTS(MODEL `yourname_dw.model_loss`) AS w
+LEFT JOIN UNNEST(w.category_weights) AS cat ON TRUE
+WHERE w.processed_input != '__INTERCEPT__'
+ORDER BY feature_weight DESC;
 ```
 
-!!! info "Explanation of the weights:"
-    - Positive weights push the model towards predicting a return.
-    - Negative weights push away from it.
+- A **positive** weight pushes towards a loss, a **negative** weight pushes away from it
+- **Discount** should be at the top, by a long way
 
-!!! question "Which features matter most? Does this make business sense?"
+??? question "Does that make business sense? Check it against the real data"
+    ```sql
+    SELECT
+      Discount,
+      COUNT(*)                     AS order_lines,
+      ROUND(AVG(is_loss) * 100, 1) AS pct_loss
+    FROM `yourname_dw.LossModelData`
+    GROUP BY Discount
+    ORDER BY Discount;
+    ```
 
-!!! warning "Read these weights with care"
-    Lab 4.2 showed that this model is no better than guessing. So a big weight here does **not** prove that a feature causes returns. With a good model, this is where you would look for the reasons.
+    Yes. With no discount, **no** order line lost money. At 20% off, about 1 in 7 did. At 30% off it was 9 in 10, and from 45% off it was **every** line.
 
 ---
 
-## Part 6: Make Predictions
+## Ask "What If?"
 
-Now use the model to score new orders. Use recently shipped items - items where the outcome is not yet known:
+This is where a model beats a report. You can ask it about a sale that hasn't happened yet.
+
+A customer wants 3 chairs. How big a discount can you offer?
 
 ```sql
 SELECT
-  oi.id                                         AS order_item_id,
-  oi.order_id,
-  p.name                                        AS product_name,
-  p.category,
-  oi.sale_price,
-  u.country,
-  pred.predicted_is_returned,
-  ROUND(pred.predicted_is_returned_probs[OFFSET(1)].prob, 4) AS return_probability
-FROM
-  ML.PREDICT(
-    MODEL `yourname_bq.model_returns`,
-    (
-      SELECT
-        oi.id,
-        oi.order_id,
-        p.category,
-        p.department,
-        p.brand,
-        ROUND(oi.sale_price, 2)                        AS sale_price,
-        ROUND(p.cost, 2)                               AS product_cost,
-        ROUND(oi.sale_price - p.cost, 2)               AS profit,
-        ROUND(oi.sale_price / NULLIF(p.retail_price,0), 4) AS discount_ratio,
-        u.age,
-        u.gender,
-        u.country,
-        EXTRACT(MONTH FROM oi.created_at)              AS order_month,
-        EXTRACT(DAYOFWEEK FROM oi.created_at)          AS order_day_of_week
-      FROM `bigquery-public-data.thelook_ecommerce.order_items` oi
-      JOIN `bigquery-public-data.thelook_ecommerce.products` p
-        ON oi.product_id = p.id
-      JOIN `bigquery-public-data.thelook_ecommerce.users` u
-        ON oi.user_id = u.id
-      WHERE oi.status = 'Shipped'
-    )
-  ) AS pred
-JOIN `bigquery-public-data.thelook_ecommerce.order_items` oi ON pred.id = oi.id
-JOIN `bigquery-public-data.thelook_ecommerce.products` p ON oi.product_id = p.id
-JOIN `bigquery-public-data.thelook_ecommerce.users` u ON oi.user_id = u.id
-ORDER BY return_probability DESC
-LIMIT 50;
+  Discount,
+  predicted_is_loss,
+  ROUND((SELECT prob FROM UNNEST(predicted_is_loss_probs) WHERE label = 1), 2) AS loss_score
+FROM ML.PREDICT(
+  MODEL `yourname_dw.model_loss`,
+  (
+    SELECT
+      'Chairs'         AS ProductSubCategory,
+      'Consumer'       AS CustomerSegment,
+      'West'           AS Region,
+      'Standard Class' AS ShipMode,
+      Discount,
+      3                AS Qty
+    FROM UNNEST([0.0, 0.1, 0.2, 0.3, 0.4, 0.5]) AS Discount
+  )
+)
+ORDER BY Discount;
 ```
-
-!!! note "Notice: `ORDER BY return_probability DESC`"
-    - The top 50 rows are the shipped orders the model thinks are most likely to be returned.
-    - Use `return_probability` to rank orders, not as the real chance of a return: `auto_class_weights` pushes the scores up
-    - A business might use this list to proactively contact customers 
-    - Or to flag orders for warehouse teams
-
-### What you are looking at
-
-Each row is an item that has been shipped, so nobody knows yet whether it will come back.
 
 | Column | Meaning |
 |---|---|
-| `predicted_is_returned` | The model's answer: 1 = will be returned, 0 = won't |
-| `return_probability` | The score behind the answer, from 0 to 1. Above 0.5 becomes a 1 |
+| `predicted_is_loss` | The model's answer: 1 = will lose money, 0 = won't |
+| `loss_score` | The score behind the answer, from 0 to 1. Above 0.5 becomes a 1 |
 
-Most scores for this model are close to 0.5. That is the model saying "I don't really know". A good model would give many scores near 0 or near 1.
+You should see the answer change from 0 to 1 at about **20%** off.
+
+!!! tip "Try it"
+    Change `'Chairs'` to `'Binders'` or `'Phones'`. Can you offer a bigger discount before the answer changes?
 
 ---
 
-## Part 7: Save Predictions as a Table
+## Save Predictions as a Table
 
-To use predictions in a report, save them as a table in the warehouse. A dashboard in Looker Studio or Tableau can then read them like any other table:
+Now score every 2017 order line and save the result. A dashboard in Data Studio or Tableau can read it like any other table:
 
 ```sql
-CREATE OR REPLACE TABLE `yourname_bq.returns_predictions` AS
+CREATE OR REPLACE TABLE `yourname_dw.LossPredictions` AS
+WITH scored AS (
+  SELECT
+    Fact_SK,
+    is_loss,
+    ProductSubCategory,
+    Region,
+    Discount,
+    (SELECT prob FROM UNNEST(predicted_is_loss_probs) WHERE label = 1) AS loss_score
+  FROM ML.PREDICT(
+    MODEL `yourname_dw.model_loss`,
+    (SELECT * FROM `yourname_dw.LossModelData` WHERE OrderYear = 2017)
+  )
+)
 SELECT
-  pred.id                                       AS order_item_id,
-  pred.predicted_is_returned,
-  ROUND(pred.predicted_is_returned_probs[OFFSET(1)].prob, 4) AS return_probability,
+  *,
   CASE
-    WHEN PERCENT_RANK() OVER (ORDER BY pred.predicted_is_returned_probs[OFFSET(1)].prob DESC) < 0.1 THEN 'High Risk'
-    WHEN PERCENT_RANK() OVER (ORDER BY pred.predicted_is_returned_probs[OFFSET(1)].prob DESC) < 0.4 THEN 'Medium Risk'
+    WHEN loss_score >= 0.9 THEN 'High Risk'
+    WHEN loss_score >= 0.5 THEN 'Medium Risk'
     ELSE 'Low Risk'
-  END                                           AS risk_tier
-FROM
-  ML.PREDICT(
-    MODEL `yourname_bq.model_returns`,
-    (
-      SELECT
-        oi.id,
-        p.category,
-        p.department,
-        p.brand,
-        ROUND(oi.sale_price, 2)                        AS sale_price,
-        ROUND(p.cost, 2)                               AS product_cost,
-        ROUND(oi.sale_price - p.cost, 2)               AS profit,
-        ROUND(oi.sale_price / NULLIF(p.retail_price,0), 4) AS discount_ratio,
-        u.age,
-        u.gender,
-        u.country,
-        EXTRACT(MONTH FROM oi.created_at)              AS order_month,
-        EXTRACT(DAYOFWEEK FROM oi.created_at)          AS order_day_of_week
-      FROM `bigquery-public-data.thelook_ecommerce.order_items` oi
-      JOIN `bigquery-public-data.thelook_ecommerce.products` p
-        ON oi.product_id = p.id
-      JOIN `bigquery-public-data.thelook_ecommerce.users` u
-        ON oi.user_id = u.id
-      WHERE oi.status = 'Shipped'
-    )
-  ) AS pred;
+  END AS risk_tier
+FROM scored;
 ```
 
-!!! info "How the tiers work"
-    The tiers rank the items: the top 10% of scores are High Risk, the next 30% Medium Risk, and the rest Low Risk.
-
-Check the risk distribution:
+2017 is over, so you can check each risk tier against **what really happened**:
 
 ```sql
 SELECT
-  risk_tier,
-  COUNT(*) AS order_count,
-  ROUND(AVG(return_probability) * 100, 1) AS avg_return_prob_pct
-FROM `yourname_bq.returns_predictions`
-GROUP BY risk_tier
-ORDER BY avg_return_prob_pct DESC;
+  r.risk_tier,
+  COUNT(*)                       AS order_lines,
+  ROUND(AVG(r.is_loss) * 100, 1) AS pct_really_lost_money,
+  ROUND(SUM(f.Profit), 0)        AS real_profit
+FROM `yourname_dw.LossPredictions` r
+JOIN `yourname_dw.FACTOrderItem` f ON r.Fact_SK = f.Fact_SK
+GROUP BY r.risk_tier
+ORDER BY pct_really_lost_money DESC;
 ```
 
-!!! question "How different are the averages for High Risk and Low Risk? Would you act on these tiers?"
+You should see something close to this:
+
+| risk_tier | order_lines | pct_really_lost_money | real_profit |
+|---|---|---|---|
+| High Risk | about 450 | about 98% | about -$47,000 |
+| Medium Risk | about 300 | about 40% | close to 0 |
+| Low Risk | about 2,550 | about 2% | about +$141,000 |
+
+!!! question "Who in the business would use this table, and what would they do with it?"
 
 !!! success "The point"
-    - The steps are real: train, evaluate, predict, save as a table, report on it. They work the same way with your own organisation's data
-    - The tiers look convincing on a dashboard, but the model behind them is guessing. **Nobody reading the dashboard would know unless you told them**
-    - So check the evaluation before you share predictions
+    - The High Risk lines lost about $47,000 in one year, and the model could have flagged them **before** the sale
+    - The steps are the same with your own organisation's data: train, evaluate, predict, save as a table, report on it
+
+!!! note "A pattern is not a guarantee"
+    The model shows that big discounts and losses go together. It can't say what would happen if you stopped offering them: some customers might not buy at all. That decision still needs a person.
 
 ---
 
@@ -171,30 +145,28 @@ ORDER BY avg_return_prob_pct DESC;
 | Concept            | Key Point                                                                      |
 |--------------------|--------------------------------------------------------------------------------|
 | BigQuery ML        | Train and predict in SQL - no data movement, no Python required                |
-| Training data      | Label + features - quality of features matters more than model complexity      |
-| AUTO_SPLIT         | BigQuery automatically splits data into training and test sets                 |
-| Evaluation metrics | Accuracy alone is misleading - use precision, recall, F1, and AUC              |
-| Predictions        | `ML.PREDICT` returns a probability score - you choose the threshold for action |
+| Training data      | Label + features. Only use features you would know at the time                 |
+| Testing            | Keep some data back, e.g. the latest year, and test the model on it            |
+| Evaluation metrics | Compare with the simplest guess, and look at precision and recall too          |
+| Predictions        | `ML.PREDICT` scores past rows, new rows or "what if" rows                      |
 | Using predictions  | Save them as a table - dashboards and reports read them like any other table   |
 
 ---
 
 ## Stretch Tasks
 
-1. **Improve the model:** Add `p.retail_price` and `o.num_of_item` as features. Does the AUC improve? Retrain with `CREATE OR REPLACE MODEL` to overwrite.
+1. **Move the threshold:** Lines scoring 0.5 or more count as a loss. Using `LossPredictions`, count how many lines are flagged at 0.3, 0.5 and 0.9, and how many of those really lost money. Which would you choose?
 
-2. **Try a different model type:** Change `model_type` to `'boosted_tree_classifier'` - a more powerful algorithm. Compare its AUC and F1 score to logistic regression. Note that it will take longer to train.
+2. **Take the best feature away:** Train a second model, `model_loss_no_discount`, without `Discount`. Evaluate it on 2017. How much worse is it?
 
-3. **Threshold tuning:** The default prediction threshold is 0.5. Query `returns_predictions` to see how many orders are flagged at thresholds of 0.45, 0.5, and 0.55. What is the trade-off?
-
-4. **Explainability:** Use `ML.EXPLAIN_PREDICT` instead of `ML.PREDICT` to see which features drove the prediction for each individual order item:
+3. **Explain each prediction:** `ML.EXPLAIN_PREDICT` shows which features drove the answer for each order line:
 
 ```sql
 SELECT *
 FROM ML.EXPLAIN_PREDICT(
-  MODEL `yourname_bq.model_returns`,
-  (SELECT * FROM `yourname_bq.returns_training_data` LIMIT 10),
-  STRUCT(5 AS top_k_features)
+  MODEL `yourname_dw.model_loss`,
+  (SELECT * FROM `yourname_dw.LossModelData` WHERE OrderYear = 2017 LIMIT 10),
+  STRUCT(3 AS top_k_features)
 );
 ```
 

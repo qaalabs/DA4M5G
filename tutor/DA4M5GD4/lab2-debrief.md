@@ -1,4 +1,4 @@
-## Lab 2 - Debrief: what would you partition at work?
+## Partitioning - Debrief: what would you partition at work?
 
 - Collect a few comparison-table numbers: baseline vs partitioned vs clustered
 - Did Query D prune? Who guessed right before the break?
