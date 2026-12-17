@@ -133,12 +133,23 @@ WHERE DATE(created_at) = '2023-01-01';
     - The partitioned table should scan a tiny fraction of the data.
     - Around 7MB vs. 2KB
 
+Now comment out the `WHERE` line in Query B and run it again:
+
+```sql
+-- WHERE DATE(created_at) = '2023-01-01';
+```
+
+!!! note "The saving has gone."
+    - BigQuery reads every partition, so you are back to around 7MB - the same as the unpartitioned table
+    - A partitioned table works like any other table. You only save when you filter on the partition column
+
 ### Fill in the comparison table:
 
 | Query   | Table                                  | Bytes Scanned | Rows Returned |
 |---------|----------------------------------------|---------------|---------------|
 | Query A | `order_items_baseline` (unpartitioned) |               |               |
 | Query B | `order_items_partitioned`              |               |               |
+| Query B without the `WHERE` | `order_items_partitioned` |        |               |
 
 ---
 
