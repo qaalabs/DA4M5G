@@ -1,6 +1,6 @@
-## 5.1 - Testing a DW: entity, column, record, value
+## From counts to tests
 
-- The table in the lab Background: entity and column level are reviews (requirements vs design, source columns vs tables); record and value level are SQL
-- Testing is mostly cross-checking: ask the warehouse and the source the same question
-- "All week we have checked 9,994 = 9,994. Is that enough?" Collect answers - then show what it can hide (duplicates, keys, formats)
-- The Discover material covered testing types: link to it, don't re-teach it
+- Story: "your number doesn't match mine". How do you defend your number?
+- All week: counts by eye. Today: write the check down so it runs itself
+- The four levels: first two are a review, last two can be a test
+- Show in Colab: `assert 2 + 2 == 4, "wrong"`, then change it to 5 so they see a failure

@@ -2,6 +2,8 @@
 
 Based on DA4M5 Activity 5 Step 3, rewritten for BigQuery and for the warehouse built on Wednesday. Every expected result below was checked against the same build of `Superstore.csv`.
 
+Reference only: Notebook 4 covers four of these checks. Use the rest to answer questions, or for learners who finish early.
+
 The message for the whole walkthrough: **raise it, don't fix it.**
 
 ---

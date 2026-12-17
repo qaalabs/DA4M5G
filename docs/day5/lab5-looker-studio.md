@@ -2,33 +2,17 @@
 
 ## Learning Objectives
 
-By the end of this lab you will be able to:
+By the end of this page you will be able to:
 
-- Explain why a reporting tool should read the reporting layer, not the fact table
-- Build one multi-dimensional view (a "MegaCube") that answers several business questions
 - Connect Data Studio to a BigQuery view
-- Build charts in Data Studio, using what you already know from Tableau
-- Find the SQL that Data Studio sends to BigQuery
+- Build a report that answers your boss's five questions
+- Add a filter that changes every chart on the page
 
 ---
 
-## Background
+You have used `MegaCube` in Google Sheets. Now turn the same view into a report other people can open.
 
-All week you have been building towards this:
-
-```
-Staging  ->  Warehouse (facts + dims)  ->  Reporting layer (cubes)  ->  Reporting tool
-```
-
-Reporting tools like Tableau and Data Studio are very good at **showing** data. They also have plenty of features for joining, cleaning and aggregating it, so it is easy to load the whole warehouse into the tool and do everything there.
-
-Don't. A database is built for handling large volumes of data; a reporting tool is built for visualising it. The recommended path is:
-
-```
-Fact table  ->  aggregate in BigQuery (a view)  ->  connect the tool to the view  ->  visualise
-```
-
-Think about a pie chart of sales by customer segment. How many rows does the chart need? **Three** - one per segment. If BigQuery does the `GROUP BY`, three rows travel to the tool. If the tool does it, all 9,994 rows travel first (and at 10 million rows, you wait).
+Used Data Studio or Looker before? Build the report your own way, and share a tip with the class at the checkpoint.
 
 ### From Tableau to Data Studio
 
@@ -53,70 +37,7 @@ You used Tableau in Module 2. Data Studio is Google's free reporting tool, and m
 
 ---
 
-## Part 1: The MegaCube
-
-These are the questions your boss wants answered (DA4M5 Task 4):
-
-| | Question |
-|---|---|
-| A | Total sales for each region |
-| B | Total sales for each product category |
-| C | Yearly sales for each customer segment |
-| D | Total sales for each year |
-| E | The top 5 months for sales |
-
-You could write five views, one per question. Or you could write **one** view that answers all five.
-
-!!! tip "YOUR TASK"
-    Which columns does one view need, to answer **all** of A-E? Which dimension tables does that mean joining?
-
-    Write the view in your own dataset and call it `MegaCube`. Include `Total_Qty`, `Total_Sales` and `Total_Profit`.
-
-Use `Cube2` from Thursday as your pattern: fact table, joins on the `_SK` columns, `GROUP BY` the dimension columns.
-
-??? question "Hint: which columns?"
-    Go through the questions and list the dimensions: **Region** (A), **ProductCategory** (B), **Year** and **CustomerSegment** (C), **Year** (D), **Year** and **Month** (E).
-
-    That means joining `dimGeog`, `dimProduct`, `dimDate` and `dimCustomer`.
-
-    Reporting tools draw time charts best from a real date, so also add the first day of each month: `DATE(d.Year, d.Month, 1) AS MonthStart`.
-
-??? success "Solution"
-    ```sql
-    CREATE OR REPLACE VIEW `yourname_dw.MegaCube` AS
-    SELECT d.Year, d.Month,
-           DATE(d.Year, d.Month, 1) AS MonthStart,
-           g.Region,
-           p.ProductCategory,
-           c.CustomerSegment,
-           SUM(f.Qty)    AS Total_Qty,
-           SUM(f.Sales)  AS Total_Sales,
-           SUM(f.Profit) AS Total_Profit
-    FROM `yourname_dw.FACTOrderItem` f
-    JOIN `yourname_dw.dimGeog`     g ON f.Geog_SK      = g.Geog_SK
-    JOIN `yourname_dw.dimProduct`  p ON f.Product_SK   = p.Product_SK
-    JOIN `yourname_dw.dimDate`     d ON f.OrderDate_SK = d.Date_SK
-    JOIN `yourname_dw.dimCustomer` c ON f.Customer_SK  = c.Customer_SK
-    GROUP BY d.Year, d.Month, MonthStart, g.Region, p.ProductCategory, c.CustomerSegment;
-    ```
-
-Check it:
-
-```sql
-SELECT COUNT(*)                   AS row_count,
-       SUM(Total_Qty)             AS qty,
-       ROUND(SUM(Total_Sales), 2) AS sales
-FROM `yourname_dw.MegaCube`;
-```
-
-You should get **1,499** rows, a quantity of **37,873** and sales of **2,297,200.86** - the same totals as staging, which you tested this morning.
-
-!!! note "1,499 rows, not 9,994"
-    The MegaCube still holds every dimension the questions need, so any of A-E (and questions nobody has asked yet, like yearly sales by region) can be answered from it. But it is six times smaller than the fact table, and on a real warehouse it would be thousands of times smaller.
-
----
-
-## Part 2: Connect Data Studio to the MegaCube
+## Part 1: Connect Data Studio to MegaCube
 
 1. Open https://datastudio.google.com and sign in with the **same Google account** you use for BigQuery
 2. The first time, you may see some setup screens:
@@ -127,16 +48,16 @@ You should get **1,499** rows, a quantity of **37,873** and sales of **2,297,200
 5. Choose **My projects** -> the course project -> your dataset `yourname_dw` -> **MegaCube**
 6. Click **Add**, then **Add to report**
 
-Data Studio puts a table on the page for you. Look at the **Data** panel on the right: your MegaCube columns are listed, dimensions in green and metrics in blue.
+Data Studio puts a table on the page for you. Look at the **Data** panel on the right: your `MegaCube` columns are listed, dimensions in green and metrics in blue.
 
 !!! info "Year and Month are numbers"
     Data Studio may treat `Year` and `Month` as numbers to add up, or show the year as `2,014`. If that happens: **Resource** -> **Manage added data sources** -> **Edit**, then change the **Type** of `Year` to **Date & Time** -> **Year**, and set `MonthStart` to **Date & Time** -> **Year Month**. Click **Done**.
 
 ---
 
-## Part 3: Answer the Questions
+## Part 2: Answer the Questions
 
-Build one chart for each question, all from the MegaCube. Use **Insert** (or **Add a chart**) to add a chart, then set it up in the **Setup** panel.
+Build one chart for each question, all from `MegaCube`. Aim for **A, B and C** before the checkpoint. Use **Insert** (or **Add a chart**) to add a chart, then set it up in the **Setup** panel.
 
 | | Question | Suggested chart | Dimension | Metric |
 |---|---|---|---|---|
@@ -163,12 +84,15 @@ Check your answers:
 
     Data Studio may show these in compact form, for example `725.5K`.
 
-!!! tip "Add a filter"
-    Add a **drop-down list** control (**Insert** -> **Drop-down list**) with `Region` as its control field. Pick **West**: every chart on the page changes. That is Tableau's quick filter.
+---
+
+## Part 3: Add a Filter
+
+Add a **drop-down list** control (**Insert** -> **Drop-down list**) with `Region` as its control field. Pick **West**: every chart on the page changes. That is Tableau's quick filter.
 
 ---
 
-## Part 4: Who Did the Work?
+## Finished Early? Who Did the Work?
 
 Every time a chart draws, Data Studio sends a query to BigQuery. Go and look at it.
 
@@ -211,4 +135,4 @@ You should see a `SELECT ... FROM ... MegaCube ... GROUP BY ...` for each chart,
 
 ---
 
-*Next up - show your report (after the break)*
+*Next: show your report.*

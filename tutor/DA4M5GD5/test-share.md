@@ -1,5 +1,6 @@
-## What did your tests find?
+## What failed, and who would you tell?
 
-- Each pair: two or three findings, with the query on screen
-- For each finding ask the room: is it a problem? Whose problem? What would you do?
-- Build one findings list on your screen as pairs report - it becomes the agenda for the model solution after lunch
+- US-2014-150119: rows 3406 and 3407 are identical, a real duplicate. CA-2016-137043: different quantities, probably genuine
+- The counts and the total both matched. Did that help us find it?
+- Raise it, don't fix it: what would you send, and to whom?
+- More faults, if asked: the model solution page (trainer only)
