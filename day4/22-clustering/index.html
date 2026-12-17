@@ -1006,11 +1006,17 @@
 <span class="k">WHERE</span><span class="w"> </span><span class="nb">DATE</span><span class="p">(</span><span class="n">created_at</span><span class="p">)</span><span class="w"> </span><span class="k">BETWEEN</span><span class="w"> </span><span class="s1">'2023-01-01'</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="s1">'2023-06-30'</span>
 <span class="w">  </span><span class="k">AND</span><span class="w"> </span><span class="n">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'Complete'</span><span class="p">;</span>
 </code></pre></div>
-<div class="admonition note">
+<details class="question">
+<summary>Did clustering make a difference?</summary>
 <ul>
-<li>The clustered table (Query F) should scan noticeably less data</li>
-<li>This is because BigQuery skips blocks where <code>status</code> is not <code>'Complete'</code></li>
+<li>Probably not: expect Query E and Query F to scan about the same</li>
+<li>BigQuery stores data in <strong>blocks</strong>, and clustering saves money by skipping whole blocks. Here each day's partition is only a few KB, so it fits in a single block and there is nothing to skip</li>
+<li>Clustering starts to pay off when a table or partition is bigger than about <strong>64 MB</strong>. On a table with millions of rows a day, Query F would skip the blocks that don't contain <code>'Complete'</code></li>
 </ul>
+</details>
+<div class="admonition info">
+<p class="admonition-title">Check the bytes after you run, not before</p>
+<p>The estimate shown before you run doesn't include savings from clustering. Use <strong>Bytes processed</strong> in the <strong>Job information</strong> tab.</p>
 </div>
 <h3 id="extended-comparison-table">Extended comparison table:</h3>
 <table>
@@ -1176,7 +1182,7 @@
 <p><strong>Require partition filter:</strong> Add <code>OPTIONS (require_partition_filter = TRUE)</code> to your table creation. What happens when you try to query without a date filter? Why would you enforce this in production?</p>
 </li>
 <li>
-<p><strong>Cost calculation:</strong> Using the bytes from your comparison table, calculate how much money you would save per month if you ran Query E vs Query F 10,000 times a day (at $6.25/TiB).</p>
+<p><strong>Cost calculation:</strong> Using the bytes from your comparison table, calculate how much money you would save per month if you ran Query B instead of Query A 10,000 times a day (at $6.25/TiB).</p>
 </li>
 <li>
 <p><strong>Window functions:</strong> On <code>order_items_clustered</code>, calculate a 7-day rolling average of <code>sale_price</code> per <code>product_id</code> using <code>AVG(sale_price) OVER (PARTITION BY product_id ORDER BY UNIX_DATE(DATE(created_at)) RANGE BETWEEN 6 PRECEDING AND CURRENT ROW)</code>. Why <code>RANGE</code> and not <code>ROWS</code>? <code>ROWS</code> would average the last 7 sales, not the last 7 days.</p>

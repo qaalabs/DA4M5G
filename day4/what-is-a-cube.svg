@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1360 520" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="Superstore warehouse summarised into a cube of sales by region, year and category, which feeds three reports">
+<rect width="1360" height="520" fill="#ffffff"/>
+<text x="185" y="32" font-size="26" text-anchor="middle" fill="#1f2933" font-weight="bold">Warehouse</text>
+<text x="185" y="60" font-size="19" text-anchor="middle" fill="#52606d">9,994 order lines</text>
+<line x1="185" y1="265" x2="185" y2="150" stroke="#89939f" stroke-width="2"/>
+<line x1="185" y1="265" x2="75" y2="265" stroke="#89939f" stroke-width="2"/>
+<line x1="185" y1="265" x2="295" y2="265" stroke="#89939f" stroke-width="2"/>
+<line x1="185" y1="265" x2="185" y2="380" stroke="#89939f" stroke-width="2"/>
+<rect x="129.0" y="118.0" width="112" height="44" rx="6" fill="#dceaf8" stroke="#729bc2"/>
+<text x="185" y="146" font-size="17" text-anchor="middle" fill="#244e78">dimDate</text>
+<rect x="2.0" y="243.0" width="112" height="44" rx="6" fill="#dceaf8" stroke="#729bc2"/>
+<text x="58" y="271" font-size="17" text-anchor="middle" fill="#244e78">dimGeog</text>
+<rect x="256.0" y="243.0" width="112" height="44" rx="6" fill="#dceaf8" stroke="#729bc2"/>
+<text x="312" y="271" font-size="17" text-anchor="middle" fill="#244e78">dimProduct</text>
+<rect x="129.0" y="368.0" width="112" height="44" rx="6" fill="#dceaf8" stroke="#729bc2"/>
+<text x="185" y="396" font-size="17" text-anchor="middle" fill="#244e78">dimCustomer</text>
+<rect x="119.0" y="232.0" width="132" height="66" rx="6" fill="#24649b" stroke="#24649b"/>
+<text x="185" y="271" font-size="17" text-anchor="middle" fill="#ffffff" font-weight="bold">FACTOrderItem</text>
+<path d="M385 265 h54 l-9 -8 m9 8 l-9 8" stroke="#52606d" stroke-width="3" fill="none"/>
+<text x="412" y="249" font-size="15" text-anchor="middle" fill="#52606d">GROUP BY</text>
+<text x="720" y="32" font-size="26" text-anchor="middle" fill="#1f2933" font-weight="bold">Cube</text>
+<text x="720" y="60" font-size="19" text-anchor="middle" fill="#52606d">4 regions x 4 years x 3 categories = 48 totals</text>
+<path d="M592 121 h112 l24 -19 h-112 Z" fill="#b5dfd3" stroke="#568e7e"/>
+<path d="M704 121 h112 l24 -19 h-112 Z" fill="#b5dfd3" stroke="#568e7e"/>
+<path d="M816 121 h112 l24 -19 h-112 Z" fill="#b5dfd3" stroke="#568e7e"/>
+<path d="M928 121 l24 -19 v62 l-24 19 Z" fill="#8dc5b5" stroke="#568e7e"/>
+<path d="M928 183 l24 -19 v62 l-24 19 Z" fill="#8dc5b5" stroke="#568e7e"/>
+<path d="M928 245 l24 -19 v62 l-24 19 Z" fill="#8dc5b5" stroke="#568e7e"/>
+<path d="M928 307 l24 -19 v62 l-24 19 Z" fill="#8dc5b5" stroke="#568e7e"/>
+<path d="M568 140 h112 l24 -19 h-112 Z" fill="#b5dfd3" stroke="#568e7e"/>
+<path d="M680 140 h112 l24 -19 h-112 Z" fill="#b5dfd3" stroke="#568e7e"/>
+<path d="M792 140 h112 l24 -19 h-112 Z" fill="#b5dfd3" stroke="#568e7e"/>
+<path d="M904 140 l24 -19 v62 l-24 19 Z" fill="#8dc5b5" stroke="#568e7e"/>
+<path d="M904 202 l24 -19 v62 l-24 19 Z" fill="#8dc5b5" stroke="#568e7e"/>
+<path d="M904 264 l24 -19 v62 l-24 19 Z" fill="#8dc5b5" stroke="#568e7e"/>
+<path d="M904 326 l24 -19 v62 l-24 19 Z" fill="#8dc5b5" stroke="#568e7e"/>
+<path d="M544 159 h112 l24 -19 h-112 Z" fill="#b5dfd3" stroke="#568e7e"/>
+<path d="M656 159 h112 l24 -19 h-112 Z" fill="#b5dfd3" stroke="#568e7e"/>
+<path d="M768 159 h112 l24 -19 h-112 Z" fill="#b5dfd3" stroke="#568e7e"/>
+<path d="M880 159 l24 -19 v62 l-24 19 Z" fill="#8dc5b5" stroke="#568e7e"/>
+<path d="M880 221 l24 -19 v62 l-24 19 Z" fill="#8dc5b5" stroke="#568e7e"/>
+<path d="M880 283 l24 -19 v62 l-24 19 Z" fill="#8dc5b5" stroke="#568e7e"/>
+<path d="M880 345 l24 -19 v62 l-24 19 Z" fill="#8dc5b5" stroke="#568e7e"/>
+<path d="M520 178 h112 l24 -19 h-112 Z" fill="#b5dfd3" stroke="#568e7e"/>
+<path d="M632 178 h112 l24 -19 h-112 Z" fill="#b5dfd3" stroke="#568e7e"/>
+<path d="M744 178 h112 l24 -19 h-112 Z" fill="#b5dfd3" stroke="#568e7e"/>
+<path d="M856 178 l24 -19 v62 l-24 19 Z" fill="#8dc5b5" stroke="#568e7e"/>
+<path d="M856 240 l24 -19 v62 l-24 19 Z" fill="#8dc5b5" stroke="#568e7e"/>
+<path d="M856 302 l24 -19 v62 l-24 19 Z" fill="#8dc5b5" stroke="#568e7e"/>
+<path d="M856 364 l24 -19 v62 l-24 19 Z" fill="#8dc5b5" stroke="#568e7e"/>
+<rect x="520" y="178" width="112" height="62" fill="#d8eee7" stroke="#568e7e"/>
+<text x="576.0" y="216.0" font-size="20" text-anchor="middle" fill="#1f2933">50,082</text>
+<rect x="632" y="178" width="112" height="62" fill="#d8eee7" stroke="#568e7e"/>
+<text x="688.0" y="216.0" font-size="20" text-anchor="middle" fill="#1f2933">52,847</text>
+<rect x="744" y="178" width="112" height="62" fill="#d8eee7" stroke="#568e7e"/>
+<text x="800.0" y="216.0" font-size="20" text-anchor="middle" fill="#1f2933">44,954</text>
+<text x="508" y="215.0" font-size="18" text-anchor="end" fill="#1f2933">2014</text>
+<rect x="520" y="240" width="112" height="62" fill="#d8eee7" stroke="#568e7e"/>
+<text x="576.0" y="278.0" font-size="20" text-anchor="middle" fill="#1f2933">57,005</text>
+<rect x="632" y="240" width="112" height="62" fill="#d8eee7" stroke="#568e7e"/>
+<text x="688.0" y="278.0" font-size="20" text-anchor="middle" fill="#1f2933">37,864</text>
+<rect x="744" y="240" width="112" height="62" fill="#d8eee7" stroke="#568e7e"/>
+<text x="800.0" y="278.0" font-size="20" text-anchor="middle" fill="#1f2933">45,098</text>
+<text x="508" y="277.0" font-size="18" text-anchor="end" fill="#1f2933">2015</text>
+<rect x="520" y="302" width="112" height="62" fill="#d8eee7" stroke="#568e7e"/>
+<text x="576.0" y="340.0" font-size="20" text-anchor="middle" fill="#1f2933">73,820</text>
+<rect x="632" y="302" width="112" height="62" fill="#d8eee7" stroke="#568e7e"/>
+<text x="688.0" y="340.0" font-size="20" text-anchor="middle" fill="#1f2933">47,679</text>
+<rect x="744" y="302" width="112" height="62" fill="#d8eee7" stroke="#568e7e"/>
+<text x="800.0" y="340.0" font-size="20" text-anchor="middle" fill="#1f2933">65,981</text>
+<text x="508" y="339.0" font-size="18" text-anchor="end" fill="#1f2933">2016</text>
+<rect x="520" y="364" width="112" height="62" fill="#d8eee7" stroke="#568e7e"/>
+<text x="576.0" y="402.0" font-size="20" text-anchor="middle" fill="#1f2933">71,706</text>
+<rect x="632" y="364" width="112" height="62" fill="#d8eee7" stroke="#568e7e"/>
+<text x="688.0" y="402.0" font-size="20" text-anchor="middle" fill="#1f2933">82,464</text>
+<rect x="744" y="364" width="112" height="62" fill="#16896f" stroke="#568e7e"/>
+<text x="800.0" y="402.0" font-size="20" text-anchor="middle" fill="#ffffff" font-weight="bold">95,959</text>
+<text x="508" y="401.0" font-size="18" text-anchor="end" fill="#1f2933">2017</text>
+<text x="576.0" y="450" font-size="16" text-anchor="middle" fill="#1f2933">Furniture</text>
+<text x="688.0" y="450" font-size="16" text-anchor="middle" fill="#1f2933">Office Supplies</text>
+<text x="800.0" y="450" font-size="16" text-anchor="middle" fill="#1f2933">Technology</text>
+<text x="876.0" y="432.5" font-size="16" text-anchor="start" fill="#1f2933">West</text>
+<text x="900.0" y="413.5" font-size="16" text-anchor="start" fill="#1f2933">South</text>
+<text x="924.0" y="394.5" font-size="16" text-anchor="start" fill="#1f2933">East</text>
+<text x="948.0" y="375.5" font-size="16" text-anchor="start" fill="#1f2933">Central</text>
+<text x="508" y="170" font-size="18" text-anchor="end" fill="#1f2933" font-weight="bold">Year</text>
+<text x="688.0" y="474" font-size="18" text-anchor="middle" fill="#1f2933" font-weight="bold">Category</text>
+<text x="966" y="342" font-size="18" text-anchor="start" fill="#1f2933" font-weight="bold">Region</text>
+<text x="720" y="508" font-size="18" text-anchor="middle" fill="#16896f" font-weight="bold">Dark block: Technology, 2017, West. One block = one row</text>
+<path d="M985 265 h54 l-9 -8 m9 8 l-9 8" stroke="#52606d" stroke-width="3" fill="none"/>
+<text x="1012" y="249" font-size="15" text-anchor="middle" fill="#52606d">add up</text>
+<text x="1205" y="32" font-size="26" text-anchor="middle" fill="#1f2933" font-weight="bold">Reports</text>
+<text x="1205" y="60" font-size="19" text-anchor="middle" fill="#52606d">Just add up the blocks</text>
+<rect x="1060" y="82" width="290" height="118" rx="6" fill="#f5f7fa" stroke="#c3cad2"/>
+<text x="1072" y="104" font-size="17" text-anchor="start" fill="#1f2933" font-weight="bold">Sales by region</text>
+<rect x="1085.75" y="120.0" width="36" height="52.0" rx="2" fill="#729bc2"/>
+<text x="1103.75" y="191" font-size="14" text-anchor="middle" fill="#1f2933">West</text>
+<rect x="1153.25" y="143.9" width="36" height="28.1" rx="2" fill="#729bc2"/>
+<text x="1171.25" y="191" font-size="14" text-anchor="middle" fill="#1f2933">South</text>
+<rect x="1220.75" y="123.3" width="36" height="48.7" rx="2" fill="#729bc2"/>
+<text x="1238.75" y="191" font-size="14" text-anchor="middle" fill="#1f2933">East</text>
+<rect x="1288.25" y="136.1" width="36" height="35.9" rx="2" fill="#729bc2"/>
+<text x="1306.25" y="191" font-size="14" text-anchor="middle" fill="#1f2933">Central</text>
+<rect x="1060" y="212" width="290" height="118" rx="6" fill="#f5f7fa" stroke="#c3cad2"/>
+<text x="1072" y="234" font-size="17" text-anchor="start" fill="#1f2933" font-weight="bold">Sales by year</text>
+<rect x="1085.75" y="267.7" width="36" height="34.3" rx="2" fill="#16896f"/>
+<text x="1103.75" y="321" font-size="14" text-anchor="middle" fill="#1f2933">2014</text>
+<rect x="1153.25" y="268.6" width="36" height="33.4" rx="2" fill="#16896f"/>
+<text x="1171.25" y="321" font-size="14" text-anchor="middle" fill="#1f2933">2015</text>
+<rect x="1220.75" y="258.8" width="36" height="43.2" rx="2" fill="#16896f"/>
+<text x="1238.75" y="321" font-size="14" text-anchor="middle" fill="#1f2933">2016</text>
+<rect x="1288.25" y="250.0" width="36" height="52.0" rx="2" fill="#16896f"/>
+<text x="1306.25" y="321" font-size="14" text-anchor="middle" fill="#1f2933">2017</text>
+<rect x="1060" y="342" width="290" height="118" rx="6" fill="#f5f7fa" stroke="#c3cad2"/>
+<text x="1072" y="364" font-size="17" text-anchor="start" fill="#1f2933" font-weight="bold">Sales by category</text>
+<rect x="1097.0" y="385.9" width="36" height="46.1" rx="2" fill="#24649b"/>
+<text x="1115.0" y="451" font-size="14" text-anchor="middle" fill="#1f2933">Furniture</text>
+<rect x="1187.0" y="387.3" width="36" height="44.7" rx="2" fill="#24649b"/>
+<text x="1205.0" y="451" font-size="14" text-anchor="middle" fill="#1f2933">Office Supplies</text>
+<rect x="1277.0" y="380.0" width="36" height="52.0" rx="2" fill="#24649b"/>
+<text x="1295.0" y="451" font-size="14" text-anchor="middle" fill="#1f2933">Technology</text>
+</svg>

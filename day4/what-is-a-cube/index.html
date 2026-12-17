@@ -603,6 +603,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#why-is-it-called-a-cube" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why Is It Called a Cube?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#try-it-on-cube1" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -948,11 +959,25 @@
 <li><strong>Total sales?</strong> Add everything</li>
 </ul>
 <p>You never have to go back to the order lines.</p>
-<div class="admonition note">
-<p class="admonition-title">Why is it called a cube?</p>
-<p>Two dimensions make a flat table. Add a third, such as category, and you can picture a stack of these tables: a cube. With four or more you can't draw it, but the idea is the same.</p>
-</div>
-<p>In BigQuery a cube is nothing special: it's a <code>GROUP BY</code> query, saved as a view. Each row is one combination, such as "West, 2017".</p>
+<hr>
+<h2 id="why-is-it-called-a-cube">Why Is It Called a Cube?</h2>
+<p>Two dimensions make a flat table. Add a third, <strong>category</strong>, and the totals stack up into a cube:</p>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" href="../what-is-a-cube.svg" data-desc-position="bottom"><img alt="The warehouse is summarised into a cube of 48 totals, which feeds three reports" src="../what-is-a-cube.svg"></a></p>
+<ul>
+<li><strong>Each block is one total.</strong> The dark block is Technology sales in the West in 2017: 95,959</li>
+<li><strong>The front face is West.</strong> Its 12 blocks add up to 725,458, the West total in the table above. The other regions sit behind it</li>
+<li><strong>To get a report, add up blocks.</strong> Sales for 2017 is the whole bottom layer</li>
+</ul>
+<p>It's only a picture. In BigQuery a cube is a <code>GROUP BY</code> query, saved as a view, and <strong>each block is one row</strong>:</p>
+<div class="highlight"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="n">Region</span><span class="p">,</span>
+<span class="w">       </span><span class="k">EXTRACT</span><span class="p">(</span><span class="k">YEAR</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">Order_Date</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="k">Year</span><span class="p">,</span>
+<span class="w">       </span><span class="n">Category</span><span class="p">,</span>
+<span class="w">       </span><span class="n">ROUND</span><span class="p">(</span><span class="k">SUM</span><span class="p">(</span><span class="n">Sales</span><span class="p">),</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">Total_Sales</span>
+<span class="k">FROM</span><span class="w"> </span><span class="o">`</span><span class="n">yourname_dw</span><span class="p">.</span><span class="n">SuperstoreStaging</span><span class="o">`</span>
+<span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">Region</span><span class="p">,</span><span class="w"> </span><span class="k">Year</span><span class="p">,</span><span class="w"> </span><span class="n">Category</span>
+<span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">Region</span><span class="p">,</span><span class="w"> </span><span class="k">Year</span><span class="p">,</span><span class="w"> </span><span class="n">Category</span><span class="p">;</span>
+</code></pre></div>
+<p>This returns 48 rows: 4 regions x 4 years x 3 categories. With four or more dimensions you can't draw the cube, but the <code>GROUP BY</code> works the same way.</p>
 <hr>
 <h2 id="try-it-on-cube1">Try It on Cube1</h2>
 <p>Cube1 has more dimensions: customer, region, state, city, year and quarter. To get a simpler report, pick the dimension you want and add up the rest.</p>
