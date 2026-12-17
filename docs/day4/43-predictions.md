@@ -1,5 +1,7 @@
 # Lab 4.3: Weights and Predictions
 
+!!! abstract "S13: Use a range of analytical techniques such as data mining, time series forecasting and modelling techniques to identify and predict trends and patterns in data."
+
 You need `model_returns` from **Lab 4.1**. In every query, replace `yourname_bq` with your own dataset name.
 
 ---

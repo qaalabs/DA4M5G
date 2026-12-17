@@ -1,5 +1,7 @@
 # Lab 3.1: A Reporting Layer - Cube0
 
+!!! abstract "S14: Collate and interpret qualitative and quantitative data and convert into infographics, reports, tables, dashboards and graphs."
+
 ## Learning Objectives
 
 By the end of Lab 3 (pages 3.1 to 3.5) you will be able to:

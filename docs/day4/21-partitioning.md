@@ -1,5 +1,7 @@
 # Lab 2.1: Partitioning
 
+!!! abstract "K6: The fundamentals of data structures, database system design, implementation and maintenance."
+
 ## Learning Objectives
 
 By the end of this part of the lab you will be able to:

@@ -1,5 +1,7 @@
 # Lab 2.2: Pruning & Clustering
 
+!!! abstract "S4: Analyse data sets taking account of different data structures and database designs."
+
 ## Learning Objectives
 
 By the end of this part of the lab you will be able to:

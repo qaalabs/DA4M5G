@@ -1,5 +1,7 @@
 # Lab 4.2: Evaluate the Model
 
+!!! abstract "S10: Apply statistical methodologies to data analysis tasks."
+
 You need `model_returns` from **Lab 4.1** - training must have finished. In every query, replace `yourname_bq` with your own dataset name.
 
 ---

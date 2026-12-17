@@ -1,5 +1,7 @@
 # Lab 4.1: BigQuery ML - Prepare and Train
 
+!!! abstract "S11: Apply predictive analytics in the collation and use of data."
+
 ## Learning Objectives
 
 By the end of Lab 4 (pages 4.1 to 4.3) you will be able to:
