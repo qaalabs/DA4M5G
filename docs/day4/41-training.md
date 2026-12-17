@@ -134,8 +134,16 @@ FROM `yourname_bq.returns_training_data`
 GROUP BY is_returned;
 ```
 
-!!! note "Note the ratio ~ 80 vs 20"
-    - If 90% of items are NOT returned, a model that always predicts "not returned" would be 90% accurate but completely useless.
+You should see something like this:
+
+| is_returned | pct |
+|---|---|
+| 0 (not returned) | about 80 |
+| 1 (returned) | about 20 |
+
+!!! note "Why this matters"
+    - 1 item in 5 was returned. Remember that **20%**: you need it to judge the model in Lab 4.2
+    - A model that always says "not returned" would be right 80% of the time, and completely useless: it never finds a return
     - This is why accuracy alone is not enough to evaluate a model.
 
 ---
@@ -149,6 +157,7 @@ CREATE OR REPLACE MODEL `yourname_bq.model_returns`
 OPTIONS (
   model_type           = 'logistic_reg',
   input_label_cols     = ['is_returned'],
+  auto_class_weights   = TRUE,
   data_split_method    = 'AUTO_SPLIT',
   max_iterations       = 20,
   l2_reg               = 0.1
@@ -159,16 +168,17 @@ FROM `yourname_bq.returns_training_data`;
 
 **What these options mean:**
 
-| Option            | Value          | Meaning                                                          |
-|-------------------|----------------|------------------------------------------------------------------|
-| model_type        | `logistic_reg` | Binary classification model                                      |
-| input_label_cols  | `is_returned`  | The column we are predicting                                     |
-| data_split_method | `AUTO_SPLIT`   | BigQuery automatically holds back 20% for testing                |
-| max_iterations    | `20`           | How many training rounds to run                                  |
-| l2_reg            | `0.1`          | Regularisation - prevents the model overfitting to training data |
+| Option             | Value          | Meaning                                                          |
+|--------------------|----------------|------------------------------------------------------------------|
+| model_type         | `logistic_reg` | Binary classification model                                      |
+| input_label_cols   | `is_returned`  | The column we are predicting                                     |
+| auto_class_weights | `TRUE`         | Gives the rarer returns as much weight as everything else        |
+| data_split_method  | `AUTO_SPLIT`   | BigQuery holds back some rows for testing (about 10,000 here)    |
+| max_iterations     | `20`           | How many training rounds to run                                  |
+| l2_reg             | `0.1`          | Regularisation - prevents the model overfitting to training data |
 
-!!! note "Training takes 2–4 minutes."
-    - While you wait, look back at your class balance from Part 2: what accuracy would a model get by always guessing "not returned"?
+!!! note "Training takes 2-4 minutes."
+    - While you wait, look back at the percentages from Part 2: what accuracy would a model get by always guessing "not returned"?
 
 You will see the model appear in your dataset in the left panel with a different icon - it is stored alongside your tables and views.
 
@@ -176,4 +186,4 @@ You will see the model appear in your dataset in the left panel with a different
 
 ## Stop here
 
-Post your class balance from Part 2 in the chat, and check your model has started training. We evaluate it together in **Lab 4.2**.
+In the chat, post the **percentage of items that were returned** (the `pct` value where `is_returned` is 1, from the second query in Part 2). Then check your model has started training. We evaluate it together in **Lab 4.2**.

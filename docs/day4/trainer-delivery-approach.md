@@ -10,7 +10,7 @@ For each lab, follow this pattern rather than introducing then disappearing:
 
 | Phase | Time | What happens |
 |-------|------|--------------|
-| **I Do** | 5 min | Share your screen and live-demo the first 1–2 queries in the BigQuery console. Talk out loud - "I'm looking at bytes processed here, notice it says 1.2GB..." |
+| **I Do** | 5 min | Share your screen and live-demo the first 1-2 queries in the BigQuery console. Talk out loud - "I'm looking at bytes processed here, notice it says 1.2GB..." |
 | **We Do** | 10 min | Do the next query together. Ask the group: "What do you think will happen to the bytes if we add this column?" - run it, see if they were right |
 | **You Do** | Remaining time | They work independently. You stay on WebEx - available but not hovering |
 
@@ -23,7 +23,7 @@ This means learners are never cold-starting. They have seen the pattern, done on
 Without being able to see screens, you need to create moments where learners report back.
 
 **Checkpoint 1** (~15 mins into "You Do"): Ask a specific question in chat or verbally:
-- *"Type your bytes scanned for Query 2 in the chat"* - you instantly see who has got there and what they got
+- *"Type your bytes scanned for Query B in the chat"* - you instantly see who has got there and what they got
 - Anyone who hasn't responded after 30 seconds is likely stuck - address them by name
 
 **Checkpoint 2** (~30 mins in): A question that requires a real answer:
@@ -42,14 +42,14 @@ Without being able to see screens, you need to create moments where learners rep
 - Keeps them engaged and reduces pressure on you
 
 ### Slower Learners
-- **Virtual pairs** - put 2 learners in a WebEx breakout room during "You Do". Frame it as collaboration: *"Work through this together and compare your bytes scanned numbers"*. Pair a stronger with a weaker learner
+- **No pairs** - everyone works on their own screen. Anyone stuck pastes the solution and carries on from there
 - Ask quieter learners by name at checkpoints - don't wait for them to ask for help, they often won't in a virtual setting
 - If someone is falling behind, offer a 1:1 breakout room: *"Jump into breakout room 2 with me for 5 mins"* - fix the blocker and send them back
 - It is better to help someone skip to the key concept query than have them stuck on a setup issue for 20 mins
 
 ### The Middle Ground (Most Learners)
 - These learners are fine independently - the checkpoints and debrief are what they benefit from most
-- The comparison tables in Labs 1 and 2 (fill in your bytes scanned) give everyone a shared concrete goal
+- The comparison tables in Lab 2 (fill in your bytes scanned) give everyone a shared concrete goal
 
 ---
 
@@ -57,7 +57,7 @@ Without being able to see screens, you need to create moments where learners rep
 
 The biggest virtual risk is learners going quiet and you not knowing if they are working or lost.
 
-- **Name people specifically** when asking questions - "Sarah, what did you get for bytes on Query 2?" rather than open questions to the room
+- **Name people specifically** when asking questions - "Sarah, what did you get for bytes on Query B?" rather than open questions to the room
 - **Use chat actively** - ask them to post results, errors, or questions in chat. It creates a log you can refer back to
 - **Normalise asking for help early**: *"If you hit an error, paste it in the chat straight away - don't sit on it for 10 minutes"*
 - **Leave silences** - after asking a question, wait. Virtual silence feels longer but people need time to think and type
@@ -92,23 +92,22 @@ Virtual fatigue is real - keep sessions interactive.
 
 | Session | Watch out for | Approach |
 |---------|--------------|----------|
-| Session 1 (Lab 1) | Awkward silence at the start | Strong "I Do" with commentary - set the tone, be enthusiastic |
-| Session 2 (Lab 2) | Post-break re-engagement | Quick recap of Lab 1 key finding before starting - 2 mins max |
-| Session 3 (Lab 3) | Post-lunch energy dip | Screen share the architecture diagram, talk them through it before they start - heads-up time before heads-down |
-| Session 4 (Lab 4) | End-of-day fatigue | ML is novel enough to re-engage. Lean into the business story - "you are now building something a data scientist would have taken weeks to do" |
+| Session 1 (Lab 2) | Awkward silence at the start | Open with yesterday's Lab 1 bytes in the chat, then the partitioning slides |
+| Session 2 (Lab 2 debrief, Lab 3 to Cube1) | Post-break re-engagement | Start with the debrief, then the reporting layer slides. Nobody goes to lunch without Cube1 |
+| Session 3 (Lab 3, Cube2 onwards) | Post-lunch energy dip | Straight into Cube2, then the week-number report-back |
+| Session 4 (Lab 4) | End-of-day fatigue | ML is novel enough to re-engage. Lean into the business story - "you can go from reporting what happened to predicting what might, in SQL" |
 
 ---
 
 ## The Debrief - Make It a Discussion Not a Monologue
 
-End each lab with 2–3 targeted questions. Name people rather than asking the room:
+End each lab with 2-3 targeted questions. Name people rather than asking the room:
 
-- **Lab 1:** *"Sarah - what was your biggest bytes difference between SELECT * and SELECT 4 columns? Does that surprise anyone else?"*
 - **Lab 2:** *"James - if you were designing a table at your employer, what would you partition on and why?"*
 - **Lab 3:** *"Who can tell me one situation where you'd use a materialized view rather than a standard view?"*
 - **Lab 4:** *"Who in the business would actually use the risk tiers table you just created - and what would they do with it?"*
 
-Get 2–3 people responding per question. Stronger learners will go deeper, others consolidate the basics. Both are valid.
+Get 2-3 people responding per question. Stronger learners will go deeper, others consolidate the basics. Both are valid.
 
 ---
 
@@ -118,9 +117,8 @@ Priority order if a session is running over:
 
 | Lab | Must complete | Can skip |
 |-----|--------------|----------|
-| Lab 1 | Parts 1–3 (cost comparison) | Parts 4–5 (INFORMATION_SCHEMA, saved queries) |
-| Lab 2 | Parts 1–4 (partitioned + clustered comparison) | Parts 5–6 (integer partitioning, products table) |
+| Lab 2 | Parts 1-4 (partitioned + clustered comparison) | Parts 5-6 (partition or cluster, inventory table) |
 | Lab 3 | Parts 1-4 (Cube0-Cube3 on `yourname_dw` - needed on Friday) | Part 5 (materialized view - demo it instead) |
-| Lab 4 | Parts 1–4 (train + evaluate) | Parts 5–7 (weights, predictions, save table) |
+| Lab 4 | Parts 1-4 (train + evaluate) | Parts 5-7 (weights, predictions, save table) |
 
 Never cut the debrief entirely - even 5 minutes of discussion is worth more than finishing the last stretch task.

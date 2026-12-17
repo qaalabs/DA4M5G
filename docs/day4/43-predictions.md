@@ -25,6 +25,9 @@ LIMIT 20;
 
 !!! question "Which features matter most? Does this make business sense?"
 
+!!! warning "Read these weights with care"
+    Lab 4.2 showed that this model is no better than guessing. So a big weight here does **not** prove that a feature causes returns. With a good model, this is where you would look for the reasons.
+
 ---
 
 ## Part 6: Make Predictions
@@ -76,9 +79,21 @@ LIMIT 50;
 ```
 
 !!! note "Notice: `ORDER BY return_probability DESC`"
-    - The top 50 rows are the shipped orders most likely to be returned.
+    - The top 50 rows are the shipped orders the model thinks are most likely to be returned.
+    - Use `return_probability` to rank orders, not as the real chance of a return: `auto_class_weights` pushes the scores up
     - A business might use this list to proactively contact customers 
     - Or to flag orders for warehouse teams
+
+### What you are looking at
+
+Each row is an item that has been shipped, so nobody knows yet whether it will come back.
+
+| Column | Meaning |
+|---|---|
+| `predicted_is_returned` | The model's answer: 1 = will be returned, 0 = won't |
+| `return_probability` | The score behind the answer, from 0 to 1. Above 0.5 becomes a 1 |
+
+Most scores for this model are close to 0.5. That is the model saying "I don't really know". A good model would give many scores near 0 or near 1.
 
 ---
 
@@ -93,8 +108,8 @@ SELECT
   pred.predicted_is_returned,
   ROUND(pred.predicted_is_returned_probs[OFFSET(1)].prob, 4) AS return_probability,
   CASE
-    WHEN pred.predicted_is_returned_probs[OFFSET(1)].prob >= 0.7 THEN 'High Risk'
-    WHEN pred.predicted_is_returned_probs[OFFSET(1)].prob >= 0.4 THEN 'Medium Risk'
+    WHEN PERCENT_RANK() OVER (ORDER BY pred.predicted_is_returned_probs[OFFSET(1)].prob DESC) < 0.1 THEN 'High Risk'
+    WHEN PERCENT_RANK() OVER (ORDER BY pred.predicted_is_returned_probs[OFFSET(1)].prob DESC) < 0.4 THEN 'Medium Risk'
     ELSE 'Low Risk'
   END                                           AS risk_tier
 FROM
@@ -125,6 +140,9 @@ FROM
   ) AS pred;
 ```
 
+!!! info "How the tiers work"
+    The tiers rank the items: the top 10% of scores are High Risk, the next 30% Medium Risk, and the rest Low Risk.
+
 Check the risk distribution:
 
 ```sql
@@ -136,6 +154,13 @@ FROM `yourname_bq.returns_predictions`
 GROUP BY risk_tier
 ORDER BY avg_return_prob_pct DESC;
 ```
+
+!!! question "How different are the averages for High Risk and Low Risk? Would you act on these tiers?"
+
+!!! success "The point"
+    - The steps are real: train, evaluate, predict, save as a table, report on it. They work the same way with your own organisation's data
+    - The tiers look convincing on a dashboard, but the model behind them is guessing. **Nobody reading the dashboard would know unless you told them**
+    - So check the evaluation before you share predictions
 
 ---
 
@@ -158,7 +183,7 @@ ORDER BY avg_return_prob_pct DESC;
 
 2. **Try a different model type:** Change `model_type` to `'boosted_tree_classifier'` - a more powerful algorithm. Compare its AUC and F1 score to logistic regression. Note that it will take longer to train.
 
-3. **Threshold tuning:** The default prediction threshold is 0.5. Query `returns_predictions` to see how many orders are flagged at thresholds of 0.3, 0.5, and 0.7. What is the trade-off?
+3. **Threshold tuning:** The default prediction threshold is 0.5. Query `returns_predictions` to see how many orders are flagged at thresholds of 0.45, 0.5, and 0.55. What is the trade-off?
 
 4. **Explainability:** Use `ML.EXPLAIN_PREDICT` instead of `ML.PREDICT` to see which features drove the prediction for each individual order item:
 

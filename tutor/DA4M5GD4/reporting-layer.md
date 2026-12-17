@@ -2,5 +2,6 @@
 
 - Slides: why build a warehouse; staging -> warehouse -> cubes -> tool; four words; SELECT A vs B; every cube gets checked; today's cubes
 - Open with "what is the warehouse for?" in the chat before the reveal
+- At "Four words", share day4/what-is-a-cube.md: the region and year table only. The Cube1 reports come at 12:10
 - Don't give away the Cube1 trap (4,904 vs 4,983) - the 12:00 report-back uses it
 - Last slide: learners post their own dataset name in the chat, not "yes". Anyone missing the seven tables re-runs Notebook 3 during the Cube0 demo

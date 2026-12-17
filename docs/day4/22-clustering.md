@@ -16,30 +16,31 @@ You need `order_items_partitioned` from **Lab 2.1: Partitioning**, in your own `
 
 *The Rule That Must Not Be Broken*
 
-Partition pruning only works when BigQuery can determine **at query planning time** which partitions to read. This means the filter must directly reference the partition column.
+Partition pruning only works when BigQuery can work out from your filter **which partitions to read**, before it runs the query.
 
-Try these two queries and compare:
+These two queries ask the same question: how many items were ordered from January to March 2023? Predict which one reads fewer bytes, then run both:
 
 ```sql
--- Query C: Direct filter - pruning works
+-- Query C: filter on the date
 SELECT COUNT(*)
 FROM `yourname_bq.order_items_partitioned`
 WHERE DATE(created_at) BETWEEN '2023-01-01' AND '2023-03-31';
 ```
 
 ```sql
--- Query D: Wrapping the column in a function - pruning breaks
+-- Query D: turn the date into text, then filter on the text
 SELECT COUNT(*)
 FROM `yourname_bq.order_items_partitioned`
-WHERE TIMESTAMP_TRUNC(created_at, MONTH) = TIMESTAMP('2023-01-01');
+WHERE FORMAT_TIMESTAMP('%Y-%m', created_at) BETWEEN '2023-01' AND '2023-03';
 ```
 
-!!! note ""
-    - Query D will scan the whole table even though it looks similar.
-    - Whenever you wrap the partition column in a function, BigQuery cannot prune.
-    - Always filter directly on the column.
+??? question "Same count - but what about the bytes?"
+    - Query C reads only the partitions for those three months
+    - Query D reads the `created_at` column for **every** partition. Once the date is text, BigQuery can't tell which partitions match until it has read them all
+    - Keep the partition column as a date in your filter, and compare it with dates
 
-!!! info "Partition pruning depends on how many partitions must be scanned, not just the SQL syntax."
+!!! info "Not every function breaks pruning"
+    BigQuery understands some date functions, such as `DATE()` and `TIMESTAMP_TRUNC()`, and still skips partitions. If you're not sure, check the bytes estimate before you run.
 
 ---
 
@@ -180,7 +181,7 @@ WHERE DATE(created_at) >= '2023-01-01'
 |-------------------|----------------------------------------------------------------------------------------------------------|
 | Partitioning      | Splits the table - BigQuery skips whole partitions when you filter on the partition column               |
 | Clustering        | Sorts blocks within partitions - BigQuery skips blocks that don't match your filter                      |
-| Partition pruning | Only works with direct column filters - avoid wrapping the column in a function                          |
+| Partition pruning | Filter on the partition column as a date - turn it into text and BigQuery reads every partition           |
 | Best practice     | Almost always partition on a date column in a data warehouse - it mirrors how you query time-series data |
 
 ---
@@ -193,7 +194,7 @@ WHERE DATE(created_at) >= '2023-01-01'
 
 3. **Cost calculation:** Using the bytes from your comparison table, calculate how much money you would save per month if you ran Query E vs Query F 10,000 times a day (at $6.25/TiB).
 
-4. **Window functions:** On `order_items_clustered`, calculate a 7-day rolling average of `sale_price` per `product_id` using `AVG() OVER (PARTITION BY product_id ORDER BY DATE(created_at) ROWS BETWEEN 6 PRECEDING AND CURRENT ROW)`.
+4. **Window functions:** On `order_items_clustered`, calculate a 7-day rolling average of `sale_price` per `product_id` using `AVG(sale_price) OVER (PARTITION BY product_id ORDER BY UNIX_DATE(DATE(created_at)) RANGE BETWEEN 6 PRECEDING AND CURRENT ROW)`. Why `RANGE` and not `ROWS`? `ROWS` would average the last 7 sales, not the last 7 days.
 
 ---
 

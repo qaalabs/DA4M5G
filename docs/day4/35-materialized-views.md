@@ -19,7 +19,7 @@ A **materialized view** stores the result. Queries read the stored summary, and 
 
 To see the difference you need a big table, so this part goes back to `order_items_baseline` from Lab 2, in your `yourname_bq` dataset.
 
-First, run the daily revenue query against the table and note the **bytes processed**:
+First, **before you create the materialized view**, run the daily revenue query against the table. Note the **Bytes processed** on the **Job information** tab (not Bytes billed, which is at least 10 MB for any query that reads a table):
 
 ```sql
 SELECT DATE(created_at) AS order_date,
@@ -44,6 +44,12 @@ GROUP BY order_date;
 
 !!! note "The first build can take a minute or two. That is normal."
 
+Make sure it has been filled before you query it:
+
+```sql
+CALL BQ.REFRESH_MATERIALIZED_VIEW('ingwane-da4m5.yourname_bq.mv_daily_revenue');
+```
+
 Query the materialized view and compare the bytes processed with the first query:
 
 ```sql
@@ -54,6 +60,10 @@ ORDER BY order_date DESC;
 ```
 
 The materialized view holds one row per day instead of one row per order item, so it scans far less.
+
+!!! warning "Same bytes for both queries?"
+    - Check you're comparing **Bytes processed**, not Bytes billed
+    - If you ran the first query **after** creating the materialized view, BigQuery may have answered it from the materialized view without telling you. To compare again, run ``DROP MATERIALIZED VIEW `yourname_bq.mv_daily_revenue`;`` and start from the first query
 
 Check when it was last refreshed:
 
