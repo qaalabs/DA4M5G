@@ -10,28 +10,13 @@ nav:
 
   - Agenda:
     - Topics: agenda/index.md
-    - Day 4: agenda/day4.md
     - Day 5: agenda/day5.md
 
-  - "Day 4 - BigQuery":
-    - "Partitioning - setup, baseline vs partitioned": day4/21-partitioning.md
-    - "Pruning and clustering": day4/22-clustering.md
-    - "What is a cube? A reporting layer on your warehouse": day4/what-is-a-cube.md
-    - "Cube0 - DateSales, Cube0, SELECT A vs SELECT B": day4/31-cube0.md
-    - "Cube1 - Part A: write the query": day4/32-cube1.md
-    - "Cube1 - Part B: save it and use it": day4/32a-use-cube1.md
-    - "Cube2": day4/33-cube2.md
-    - "Cube3 - built from Cube2": day4/34-cube3.md
-    - "Materialized views": day4/35-materialized-views.md
-    - "BigQuery ML - Part A: prepare the data and train the model": day4/41-training.md
-    - "BigQuery ML - Part B: accuracy, precision or recall?": day4/42-evaluate.md
-    - "BigQuery ML - Part C: weights and predictions": day4/43-predictions.md
-    - "🎁 Wrap": day4/day4-in-plain-english.md
-
   - "Day 5 ~ Testing and Reporting":
-    - "5.2 - Your first test: staging vs fact": day5/lab5-testing.md
-    - "👥 Test your warehouse and reporting views": day5/lab5-testing.md
-    - "From Tableau to Data Studio": day5/lab5-looker-studio.md
+    - "Test your warehouse in a notebook": day5/lab5-testing.md
+    - "MegaCube: one view for five questions": day5/megacube.md
+    - "MegaCube in Google Sheets": day5/sheets-from-bigquery.md
+    - "Did each region hit its target?": day5/sheets-to-bigquery.md
     - "Data Studio on your reporting layer": day5/lab5-looker-studio.md
 
   - Resources: resources.md

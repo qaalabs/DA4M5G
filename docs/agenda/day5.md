@@ -3,31 +3,35 @@
 ## Session 1
 
 - [ ] **Slides**: 🌅 Welcome to Day 5 DA4 Module 5G
-- [ ] Thursday recap - your reporting layer
-- [ ] 5.1 - Testing a DW: entity, column, record, value
-- [ ] **Demo**: [5.2 - Your first test: staging vs fact](../day5/lab5-testing.md)
-- [ ] Test your warehouse - brief
+- [ ] **Demo**: From counts to tests
+- [ ] **Practice**: [Test your warehouse in a notebook](../day5/lab5-testing.md)
+- [ ] **Report-Back**: What failed, and who would you tell?
+- [ ] **Practice**: [MegaCube: one view for five questions](../day5/megacube.md)
 
 ## ☕ Morning break
 
 ## Session 2
 
-- [ ] **Breakout**: [👥 Test your warehouse and reporting views](../day5/lab5-testing.md)
-- [ ] **Report-Back**: What did your tests find?
+- [ ] **Demo**: BigQuery to Google Sheets
+- [ ] **Practice**: [MegaCube in Google Sheets](../day5/sheets-from-bigquery.md)
+- [ ] **Demo**: Google Sheets to BigQuery
+- [ ] **Practice**: [Did each region hit its target?](../day5/sheets-to-bigquery.md)
+- [ ] **Report-Back**: Where would you use this at work?
 
 ## 🥪🥤 Lunch break
 
 ## Session 3
 
-- [ ] **Demo**: 5.3 - Model solution: raise it, don't fix it
-- [ ] **Demo**: [From Tableau to Data Studio](../day5/lab5-looker-studio.md)
+- [ ] **Demo**: Connect Data Studio to MegaCube
 - [ ] **Practice**: [Data Studio on your reporting layer](../day5/lab5-looker-studio.md)
+- [ ] **Report-Back**: Checkpoint: is everyone connected?
+- [ ] **Practice**: Finish your report
+- [ ] **Report-Back**: Show your report
 
 ## ☕ Afternoon break
 
 ## Session 4
 
-- [ ] **Report-Back**: Show your report
 - [ ] **Discussion**: The week: one warehouse, built, moved, tested, reported
 - [ ] **Activity**: 💯 Evaluation
 

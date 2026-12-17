@@ -144,25 +144,29 @@
 ### Session 1
 
 - `09:30` **Slides**: 🌅 Welcome to Day 5 DA4 Module 5G (10 mins)
-- `09:40` Thursday recap - your reporting layer (10 mins)
-- `09:50` 5.1 - Testing a DW: entity, column, record, value (20 mins)
-- `10:10` **Demo**: [5.2 - Your first test: staging vs fact](day5/lab5-testing.md) (20 mins)
-- `10:30` Test your warehouse - brief (10 mins)
+- `09:40` **Demo**: From counts to tests (10 mins)
+- `09:50` **Practice**: [Test your warehouse in a notebook](day5/lab5-testing.md) (20 mins)
+- `10:10` **Report-Back**: [What failed, and who would you tell?](day5/testing-model-solution.md) (10 mins)
+- `10:20` **Practice**: [MegaCube: one view for five questions](day5/megacube.md) (20 mins)
 
 ### Session 2
 
-- `11:00` **Breakout**: [👥 Test your warehouse and reporting views](day5/lab5-testing.md) (50 mins)
-- `11:50` **Report-Back**: What did your tests find? (20 mins)
+- `11:00` **Demo**: BigQuery to Google Sheets (10 mins)
+- `11:10` **Practice**: [MegaCube in Google Sheets](day5/sheets-from-bigquery.md) (20 mins)
+- `11:30` **Demo**: Google Sheets to BigQuery (10 mins)
+- `11:40` **Practice**: [Did each region hit its target?](day5/sheets-to-bigquery.md) (20 mins)
+- `12:00` **Report-Back**: Where would you use this at work? (10 mins)
 
 ### Session 3
 
-- `13:20` **Demo**: [5.3 - Model solution: raise it, don't fix it](day5/testing-model-solution.md) (20 mins)
-- `13:40` **Demo**: [From Tableau to Data Studio](day5/lab5-looker-studio.md) (20 mins)
-- `14:00` **Practice**: [Data Studio on your reporting layer](day5/lab5-looker-studio.md) (30 mins)
+- `13:10` **Demo**: Connect Data Studio to MegaCube (10 mins)
+- `13:20` **Practice**: [Data Studio on your reporting layer](day5/lab5-looker-studio.md) (20 mins)
+- `13:40` **Report-Back**: Checkpoint: is everyone connected? (10 mins)
+- `13:50` **Practice**: Finish your report (20 mins)
+- `14:10` **Report-Back**: Show your report (20 mins)
 
 ### Session 4
 
-- `14:50` **Report-Back**: Show your report (20 mins)
-- `15:10` **Discussion**: The week: one warehouse, built, moved, tested, reported (20 mins)
+- `14:50` **Discussion**: The week: one warehouse, built, moved, tested, reported (20 mins)
 
 ---

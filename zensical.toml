@@ -48,9 +48,10 @@ nav = [
     {"🎁 Wrap" = "day4/day4-in-plain-english.md"},
   ]},
   {"Day 5 ~ Testing and Reporting" = [
-    {"5.2 - Your first test: staging vs fact" = "day5/lab5-testing.md"},
-    {"👥 Test your warehouse and reporting views" = "day5/lab5-testing.md"},
-    {"From Tableau to Data Studio" = "day5/lab5-looker-studio.md"},
+    {"Test your warehouse in a notebook" = "day5/lab5-testing.md"},
+    {"MegaCube: one view for five questions" = "day5/megacube.md"},
+    {"MegaCube in Google Sheets" = "day5/sheets-from-bigquery.md"},
+    {"Did each region hit its target?" = "day5/sheets-to-bigquery.md"},
     {"Data Studio on your reporting layer" = "day5/lab5-looker-studio.md"},
   ]},
   {"Resources" = "resources.md"},
