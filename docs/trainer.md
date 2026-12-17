@@ -96,7 +96,7 @@
 ### Session 4
 
 - `14:50` **Slides**: What BigQuery is and how it charges (10 mins)
-- `15:00` **Practice**: [Lab 1 - Parts 1-2: explore and run your first queries](day4/lab1-console-and-cost.md) (20 mins)
+- `15:00` **Practice**: [Lab 1 - Parts 1-2: explore and run your first queries](day3/lab1-console-and-cost.md) (20 mins)
 - `15:20` **Report-Back**: Lab 1 - Bytes scanned: what did SELECT * cost? (10 mins)
 - `15:30` **Practice**: Lab 1 - Parts 3-5: estimate cost before you run (20 mins)
 
