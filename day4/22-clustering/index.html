@@ -937,10 +937,7 @@
 </ul>
 <div class="admonition info">
 <p class="admonition-title">Definition: Partition Pruning</p>
-<p>When you filter on the partition column, BigQuery skips ("prunes") the partitions that can't match and reads only the ones that can.</p>
-<ul>
-<li>Fewer partitions read means fewer bytes scanned, and a cheaper query.</li>
-</ul>
+<p>When you filter on the partition column, BigQuery skips ("prunes") the partitions that can't match and reads only the ones that can. Fewer partitions read means fewer bytes scanned, and a cheaper query.</p>
 <p>You've already seen it: in Lab 2.1, Query B read one day's partition instead of the whole table.</p>
 </div>
 <p>You need <code>order_items_partitioned</code> from <strong>Lab 2.1: Partitioning</strong>, in your own <code>_bq</code> dataset. Keep replacing <code>yourname_bq</code> with your dataset name.</p>
