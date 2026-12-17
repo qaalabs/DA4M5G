@@ -11,7 +11,7 @@
         <link rel="prev" href="../42-evaluate/">
       
       
-        <link rel="next" href="../../resources/">
+        <link rel="next" href="../day4-in-plain-english/">
       
       
         
@@ -532,6 +532,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../what-is-a-cube/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 3 - Save Cube1 and check it against staging
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../33-cube2/" class="md-nav__link">
         
   
@@ -795,6 +823,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../day4-in-plain-english/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    🎁 Wrap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -869,6 +925,10 @@
 <div class="admonition question">
 <p class="admonition-title">Which features matter most? Does this make business sense?</p>
 </div>
+<div class="admonition warning">
+<p class="admonition-title">Read these weights with care</p>
+<p>Lab 4.2 showed that this model is no better than guessing. So a big weight here does <strong>not</strong> prove that a feature causes returns. With a good model, this is where you would look for the reasons.</p>
+</div>
 <hr>
 <h2 id="part-6-make-predictions">Part 6: Make Predictions</h2>
 <p>Now use the model to score new orders. Use recently shipped items - items where the outcome is not yet known:</p>
@@ -917,11 +977,33 @@
 <div class="admonition note">
 <p class="admonition-title">Notice: <code>ORDER BY return_probability DESC</code></p>
 <ul>
-<li>The top 50 rows are the shipped orders most likely to be returned.</li>
+<li>The top 50 rows are the shipped orders the model thinks are most likely to be returned.</li>
+<li>Use <code>return_probability</code> to rank orders, not as the real chance of a return: <code>auto_class_weights</code> pushes the scores up</li>
 <li>A business might use this list to proactively contact customers </li>
 <li>Or to flag orders for warehouse teams</li>
 </ul>
 </div>
+<h3 id="what-you-are-looking-at">What you are looking at</h3>
+<p>Each row is an item that has been shipped, so nobody knows yet whether it will come back.</p>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>predicted_is_returned</code></td>
+<td>The model's answer: 1 = will be returned, 0 = won't</td>
+</tr>
+<tr>
+<td><code>return_probability</code></td>
+<td>The score behind the answer, from 0 to 1. Above 0.5 becomes a 1</td>
+</tr>
+</tbody>
+</table>
+<p>Most scores for this model are close to 0.5. That is the model saying "I don't really know". A good model would give many scores near 0 or near 1.</p>
 <hr>
 <h2 id="part-7-save-predictions-as-a-table">Part 7: Save Predictions as a Table</h2>
 <p>To use predictions in a report, save them as a table in the warehouse. A dashboard in Looker Studio or Tableau can then read them like any other table:</p>
@@ -931,8 +1013,8 @@
 <span class="w">  </span><span class="n">pred</span><span class="p">.</span><span class="n">predicted_is_returned</span><span class="p">,</span>
 <span class="w">  </span><span class="n">ROUND</span><span class="p">(</span><span class="n">pred</span><span class="p">.</span><span class="n">predicted_is_returned_probs</span><span class="p">[</span><span class="k">OFFSET</span><span class="p">(</span><span class="mi">1</span><span class="p">)].</span><span class="n">prob</span><span class="p">,</span><span class="w"> </span><span class="mi">4</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">return_probability</span><span class="p">,</span>
 <span class="w">  </span><span class="k">CASE</span>
-<span class="w">    </span><span class="k">WHEN</span><span class="w"> </span><span class="n">pred</span><span class="p">.</span><span class="n">predicted_is_returned_probs</span><span class="p">[</span><span class="k">OFFSET</span><span class="p">(</span><span class="mi">1</span><span class="p">)].</span><span class="n">prob</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">0</span><span class="p">.</span><span class="mi">7</span><span class="w"> </span><span class="k">THEN</span><span class="w"> </span><span class="s1">'High Risk'</span>
-<span class="w">    </span><span class="k">WHEN</span><span class="w"> </span><span class="n">pred</span><span class="p">.</span><span class="n">predicted_is_returned_probs</span><span class="p">[</span><span class="k">OFFSET</span><span class="p">(</span><span class="mi">1</span><span class="p">)].</span><span class="n">prob</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">0</span><span class="p">.</span><span class="mi">4</span><span class="w"> </span><span class="k">THEN</span><span class="w"> </span><span class="s1">'Medium Risk'</span>
+<span class="w">    </span><span class="k">WHEN</span><span class="w"> </span><span class="n">PERCENT_RANK</span><span class="p">()</span><span class="w"> </span><span class="n">OVER</span><span class="w"> </span><span class="p">(</span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">pred</span><span class="p">.</span><span class="n">predicted_is_returned_probs</span><span class="p">[</span><span class="k">OFFSET</span><span class="p">(</span><span class="mi">1</span><span class="p">)].</span><span class="n">prob</span><span class="w"> </span><span class="k">DESC</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="p">.</span><span class="mi">1</span><span class="w"> </span><span class="k">THEN</span><span class="w"> </span><span class="s1">'High Risk'</span>
+<span class="w">    </span><span class="k">WHEN</span><span class="w"> </span><span class="n">PERCENT_RANK</span><span class="p">()</span><span class="w"> </span><span class="n">OVER</span><span class="w"> </span><span class="p">(</span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">pred</span><span class="p">.</span><span class="n">predicted_is_returned_probs</span><span class="p">[</span><span class="k">OFFSET</span><span class="p">(</span><span class="mi">1</span><span class="p">)].</span><span class="n">prob</span><span class="w"> </span><span class="k">DESC</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="p">.</span><span class="mi">4</span><span class="w"> </span><span class="k">THEN</span><span class="w"> </span><span class="s1">'Medium Risk'</span>
 <span class="w">    </span><span class="k">ELSE</span><span class="w"> </span><span class="s1">'Low Risk'</span>
 <span class="w">  </span><span class="k">END</span><span class="w">                                           </span><span class="k">AS</span><span class="w"> </span><span class="n">risk_tier</span>
 <span class="k">FROM</span>
@@ -962,6 +1044,10 @@
 <span class="w">    </span><span class="p">)</span>
 <span class="w">  </span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">pred</span><span class="p">;</span>
 </code></pre></div>
+<div class="admonition info">
+<p class="admonition-title">How the tiers work</p>
+<p>The tiers rank the items: the top 10% of scores are High Risk, the next 30% Medium Risk, and the rest Low Risk.</p>
+</div>
 <p>Check the risk distribution:</p>
 <div class="highlight"><pre><span></span><code><span class="k">SELECT</span>
 <span class="w">  </span><span class="n">risk_tier</span><span class="p">,</span>
@@ -971,6 +1057,17 @@
 <span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">risk_tier</span>
 <span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">avg_return_prob_pct</span><span class="w"> </span><span class="k">DESC</span><span class="p">;</span>
 </code></pre></div>
+<div class="admonition question">
+<p class="admonition-title">How different are the averages for High Risk and Low Risk? Would you act on these tiers?</p>
+</div>
+<div class="admonition success">
+<p class="admonition-title">The point</p>
+<ul>
+<li>The steps are real: train, evaluate, predict, save as a table, report on it. They work the same way with your own organisation's data</li>
+<li>The tiers look convincing on a dashboard, but the model behind them is guessing. <strong>Nobody reading the dashboard would know unless you told them</strong></li>
+<li>So check the evaluation before you share predictions</li>
+</ul>
+</div>
 <hr>
 <h2 id="summary">Summary</h2>
 <table>
@@ -1017,7 +1114,7 @@
 <p><strong>Try a different model type:</strong> Change <code>model_type</code> to <code>'boosted_tree_classifier'</code> - a more powerful algorithm. Compare its AUC and F1 score to logistic regression. Note that it will take longer to train.</p>
 </li>
 <li>
-<p><strong>Threshold tuning:</strong> The default prediction threshold is 0.5. Query <code>returns_predictions</code> to see how many orders are flagged at thresholds of 0.3, 0.5, and 0.7. What is the trade-off?</p>
+<p><strong>Threshold tuning:</strong> The default prediction threshold is 0.5. Query <code>returns_predictions</code> to see how many orders are flagged at thresholds of 0.45, 0.5, and 0.55. What is the trade-off?</p>
 </li>
 <li>
 <p><strong>Explainability:</strong> Use <code>ML.EXPLAIN_PREDICT</code> instead of <code>ML.PREDICT</code> to see which features drove the prediction for each individual order item:</p>

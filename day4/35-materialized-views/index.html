@@ -532,6 +532,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../what-is-a-cube/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 3 - Save Cube1 and check it against staging
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../33-cube2/" class="md-nav__link">
         
   
@@ -773,6 +801,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../day4-in-plain-english/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    🎁 Wrap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -862,7 +918,7 @@
 </tbody>
 </table>
 <p>To see the difference you need a big table, so this part goes back to <code>order_items_baseline</code> from Lab 2, in your <code>yourname_bq</code> dataset.</p>
-<p>First, run the daily revenue query against the table and note the <strong>bytes processed</strong>:</p>
+<p>First, <strong>before you create the materialized view</strong>, run the daily revenue query against the table. Note the <strong>Bytes processed</strong> on the <strong>Job information</strong> tab (not Bytes billed, which is at least 10 MB for any query that reads a table):</p>
 <div class="highlight"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="nb">DATE</span><span class="p">(</span><span class="n">created_at</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">order_date</span><span class="p">,</span>
 <span class="w">       </span><span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w">         </span><span class="k">AS</span><span class="w"> </span><span class="n">item_count</span><span class="p">,</span>
 <span class="w">       </span><span class="k">SUM</span><span class="p">(</span><span class="n">sale_price</span><span class="p">)</span><span class="w">  </span><span class="k">AS</span><span class="w"> </span><span class="n">total_revenue</span>
@@ -882,6 +938,9 @@
 <div class="admonition note">
 <p class="admonition-title">The first build can take a minute or two. That is normal.</p>
 </div>
+<p>Make sure it has been filled before you query it:</p>
+<div class="highlight"><pre><span></span><code><span class="k">CALL</span><span class="w"> </span><span class="n">BQ</span><span class="p">.</span><span class="n">REFRESH_MATERIALIZED_VIEW</span><span class="p">(</span><span class="s1">'ingwane-da4m5.yourname_bq.mv_daily_revenue'</span><span class="p">);</span>
+</code></pre></div>
 <p>Query the materialized view and compare the bytes processed with the first query:</p>
 <div class="highlight"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="n">order_date</span><span class="p">,</span><span class="w"> </span><span class="n">item_count</span><span class="p">,</span><span class="w"> </span><span class="n">total_revenue</span>
 <span class="k">FROM</span><span class="w"> </span><span class="o">`</span><span class="n">yourname_bq</span><span class="p">.</span><span class="n">mv_daily_revenue</span><span class="o">`</span>
@@ -889,6 +948,13 @@
 <span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">order_date</span><span class="w"> </span><span class="k">DESC</span><span class="p">;</span>
 </code></pre></div>
 <p>The materialized view holds one row per day instead of one row per order item, so it scans far less.</p>
+<div class="admonition warning">
+<p class="admonition-title">Same bytes for both queries?</p>
+<ul>
+<li>Check you're comparing <strong>Bytes processed</strong>, not Bytes billed</li>
+<li>If you ran the first query <strong>after</strong> creating the materialized view, BigQuery may have answered it from the materialized view without telling you. To compare again, run <code>DROP MATERIALIZED VIEW `yourname_bq.mv_daily_revenue`;</code> and start from the first query</li>
+</ul>
+</div>
 <p>Check when it was last refreshed:</p>
 <div class="highlight"><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="k">table_name</span><span class="p">,</span><span class="w"> </span><span class="n">last_refresh_time</span>
 <span class="k">FROM</span><span class="w"> </span><span class="o">`</span><span class="n">yourname_bq</span><span class="o">`</span><span class="p">.</span><span class="n">INFORMATION_SCHEMA</span><span class="p">.</span><span class="n">MATERIALIZED_VIEWS</span><span class="p">;</span>

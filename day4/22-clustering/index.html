@@ -656,6 +656,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../what-is-a-cube/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 3 - Save Cube1 and check it against staging
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../33-cube2/" class="md-nav__link">
         
   
@@ -817,6 +845,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../day4-in-plain-english/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    🎁 Wrap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -880,27 +936,29 @@
 <hr>
 <h2 id="part-3-partition-pruning">Part 3: Partition Pruning</h2>
 <p><em>The Rule That Must Not Be Broken</em></p>
-<p>Partition pruning only works when BigQuery can determine <strong>at query planning time</strong> which partitions to read. This means the filter must directly reference the partition column.</p>
-<p>Try these two queries and compare:</p>
-<div class="highlight"><pre><span></span><code><span class="c1">-- Query C: Direct filter - pruning works</span>
+<p>Partition pruning only works when BigQuery can work out from your filter <strong>which partitions to read</strong>, before it runs the query.</p>
+<p>These two queries ask the same question: how many items were ordered from January to March 2023? Predict which one reads fewer bytes, then run both:</p>
+<div class="highlight"><pre><span></span><code><span class="c1">-- Query C: filter on the date</span>
 <span class="k">SELECT</span><span class="w"> </span><span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span>
 <span class="k">FROM</span><span class="w"> </span><span class="o">`</span><span class="n">yourname_bq</span><span class="p">.</span><span class="n">order_items_partitioned</span><span class="o">`</span>
 <span class="k">WHERE</span><span class="w"> </span><span class="nb">DATE</span><span class="p">(</span><span class="n">created_at</span><span class="p">)</span><span class="w"> </span><span class="k">BETWEEN</span><span class="w"> </span><span class="s1">'2023-01-01'</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="s1">'2023-03-31'</span><span class="p">;</span>
 </code></pre></div>
-<div class="highlight"><pre><span></span><code><span class="c1">-- Query D: Wrapping the column in a function - pruning breaks</span>
+<div class="highlight"><pre><span></span><code><span class="c1">-- Query D: turn the date into text, then filter on the text</span>
 <span class="k">SELECT</span><span class="w"> </span><span class="k">COUNT</span><span class="p">(</span><span class="o">*</span><span class="p">)</span>
 <span class="k">FROM</span><span class="w"> </span><span class="o">`</span><span class="n">yourname_bq</span><span class="p">.</span><span class="n">order_items_partitioned</span><span class="o">`</span>
-<span class="k">WHERE</span><span class="w"> </span><span class="n">TIMESTAMP_TRUNC</span><span class="p">(</span><span class="n">created_at</span><span class="p">,</span><span class="w"> </span><span class="k">MONTH</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">TIMESTAMP</span><span class="p">(</span><span class="s1">'2023-01-01'</span><span class="p">);</span>
+<span class="k">WHERE</span><span class="w"> </span><span class="n">FORMAT_TIMESTAMP</span><span class="p">(</span><span class="s1">'%Y-%m'</span><span class="p">,</span><span class="w"> </span><span class="n">created_at</span><span class="p">)</span><span class="w"> </span><span class="k">BETWEEN</span><span class="w"> </span><span class="s1">'2023-01'</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="s1">'2023-03'</span><span class="p">;</span>
 </code></pre></div>
-<div class="admonition note">
+<details class="question">
+<summary>Same count - but what about the bytes?</summary>
 <ul>
-<li>Query D will scan the whole table even though it looks similar.</li>
-<li>Whenever you wrap the partition column in a function, BigQuery cannot prune.</li>
-<li>Always filter directly on the column.</li>
+<li>Query C reads only the partitions for those three months</li>
+<li>Query D reads the <code>created_at</code> column for <strong>every</strong> partition. Once the date is text, BigQuery can't tell which partitions match until it has read them all</li>
+<li>Keep the partition column as a date in your filter, and compare it with dates</li>
 </ul>
-</div>
+</details>
 <div class="admonition info">
-<p class="admonition-title">Partition pruning depends on how many partitions must be scanned, not just the SQL syntax.</p>
+<p class="admonition-title">Not every function breaks pruning</p>
+<p>BigQuery understands some date functions, such as <code>DATE()</code> and <code>TIMESTAMP_TRUNC()</code>, and still skips partitions. If you're not sure, check the bytes estimate before you run.</p>
 </div>
 <hr>
 <h2 id="part-4-adding-clustering">Part 4: Adding Clustering</h2>
@@ -1089,7 +1147,7 @@
 </tr>
 <tr>
 <td>Partition pruning</td>
-<td>Only works with direct column filters - avoid wrapping the column in a function</td>
+<td>Filter on the partition column as a date - turn it into text and BigQuery reads every partition</td>
 </tr>
 <tr>
 <td>Best practice</td>
@@ -1110,7 +1168,7 @@
 <p><strong>Cost calculation:</strong> Using the bytes from your comparison table, calculate how much money you would save per month if you ran Query E vs Query F 10,000 times a day (at $6.25/TiB).</p>
 </li>
 <li>
-<p><strong>Window functions:</strong> On <code>order_items_clustered</code>, calculate a 7-day rolling average of <code>sale_price</code> per <code>product_id</code> using <code>AVG() OVER (PARTITION BY product_id ORDER BY DATE(created_at) ROWS BETWEEN 6 PRECEDING AND CURRENT ROW)</code>.</p>
+<p><strong>Window functions:</strong> On <code>order_items_clustered</code>, calculate a 7-day rolling average of <code>sale_price</code> per <code>product_id</code> using <code>AVG(sale_price) OVER (PARTITION BY product_id ORDER BY UNIX_DATE(DATE(created_at)) RANGE BETWEEN 6 PRECEDING AND CURRENT ROW)</code>. Why <code>RANGE</code> and not <code>ROWS</code>? <code>ROWS</code> would average the last 7 sales, not the last 7 days.</p>
 </li>
 </ol>
 <hr>

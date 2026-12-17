@@ -532,6 +532,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../what-is-a-cube/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab 3 - Save Cube1 and check it against staging
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../33-cube2/" class="md-nav__link">
         
   
@@ -817,6 +845,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../day4-in-plain-english/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    🎁 Wrap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -983,10 +1039,30 @@
 <span class="k">FROM</span><span class="w"> </span><span class="o">`</span><span class="n">yourname_bq</span><span class="p">.</span><span class="n">returns_training_data</span><span class="o">`</span>
 <span class="k">GROUP</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">is_returned</span><span class="p">;</span>
 </code></pre></div>
+<p>You should see something like this:</p>
+<table>
+<thead>
+<tr>
+<th>is_returned</th>
+<th>pct</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 (not returned)</td>
+<td>about 80</td>
+</tr>
+<tr>
+<td>1 (returned)</td>
+<td>about 20</td>
+</tr>
+</tbody>
+</table>
 <div class="admonition note">
-<p class="admonition-title">Note the ratio ~ 80 vs 20</p>
+<p class="admonition-title">Why this matters</p>
 <ul>
-<li>If 90% of items are NOT returned, a model that always predicts "not returned" would be 90% accurate but completely useless.</li>
+<li>1 item in 5 was returned. Remember that <strong>20%</strong>: you need it to judge the model in Lab 4.2</li>
+<li>A model that always says "not returned" would be right 80% of the time, and completely useless: it never finds a return</li>
 <li>This is why accuracy alone is not enough to evaluate a model.</li>
 </ul>
 </div>
@@ -997,6 +1073,7 @@
 <span class="k">OPTIONS</span><span class="w"> </span><span class="p">(</span>
 <span class="w">  </span><span class="n">model_type</span><span class="w">           </span><span class="o">=</span><span class="w"> </span><span class="s1">'logistic_reg'</span><span class="p">,</span>
 <span class="w">  </span><span class="n">input_label_cols</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s1">'is_returned'</span><span class="p">],</span>
+<span class="w">  </span><span class="n">auto_class_weights</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="k">TRUE</span><span class="p">,</span>
 <span class="w">  </span><span class="n">data_split_method</span><span class="w">    </span><span class="o">=</span><span class="w"> </span><span class="s1">'AUTO_SPLIT'</span><span class="p">,</span>
 <span class="w">  </span><span class="n">max_iterations</span><span class="w">       </span><span class="o">=</span><span class="w"> </span><span class="mi">20</span><span class="p">,</span>
 <span class="w">  </span><span class="n">l2_reg</span><span class="w">               </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">.</span><span class="mi">1</span>
@@ -1025,9 +1102,14 @@
 <td>The column we are predicting</td>
 </tr>
 <tr>
+<td>auto_class_weights</td>
+<td><code>TRUE</code></td>
+<td>Gives the rarer returns as much weight as everything else</td>
+</tr>
+<tr>
 <td>data_split_method</td>
 <td><code>AUTO_SPLIT</code></td>
-<td>BigQuery automatically holds back 20% for testing</td>
+<td>BigQuery holds back some rows for testing (about 10,000 here)</td>
 </tr>
 <tr>
 <td>max_iterations</td>
@@ -1042,15 +1124,15 @@
 </tbody>
 </table>
 <div class="admonition note">
-<p class="admonition-title">Training takes 2–4 minutes.</p>
+<p class="admonition-title">Training takes 2-4 minutes.</p>
 <ul>
-<li>While you wait, look back at your class balance from Part 2: what accuracy would a model get by always guessing "not returned"?</li>
+<li>While you wait, look back at the percentages from Part 2: what accuracy would a model get by always guessing "not returned"?</li>
 </ul>
 </div>
 <p>You will see the model appear in your dataset in the left panel with a different icon - it is stored alongside your tables and views.</p>
 <hr>
 <h2 id="stop-here">Stop here</h2>
-<p>Post your class balance from Part 2 in the chat, and check your model has started training. We evaluate it together in <strong>Lab 4.2</strong>.</p><div id="quiz-progress-sidebar" aria-label="Quiz Progress" style="display: none;">
+<p>In the chat, post the <strong>percentage of items that were returned</strong> (the <code>pct</code> value where <code>is_returned</code> is 1, from the second query in Part 2). Then check your model has started training. We evaluate it together in <strong>Lab 4.2</strong>.</p><div id="quiz-progress-sidebar" aria-label="Quiz Progress" style="display: none;">
   <!-- mkdocs-quiz progress sidebar (desktop) -->
   <label class="md-nav__title">
     <span class="md-nav__icon md-icon"></span>
