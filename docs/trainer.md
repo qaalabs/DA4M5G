@@ -115,11 +115,11 @@
 ### Session 2
 
 - `11:00` **Discussion**: Lab 2 - Debrief: what would you partition at work? (10 mins)
-- `11:10` **Slides**: A reporting layer - cubes on your warehouse (10 mins)
+- `11:10` **Slides**: [A reporting layer - cubes on your warehouse](day4/what-is-a-cube.md) (10 mins)
 - `11:20` **Demo**: [Lab 3 - Part 1: DateSales, Cube0, SELECT A vs SELECT B](day4/31-cube0.md) (20 mins)
 - `11:40` **Practice**: [Lab 3 - Task 1: Cube1](day4/32-cube1.md) (20 mins)
 - `12:00` **Report-Back**: Lab 3 - 4,904 or 4,983? (10 mins)
-- `12:10` **Activity**: [Lab 3 - Save Cube1 and check it against staging](day4/what-is-a-cube.md) (10 mins)
+- `12:10` **Activity**: [Lab 3 - Save Cube1 and check it against staging](day4/32a-use-cube1.md) (10 mins)
 
 ### Session 3
 
